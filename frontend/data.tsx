@@ -62,22 +62,30 @@ export interface Promocion {
 
 export const promociones: Promocion[] = [
   {
-    id: "octubre",
-    cabecera: "ESPECIAL DEL MES",
-    etiqueta: "OCTUBRE",
-    titulo: "Después del verano, tu piel necesita un extra de cuidado",
+    id: "NOVIEMBRE",
+    cabecera: "CAMPAÑA DEL MES",
+    etiqueta: "NOVIEMBRE",
+    titulo: "El preludio perfecto para deslumbrar en las próximas fiestas comienza hoy.",
     descripcion:
-      "Es el momento perfecto para oxigenar, renovar y devolver luminosidad a tu piel, eliminando las células muertas acumuladas durante el verano.",
-     ofertas: [
-      { nombre: "Hidrafacial y Peeling químico superficial", precio: "120 €" },
-      { nombre: "Hidrafacial y Dermapen", precio: "100 €" },
-      { nombre: "Hidrafacial y Neuromodulador (tóxina botulinica)", precio: "340 €" },
+      "Antes de los compromisos de fin de año, tu rostro y tu piel merecen prepararse para brillar con luz propia. Por ello, hemos rediseñado el Black Friday para ofrecerte nuestra campaña más exclusiva del año.",
+    ofertas: [
+      {
+        nombre: "Haz que tu dinero rinda al adquirirlos o reservarlos durante el mes de noviembre.",
+        precio: "un 30% más en todos nuestros productos y procedimientos médico-estéticos",
+      },
+      {
+        nombre: "Mirada Radiante (10 sesiones de Carboxiterapia facial, peeling periocular, 1 contorno ocular Naqua)",
+        precio: "485 €",
+      },
+      {
+        nombre: "Peeling químico facial, más cuello o escote o manos (incluye diagnóstico personalizado, mascarilla regeneradora y protección solar)",
+        precio: "120 €",
+      },
     ],
-    aviso: "Plazas limitadas (10)",
-    cta: "Agenda tu cita de octubre",
+    aviso: "Campaña exclusiva. Beneficio no combinable con otras promociones o programas de tratamiento integrales.",
+    cta: "Agenda tu cita en noviembre",
     link: "/separar-cita",
   },
-
   {
     id: "packs",
     etiqueta: "Paquetes especiales",
