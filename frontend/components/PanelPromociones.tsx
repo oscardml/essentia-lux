@@ -100,36 +100,57 @@ export default function PanelPromociones() {
                   </span>
                 )}
 
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-xl mx-auto mb-5">
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-xl mx-auto mb-5 text-justify hyphens-auto">
                   {promo.descripcion}
                 </p>
 
                 {/* Tratamientos con precio, si la promoción los trae */}
                 {promo.ofertas && promo.ofertas.length > 0 && (
-                  <div className="max-w-md mx-auto mb-4 space-y-2">
-                    {promo.ofertas.map((oferta) => (
-                      <div
-                        key={oferta.nombre}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-left"
-                      >
-                        <span className="text-sm sm:text-base font-medium text-gray-700">
-                          {oferta.nombre}
-                        </span>
-                        <span className="text-lg sm:text-xl font-bold text-primary whitespace-nowrap">
-                          {oferta.precio}
-                        </span>
-                      </div>
-                    ))}
+                  <div className="max-w-xl sm:max-w-2xl mx-auto mb-5 space-y-3">
+                    {promo.ofertas.map((oferta) => {
+                      const esPrecioLargo =
+                        oferta.precio.length > 15 || !/\d+\s*€/.test(oferta.precio);
+
+                      if (esPrecioLargo) {
+                        return (
+                          <div
+                            key={oferta.nombre}
+                            className="rounded-xl border border-primary/25 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-3.5 sm:p-4 text-left shadow-sm"
+                          >
+                            <p className="text-sm sm:text-base font-semibold text-gray-800 leading-snug text-justify mb-2">
+                              {oferta.nombre}
+                            </p>
+                            <div className="rounded-lg bg-primary/10 border border-primary/20 px-3.5 py-2 text-primary font-bold text-sm sm:text-base leading-snug">
+                              ✨ {oferta.precio}
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      return (
+                        <div
+                          key={oferta.nombre}
+                          className="flex items-center justify-between gap-3 sm:gap-4 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 sm:py-3.5 text-left transition-colors hover:border-primary/40"
+                        >
+                          <span className="flex-1 min-w-0 text-sm sm:text-base font-medium text-gray-700 leading-snug text-left">
+                            {oferta.nombre}
+                          </span>
+                          <span className="text-lg sm:text-xl font-bold text-primary shrink-0 whitespace-nowrap pl-2 sm:pl-3">
+                            {oferta.precio}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
 
                 {/* El aviso necesita su propio bloque: siendo inline-flex se
                     colocaba en la misma línea que el botón y se solapaban. */}
                 {promo.aviso && (
-                  <div className="mb-5">
-                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-secondary">
-                      <FaRegClock />
-                      {promo.aviso}
+                  <div className="mb-5 px-2">
+                    <span className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-secondary text-center">
+                      <FaRegClock className="shrink-0" />
+                      <span>{promo.aviso}</span>
                     </span>
                   </div>
                 )}
