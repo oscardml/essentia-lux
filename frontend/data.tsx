@@ -142,7 +142,7 @@ export const introductionData = {
 
   Se ha desempeñado con éxito en entornos de trabajos multidisciplinarios y equipos de alto rendimiento, destacando por su compromiso, liderazgo y orientación a resultados.
 
-  Actualmente, se enfoca en fortalecer su carrera en medicina estética, aplicando sus conocimientos y experiencia para contribuir al bienestar integral de los pacientes y mantenerse a la vanguardia de los avances en este campo en constante evolución.`,
+  Actualmente, se enfoca en fortalecer su carrera en el campo de la medicina estética, aplicando sus conocimientos y experiencia para contribuir al bienestar integral de los pacientes y mantenerse a la vanguardia de los avances en este campo en constante evolución.`,
   horariosTitulo: "🕒 Horarios de apertura",
   horarios: ["Lunes a Viernes: 10:00 - 19:30", "Sábado y Domingo: Cerrado"],
   contactoTitulo: "📞 Contáctanos",

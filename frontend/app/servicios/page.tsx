@@ -23,13 +23,13 @@ const servicios = [
   },
   {
     file: "/Peeling químico facial.PNG",
-    title: "Peeling químico facial",
-    description: "El tratamiento se adapta a las características y tipo de tu piel, utilizando un producto cuidadosamente seleccionado que provoca una suave y controlada renovación. Este proceso estimula la regeneración celular y activa la producción natural de colágeno, revelando una piel visiblemente más suave, luminosa y uniforme.",
+    title: "Peeling químico personalizado",
+    description: "El tratamiento se adapta a las características de tu piel y la zona a tratar (cara, cuello, escote y manos), utilizando los mejores productos del mercado, seleccionados especialmente. Este proceso estimula la regeneración celular y activa la producción natural de colágeno, mejorando las manchas y las líneas de expresión",
     price: ""
   },
   {
     file: "/Mesoterapia facial, cuello, escote y manos.jpeg",
-    title: "Mesoterapia facial, cuello, escote y manos",
+    title: "Mesoterapia para cara, cuello, escote y manos",
     description: "Microinyecciones de vitaminas, minerales y ácido hialurónico para revitalizar la piel, mejorar su luminosidad y firmeza.",
     price: ""
   },
@@ -66,13 +66,13 @@ const servicios = [
   {
     file: "/Relleno de labios.PNG",
     title: "Relleno de labios",
-    description: "Procedimiento con ácido hialurónico con el fin de aumentar su volumen, mejorar su hidratación, definir su contorno y corregir asimetrías.",
+    description: "Procedimiento con ácido hialurónico con el fin de mejorar su hidratación, definir su contorno, aumentar su volumen y corregir asimetrías.",
     price: ""
   },
   {
     file: "/Rellenos dérmicos.jpg",
     title: "Relleno facial",
-    description: "Tratamiento con ácido hialurónico o hidroxiapatita cálcica para restaurar volumen facial, suavizar arrugas y mejorar el contorno, logrando un rejuvenecimiento natural y duradero.",
+    description: "Tratamiento con ácido hialurónico, que ayuda a restaurar el volumen facial, suavizar arrugas y mejorar el contorno, logrando un rejuvenecimiento natural y duradero.",
     price: ""
   },
   {
@@ -146,8 +146,8 @@ const combos = [
   },
   {
     file: "/Renova Lux capilar.jpg",
-    title: "Trata la alopecia y evita la pérdida de tu cabello con Renova Lux capilar",
-    description: "6 Sesiones de Mesoterapia capilar, 2 sesiones PRP capilar, asesoramiento para tratamiento oral y tópico.",
+    title: "Trata la alopecia, fortalece tu cabello y evita la pérdida de tu cabello",
+    description: "6 Sesiones de Mesoterapia capilar, 2 sesiones Plasma Rico en Plaquetas capilar, pack Tricology Mesoestetic y asesoramiento para tramamientos farmacológico oral.",
     price: ""
   },
   {
@@ -159,7 +159,7 @@ const combos = [
   {
     file: "/Regenera Lux.jpg",
     title: "Regenera Lux",
-    description: "PRP facial, Peeling facial, asesoramiento personalizado de fórmula magistral.",
+    description: "Plasma Rico en Plaquetas facial, Peeling facial, asesoramiento dermocósmetico personalizado.",
     price: ""
   },
   {
