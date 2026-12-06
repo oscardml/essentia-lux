@@ -4,9 +4,14 @@ import Link from "next/link";
 import ServicioBox from "@/components/ServicioBox";
 import AvatarServices from "@/components/avatar-services";
 import { motion } from "framer-motion";
-import { FaCalendarAlt, FaGift, FaFlask, FaArrowRight } from "react-icons/fa";
-import { useState } from "react";
+import { FaCalendarAlt, FaFlask, FaArrowRight } from "react-icons/fa";
+import { Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
 import { STORE_ENABLED } from "@/config/features";
+import {
+  PROTOCOLOS_INTEGRALES,
+  PROTOCOLOS_SECTION_COPY,
+} from "@/config/protocolos";
 
 const servicios = [
   {
@@ -139,54 +144,40 @@ const servicios = [
   },
 ];
 
-const combos = [
-  {
-    file: "/Sculpt Lux.png",
-    title: "Remodela tu figura con Sculpt Lux",
-    description: "1 Sesión de crioterapia, 2 sesiones radiofrecuencia corporal, 1 cavitación, protocolo lipolítico, 10 sesiones de mesoterapia, asesoramiento personalizado y seguimientos.",
-    price: ""
-  },
-  {
-    file: "/Renova Lux capilar.jpg",
-    title: "Trata la alopecia, fortalece tu cabello y evita la pérdida de tu cabello",
-    description: "6 Sesiones de Mesoterapia capilar, 2 sesiones Plasma Rico en Plaquetas capilar, pack Tricology Mesoestetic y asesoramiento para tramamientos farmacológico oral.",
-    price: ""
-  },
-  {
-    file: "/Carboxiterapia corporal.jpg",
-    title: "Carboxi Glow",
-    description: "5 Sesiones de Carboxiterapia facial, asesoramiento personalizado y fórmula magistral.",
-    price: ""
-  },
-  {
-    file: "/Regenera Lux.jpg",
-    title: "Regenera Lux",
-    description: "Plasma Rico en Plaquetas facial, Peeling facial, asesoramiento dermocósmetico personalizado.",
-    price: ""
-  },
-  {
-    file: "/Essentia Smile.png",
-    title: "Essentia Smile",
-    description: "Armonización labial 1 vial, neuromodulador 1 vial.",
-    price: ""
-  },
-  {
-    file: "/Essentia Fresh.jpg",
-    title: "Essentia Fresh",
-    description: "1 Sesión de Mesoterapia facial (Skin firm ang lift), 1 sesión con Neuromodulador, asesoramiento personalizado de fórmula magistral.",
-    price: ""
-  },
-  {
-    file: "/Carboxiterapia facial.jpg",
-    title: "Carboxi Eyes",
-    description: "5 Sesiones de Carboxiterapia palpebral.",
-    price: ""
-  }
-];
-  
-
 export default function ServiciosPage() {
-  const [seccionActiva, setSeccionActiva] = useState("servicios");
+  const [seccionActiva, setSeccionActiva] = useState<"servicios" | "protocolos">("servicios");
+  const [protocoloDestacadoId, setProtocoloDestacadoId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const params = new URLSearchParams(window.location.search);
+    const seccionParam = params.get("seccion") || params.get("tab");
+    const hash = window.location.hash.replace(/^#/, "");
+
+    const debeAbrirProtocolos =
+      seccionParam === "protocolos" ||
+      seccionParam === "combos" ||
+      hash === "protocolos-integrales" ||
+      hash.startsWith("protocolo-");
+
+    if (!debeAbrirProtocolos) return;
+
+    setSeccionActiva("protocolos");
+    if (hash.startsWith("protocolo-")) {
+      setProtocoloDestacadoId(hash.replace(/^protocolo-/, ""));
+    }
+
+    const targetId = hash || "protocolos-integrales";
+    const timer = window.setTimeout(() => {
+      document.getElementById(targetId)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 150);
+
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className="relative w-full pt-20 sm:pt-24 md:pt-28 lg:pt-32">
@@ -221,15 +212,18 @@ export default function ServiciosPage() {
                 <span className="whitespace-nowrap">Servicios disponibles</span>
               </button>
               <button
-                onClick={() => setSeccionActiva('combos')}
+                onClick={() => {
+                  setSeccionActiva("protocolos");
+                  setProtocoloDestacadoId(null);
+                }}
                 className={`px-3 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-xs sm:text-sm md:text-base ${
-                  seccionActiva === 'combos'
-                    ? 'bg-[#AF7E44] text-white shadow-lg transform scale-105'
-                    : 'text-gray-600 hover:text-gray-800 hover:bg-white/50'
+                  seccionActiva === "protocolos"
+                    ? "bg-[#AF7E44] text-white shadow-lg transform scale-105"
+                    : "text-gray-600 hover:text-gray-800 hover:bg-white/50"
                 }`}
               >
-                <FaGift className="text-xs sm:text-sm" />
-                <span className="whitespace-nowrap">Paquetes Especiales</span>
+                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <span className="whitespace-nowrap">Protocolos Integrales</span>
               </button>
             </div>
           </div>
@@ -272,28 +266,46 @@ export default function ServiciosPage() {
           </motion.div>
         )}
 
-        {/* SECCIÓN: COMBOS */}
-        {seccionActiva === 'combos' && (
+        {/* SECCIÓN: PROTOCOLOS INTEGRALES */}
+        {seccionActiva === "protocolos" && (
           <motion.div
+            id="protocolos-integrales"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
+            className="scroll-mt-44 lg:scroll-mt-52"
           >
-            {/* Descripción de combos */}
-            <div className="text-center mb-6 sm:mb-8">
-              <p className="text-purple-600 font-medium text-base sm:text-lg md:text-xl">
-                ✨ ¡Ahorra tiempo y dinero combinando tratamientos! ✨
+            {/* Cabecera clínica alineada con el escaparate editorial */}
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-2">
+                {PROTOCOLOS_SECTION_COPY.eyebrow}
               </p>
-              <p className="text-gray-600 text-sm sm:text-base mt-2">
-                Programas diseñados para resultados óptimos con descuentos especiales
+              <h2 className="text-2xl sm:text-3xl font-bold text-secondary mb-3">
+                {PROTOCOLOS_SECTION_COPY.title}
+              </h2>
+              <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+                {PROTOCOLOS_SECTION_COPY.description}
               </p>
             </div>
 
-            {/* Grid de combos */}
+            {/* Grid de protocolos integrales */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-              {combos.map((combo, index) => (
-                <ServicioBox key={index} data={combo} />
-              ))}
+              {PROTOCOLOS_INTEGRALES.map((protocolo) => {
+                const esDestacadoPorAncla = protocoloDestacadoId === protocolo.id;
+                return (
+                  <div
+                    key={protocolo.id}
+                    id={`protocolo-${protocolo.id}`}
+                    className={`scroll-mt-44 lg:scroll-mt-52 rounded-2xl sm:rounded-3xl transition-all duration-500 ${
+                      esDestacadoPorAncla
+                        ? "ring-2 ring-[#C59D5F] ring-offset-4 ring-offset-white"
+                        : ""
+                    }`}
+                  >
+                    <ServicioBox data={protocolo} />
+                  </div>
+                );
+              })}
             </div>
 
             {/* Línea divisora decorativa */}

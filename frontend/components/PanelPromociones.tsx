@@ -7,6 +7,7 @@ import { FaArrowRight, FaStar, FaRegClock } from "react-icons/fa";
 import { promociones as todasLasPromociones } from "@/data";
 import { DECEMBER_GIFT_CARDS_ENABLED } from "@/config/features";
 import CampanaDiciembreGiftCards from "./CampanaDiciembreGiftCards";
+import ProtocolosIntegralesShowcase from "./ProtocolosIntegralesShowcase";
 
 // Solo se muestran en el panel las campañas que no estén marcadas con activa: false.
 const promociones = todasLasPromociones.filter((p) => p.activa !== false);
@@ -27,15 +28,15 @@ export default function PanelPromociones() {
     return () => clearInterval(id);
   }, [pausado]);
 
-  if (!DECEMBER_GIFT_CARDS_ENABLED && promociones.length === 0) return null;
-
   const promo = promociones[indice];
 
   return (
     <div className="w-full space-y-8 sm:space-y-10">
       {DECEMBER_GIFT_CARDS_ENABLED && <CampanaDiciembreGiftCards />}
 
-      {promociones.length > 0 && (
+      <ProtocolosIntegralesShowcase />
+
+      {promociones.length > 0 && promo && (
         <div
           className="relative w-full max-w-3xl mx-auto"
           onMouseEnter={() => setPausado(true)}
