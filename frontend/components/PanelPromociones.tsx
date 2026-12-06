@@ -5,6 +5,8 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaArrowRight, FaStar, FaRegClock } from "react-icons/fa";
 import { promociones as todasLasPromociones } from "@/data";
+import { DECEMBER_GIFT_CARDS_ENABLED } from "@/config/features";
+import CampanaDiciembreGiftCards from "./CampanaDiciembreGiftCards";
 
 // Solo se muestran en el panel las campañas que no estén marcadas con activa: false.
 const promociones = todasLasPromociones.filter((p) => p.activa !== false);
@@ -25,16 +27,20 @@ export default function PanelPromociones() {
     return () => clearInterval(id);
   }, [pausado]);
 
-  if (promociones.length === 0) return null;
+  if (!DECEMBER_GIFT_CARDS_ENABLED && promociones.length === 0) return null;
 
   const promo = promociones[indice];
 
   return (
-    <div
-      className="relative w-full max-w-3xl mx-auto"
-      onMouseEnter={() => setPausado(true)}
-      onMouseLeave={() => setPausado(false)}
-    >
+    <div className="w-full space-y-8 sm:space-y-10">
+      {DECEMBER_GIFT_CARDS_ENABLED && <CampanaDiciembreGiftCards />}
+
+      {promociones.length > 0 && (
+        <div
+          className="relative w-full max-w-3xl mx-auto"
+          onMouseEnter={() => setPausado(true)}
+          onMouseLeave={() => setPausado(false)}
+        >
       {/* Halo dorado de fondo */}
       <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 via-secondary/10 to-primary/20 rounded-3xl blur-2xl opacity-60 animate-pulse" />
 
@@ -188,6 +194,8 @@ export default function PanelPromociones() {
           )}
         </div>
       </div>
+        </div>
+      )}
     </div>
   );
 }

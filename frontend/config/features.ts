@@ -20,3 +20,6 @@ export const EVENTS_ENABLED = false;
 // URL pública de reseñas verificadas en Doctoralia; usada en el menú y como redirección de /resenas.
 export const DOCTORALIA_REVIEWS_URL =
   "https://www.doctoralia.es/perfil/catalina-tenjo#profile-reviews";
+
+// Interruptor de la campaña mensual de tarjetas regalo (Diciembre / Navidad).
+export const DECEMBER_GIFT_CARDS_ENABLED = true;
