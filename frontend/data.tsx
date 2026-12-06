@@ -1,6 +1,6 @@
 import { CodeSquare, HomeIcon, Star, ShoppingBag } from "lucide-react";
 import { FaWhatsapp, FaInstagram, FaLinkedin } from "react-icons/fa";
-import { STORE_ENABLED } from "@/config/features";
+import { STORE_ENABLED, DOCTORALIA_REVIEWS_URL } from "@/config/features";
 
 export const itemsNavbar = [
   {
@@ -22,7 +22,7 @@ export const itemsNavbar = [
     id: 4,
     title: "RESEÑAS",
     icon: <Star size={35} color="#4A4A4A" strokeWidth={1} />,
-    link: "/resenas",
+    link: DOCTORALIA_REVIEWS_URL,
   },
   // "Reservar Cita" ya no vive en el menú: se llega a ella desde el botón
   // "Reservar Cita" de cada servicio, que es donde el usuario decide de verdad.
