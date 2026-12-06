@@ -48,6 +48,7 @@ export const itemsNavbar = [
 //   cabecera → título del panel ("Promociones" si no se indica).
 //   ofertas  → lista de tratamientos con precio, en bloque destacado.
 //   aviso    → línea de urgencia bajo las ofertas.
+//   activa   → si es false, la promoción queda oculta sin borrarla.
 export interface Promocion {
   id: string;
   etiqueta: string;
@@ -58,11 +59,13 @@ export interface Promocion {
   cabecera?: string;
   ofertas?: { nombre: string; precio: string }[];
   aviso?: string;
+  activa?: boolean;
 }
 
 export const promociones: Promocion[] = [
   {
     id: "NOVIEMBRE",
+    activa: false,
     cabecera: "CAMPAÑA DEL MES",
     etiqueta: "NOVIEMBRE",
     titulo: "El preludio perfecto para deslumbrar en las próximas fiestas comienza hoy.",
