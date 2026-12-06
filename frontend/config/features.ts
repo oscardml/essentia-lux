@@ -15,4 +15,4 @@ export const STORE_ENABLED = true;
 //   - Muestra el widget lateral interactivo y el formulario de inscripción en la home.
 // Cuando esté en `false`:
 //   - Oculta completamente el módulo de eventos sin afectar al resto de la web.
-export const EVENTS_ENABLED = true;
+export const EVENTS_ENABLED = false;

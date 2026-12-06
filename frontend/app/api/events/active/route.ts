@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { EVENTS_ENABLED } from "@/config/features";
 import { EventItem } from "@/types/event";
 
 const DEFAULT_EVENT: EventItem = {
@@ -32,6 +33,14 @@ const DEFAULT_EVENT: EventItem = {
 };
 
 export async function GET() {
+  if (!EVENTS_ENABLED) {
+    return NextResponse.json({
+      event: null,
+      isFallback: false,
+      enabled: false,
+    });
+  }
+
   try {
     const supabase = createAdminClient();
 

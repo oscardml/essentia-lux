@@ -1,8 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { EVENTS_ENABLED } from "@/config/features";
 import { sendEventRegistrationEmail } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
+  if (!EVENTS_ENABLED) {
+    return NextResponse.json(
+      { error: "Las inscripciones para este evento ya han finalizado." },
+      { status: 403 }
+    );
+  }
+
   try {
     const body = await req.json();
     const { eventId, fullName, phone, instagramHandle } = body;
