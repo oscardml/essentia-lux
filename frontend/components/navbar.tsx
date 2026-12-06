@@ -27,6 +27,22 @@ const fadeIn = (position: "right" | "bottom") => {
   };
 };
 
+// Los enlaces externos del menú (como Doctoralia) deben abrirse en nueva pestaña sin pasar por el router de Next.
+const NavItemLink = ({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) =>
+  href.startsWith("http") ? (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  ) : (
+    <Link href={href}>{children}</Link>
+  );
+
 const Navbar = () => {
   const [mounted, setMounted] = useState(false);
   const [windowWidth, setWindowWidth] = useState(0);
@@ -103,7 +119,7 @@ const Navbar = () => {
             }}
           >
             {itemsNavbar.map((item) => (
-              <Link href={item.link} key={item.id}>
+              <NavItemLink href={item.link} key={item.id}>
                 <div
                   style={{
                     display: 'flex',
@@ -142,7 +158,7 @@ const Navbar = () => {
                     }}>{item.title}</span>
                   )}
                 </div>
-              </Link>
+              </NavItemLink>
             ))}
           </div>
         </div>
@@ -195,7 +211,7 @@ const Navbar = () => {
                 onMouseEnter={() => setOpenDropdown(String(item.id))}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
-                <Link href={item.link}>
+                <NavItemLink href={item.link}>
                   <div
                     style={{
                       display: 'flex',
@@ -239,7 +255,7 @@ const Navbar = () => {
                       <span>{item.title}</span>
                     )}
                   </div>
-                </Link>
+                </NavItemLink>
               </div>
             ))}
           </div>
