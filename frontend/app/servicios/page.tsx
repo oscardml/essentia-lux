@@ -13,13 +13,15 @@ const servicios = [
     file: "/Valoración diagnostica.jpg",
     title: "Valoración diagnóstica",
     description: "Se realiza un análisis integral de la piel y las condiciones médicas, evaluamos las expectativas de los resultados y ofrecemos diferentes opciones de tratamiento.(Gratuito si se realiza algún procedimiento)",
-    price: "40"
+    price: ""
   },
   {
+    // Desactivado temporalmente por petición del centro; mantener aquí facilita reactivarlo sin perder imagen ni texto.
+    active: false,
     file: "/Valoración estetica y asesoramiento dermocosmeticos.JPG",
     title: "Valoración estética y asesoramiento dermocosméticos",
     description: "Se realiza un análisis integral de la piel y de las condiciones médicas, evaluamos las expectativas de los resultados y ofrecemos diferentes opciones de tratamiento. Incluye una valoración diagnóstica enfocada en las necesidades específicas de tu piel, tanto faciales como corporales, y el asesoramiento de un tratamiento dermocosmético para el cuidado en casa, que el paciente se aplicará de forma personalizada para mejorar la calidad y el estado de la piel.",
-    price: "70"
+    price: ""
   },
   {
     file: "/Peeling químico facial.PNG",
@@ -65,13 +67,13 @@ const servicios = [
   },
   {
     file: "/Relleno de labios.PNG",
-    title: "Relleno de labios",
+    title: "Armonización labial",
     description: "Procedimiento con ácido hialurónico con el fin de mejorar su hidratación, definir su contorno, aumentar su volumen y corregir asimetrías.",
     price: ""
   },
   {
     file: "/Rellenos dérmicos.jpg",
-    title: "Relleno facial",
+    title: "Armonización facial",
     description: "Tratamiento con ácido hialurónico, que ayuda a restaurar el volumen facial, suavizar arrugas y mejorar el contorno, logrando un rejuvenecimiento natural y duradero.",
     price: ""
   },
@@ -165,7 +167,7 @@ const combos = [
   {
     file: "/Essentia Smile.png",
     title: "Essentia Smile",
-    description: "Relleno labial 1 vial, neuromodulador 1 vial.",
+    description: "Armonización labial 1 vial, neuromodulador 1 vial.",
     price: ""
   },
   {
@@ -256,9 +258,11 @@ export default function ServiciosPage() {
             transition={{ duration: 0.5 }}
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-              {servicios.map((servicio, index) => (
-                <ServicioBox key={index} data={servicio} />
-              ))}
+              {servicios
+                .filter((servicio) => servicio.active !== false)
+                .map((servicio) => (
+                  <ServicioBox key={servicio.title} data={servicio} />
+                ))}
             </div>
 
             {/* Línea divisora decorativa */}
