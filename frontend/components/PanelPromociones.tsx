@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaArrowRight, FaStar, FaRegClock } from "react-icons/fa";
-import { promociones } from "@/data";
+import { promociones as todasLasPromociones } from "@/data";
+
+// Solo se muestran en el panel las campañas que no estén marcadas con activa: false.
+const promociones = todasLasPromociones.filter((p) => p.activa !== false);
 
 const INTERVALO_MS = 6000;
 
