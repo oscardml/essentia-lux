@@ -89,15 +89,8 @@ export const promociones: Promocion[] = [
     cta: "Agenda tu cita en noviembre",
     link: "/separar-cita",
   },
-  {
-    id: "packs",
-    etiqueta: "Paquetes especiales",
-    titulo: "Combina tratamientos y ahorra",
-    descripcion:
-      "Programas completos como Sculpt Lux o Regenera Lux, diseñados para lograr resultados óptimos con precios especiales.",
-    cta: "Ver paquetes",
-    link: "/servicios",
-  },
+  // La categoría de Protocolos Integrales ahora cuenta con su propio escaparate
+  // editorial (ProtocolosIntegralesShowcase.tsx) sincronizado con config/protocolos.ts.
 ];
 // data.ts o data.tsx
 
