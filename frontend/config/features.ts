@@ -16,3 +16,7 @@ export const STORE_ENABLED = true;
 // Cuando esté en `false`:
 //   - Oculta completamente el módulo de eventos sin afectar al resto de la web.
 export const EVENTS_ENABLED = false;
+
+// URL pública de reseñas verificadas en Doctoralia; usada en el menú y como redirección de /resenas.
+export const DOCTORALIA_REVIEWS_URL =
+  "https://www.doctoralia.es/perfil/catalina-tenjo#profile-reviews";
