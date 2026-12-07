@@ -63,7 +63,7 @@ export default async function MiCuentaPage() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, is_member, member_discount_percent")
+    .select("full_name, nif_cif, is_member, member_discount_percent")
     .eq("id", user.id)
     .single();
 
@@ -127,6 +127,7 @@ export default async function MiCuentaPage() {
         userId={user.id}
         email={user.email ?? ""}
         initialName={profile?.full_name ?? null}
+        initialNifCif={profile?.nif_cif ?? null}
       />
 
       {/* Pedidos */}

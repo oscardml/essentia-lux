@@ -21,6 +21,7 @@ export interface OrderConfirmationEmailParams {
   createdAt: string;
   customerEmail: string | null;
   customerName?: string | null;
+  customerNifCif?: string | null;
   subtotalCents: number;
   discountCents: number;
   discountCode?: string | null;
@@ -394,7 +395,11 @@ export async function sendOrderConfirmationEmails(
           <p>Hemos recibido correctamente tu pago a través de Stripe. Este correo sirve como <strong>confirmación electrónica y justificante de tu compra</strong> conforme al artículo 28 de la LSSI-CE.</p>
           <div class="card">
             <p style="margin:0 0 8px 0;"><strong>Referencia:</strong> ${escapeHtml(params.orderId)}<br>
-            <strong>Fecha y hora:</strong> ${escapeHtml(formattedDate)}</p>
+            <strong>Fecha y hora:</strong> ${escapeHtml(formattedDate)}${
+              params.customerNifCif
+                ? `<br><strong>NIF / CIF:</strong> ${escapeHtml(params.customerNifCif)}`
+                : ""
+            }</p>
             ${tableHtml}
           </div>
           <div class="card">
@@ -449,12 +454,18 @@ export async function sendOrderConfirmationEmails(
           <p style="margin:0 0 8px 0;">
             <strong>ID Pedido:</strong> ${escapeHtml(params.orderId)}<br>
             <strong>Cliente:</strong> ${escapeHtml(params.customerName || "Sin nombre")}<br>
+            ${
+              params.customerNifCif
+                ? `<strong>NIF / CIF:</strong> ${escapeHtml(params.customerNifCif)}<br>`
+                : ""
+            }
             <strong>Email cliente:</strong> ${escapeHtml(params.customerEmail || "Sin email")}<br>
             <strong>Fecha:</strong> ${escapeHtml(formattedDate)}<br>
             <strong>Dirección en Stripe:</strong> ${escapeHtml(addressText)}
           </p>
           ${tableHtml}
         </div>
+
         <p style="font-size:13px;color:#475569;">Recuerda despachar dentro de las primeras <strong>24–48 horas hábiles</strong> y remitir el seguimiento al cliente.</p>
       `,
       footerText: sellerFooter,
@@ -464,7 +475,7 @@ export async function sendOrderConfirmationEmails(
       from: getSenderAddress(username),
       to: CLINIC_EMAIL,
       subject: `[TIENDA] Nuevo pedido pagado #${orderShort} (${formatCents(params.totalCents, params.currency)})`,
-      text: `Nuevo pedido pagado #${orderShort} (${params.orderId}).\nCliente: ${params.customerName || "-"} (${params.customerEmail || "-"})\nTotal: ${formatCents(params.totalCents, params.currency)}\nDirección: ${addressText}${params.postalMismatchWarning ? `\n\nAVISO ENVÍO: ${params.postalMismatchWarning}` : ""}`,
+      text: `Nuevo pedido pagado #${orderShort} (${params.orderId}).\nCliente: ${params.customerName || "-"}${params.customerNifCif ? ` (NIF/CIF: ${params.customerNifCif})` : ""} (${params.customerEmail || "-"})\nTotal: ${formatCents(params.totalCents, params.currency)}\nDirección: ${addressText}${params.postalMismatchWarning ? `\n\nAVISO ENVÍO: ${params.postalMismatchWarning}` : ""}`,
       html: clinicHtml,
     });
     clinicSent = true;

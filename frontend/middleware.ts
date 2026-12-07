@@ -1,13 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { STORE_ENABLED } from "@/config/features";
 
-// Secciones que forman parte de la tienda + login de usuarios.
+// Secciones que forman parte de la tienda + acceso de usuarios.
 const STORE_PREFIXES = [
   "/tienda",
   "/carrito",
   "/login",
   "/registro",
   "/mi-cuenta",
+  "/recuperar-contrasena",
+  "/restablecer-contrasena",
+  "/auth",
 ];
 
 export function middleware(request: NextRequest) {
@@ -44,5 +47,8 @@ export const config = {
     "/login/:path*",
     "/registro/:path*",
     "/mi-cuenta/:path*",
+    "/recuperar-contrasena/:path*",
+    "/restablecer-contrasena/:path*",
+    "/auth/:path*",
   ],
 };

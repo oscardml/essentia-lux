@@ -91,10 +91,14 @@ revoke all on function public.sanitize_product_slug() from public, anon, authent
 create table if not exists public.profiles (
   id                      uuid primary key references auth.users(id) on delete cascade,
   full_name               text,
+  nif_cif                 text,
   is_member               boolean not null default true,
   member_discount_percent int     not null default 10,
   created_at              timestamptz not null default now()
 );
+
+alter table public.profiles
+  add column if not exists nif_cif text;
 
 alter table public.profiles enable row level security;
 
@@ -111,9 +115,9 @@ create policy "Users can update their own profile"
   using ((select auth.uid()) = id)
   with check ((select auth.uid()) = id);
 
--- Desde cliente el usuario solo puede editar su nombre (nunca is_member ni member_discount_percent).
+-- Desde cliente el usuario solo puede editar su nombre y NIF/CIF (nunca is_member ni member_discount_percent).
 revoke update on table public.profiles from anon, authenticated;
-grant update (full_name) on table public.profiles to authenticated;
+grant update (full_name, nif_cif) on table public.profiles to authenticated;
 
 -- Crea automaticamente el perfil al registrarse un usuario nuevo.
 create or replace function public.handle_new_user()
@@ -121,9 +125,20 @@ returns trigger
 language plpgsql
 security definer set search_path = public
 as $$
+declare
+  v_nif_cif text;
 begin
-  insert into public.profiles (id, full_name)
-  values (new.id, new.raw_user_meta_data ->> 'full_name')
+  v_nif_cif := nullif(
+    upper(regexp_replace(trim(coalesce(new.raw_user_meta_data ->> 'nif_cif', '')), '[\s-]+', '', 'g')),
+    ''
+  );
+
+  insert into public.profiles (id, full_name, nif_cif)
+  values (
+    new.id,
+    nullif(trim(coalesce(new.raw_user_meta_data ->> 'full_name', '')), ''),
+    v_nif_cif
+  )
   on conflict (id) do nothing;
   return new;
 end;
