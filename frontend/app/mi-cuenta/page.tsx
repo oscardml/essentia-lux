@@ -4,27 +4,35 @@ import { FaBoxOpen, FaStore, FaCalendarAlt } from "react-icons/fa";
 import { createClient } from "@/lib/supabase/server";
 import DatosPersonales from "@/components/cuenta/DatosPersonales";
 import SeguridadCuenta from "@/components/cuenta/SeguridadCuenta";
+import { isOrderWithinAutoWithdrawalWindow } from "@/config/shipping";
 import { formatPrice, formatProductName } from "@/types/product";
 
 export const metadata = {
   title: "Mi cuenta",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 const STATUS_LABELS: Record<string, string> = {
   pending: "Pendiente de pago",
   paid: "Pagado",
+  refunding: "Reembolso en curso",
   failed: "Fallido",
-  refunded: "Reembolsado",
+  refunded: "Cancelado / Reembolsado",
 };
 
 const STATUS_STYLES: Record<string, string> = {
   pending: "bg-amber-50 text-amber-700 border-amber-200",
   paid: "bg-green-50 text-green-700 border-green-200",
+  refunding: "bg-blue-50 text-blue-700 border-blue-200",
   failed: "bg-red-50 text-red-700 border-red-200",
   refunded: "bg-gray-100 text-gray-600 border-gray-200",
 };
 
 interface OrderItemRow {
+  product_id: string | null;
   product_name: string;
   unit_price_cents: number;
   quantity: number;
@@ -33,6 +41,8 @@ interface OrderItemRow {
 interface OrderRow {
   id: string;
   status: string;
+  subtotal_cents: number;
+  discount_cents: number;
   total_cents: number;
   currency: string;
   created_at: string;
@@ -62,7 +72,7 @@ export default async function MiCuentaPage() {
   const { data: orders } = await supabase
     .from("orders")
     .select(
-      "id, status, total_cents, currency, created_at, discount_code, order_items(product_name, unit_price_cents, quantity)"
+      "id, status, subtotal_cents, discount_cents, total_cents, currency, created_at, discount_code, order_items(product_id, product_name, unit_price_cents, quantity)"
     )
     .eq("user_id", user.id)
     .order("created_at", { ascending: false })
@@ -180,7 +190,10 @@ export default async function MiCuentaPage() {
                       className="flex justify-between gap-3 text-sm text-gray-600"
                     >
                       <span className="min-w-0">
-                        {item.quantity} × {formatProductName(item.product_name)}
+                        {item.quantity} ×{" "}
+                        {item.product_id
+                          ? formatProductName(item.product_name)
+                          : item.product_name}
                       </span>
                       <span className="whitespace-nowrap">
                         {formatPrice(
@@ -190,15 +203,37 @@ export default async function MiCuentaPage() {
                       </span>
                     </li>
                   ))}
+                  {order.discount_cents > 0 && (
+                    <li className="flex justify-between gap-3 text-sm text-primary font-medium">
+                      <span>
+                        Descuento{" "}
+                        {order.discount_code ? `(${order.discount_code})` : ""}
+                      </span>
+                      <span className="whitespace-nowrap">
+                        −{formatPrice(order.discount_cents, order.currency)}
+                      </span>
+                    </li>
+                  )}
                 </ul>
 
-                <div className="flex justify-between items-center pt-3 border-t border-gray-100">
-                  <span className="text-sm font-medium text-gray-500">
-                    Total
-                  </span>
-                  <span className="font-bold text-gray-900">
-                    {formatPrice(order.total_cents, order.currency)}
-                  </span>
+                <div className="flex flex-wrap justify-between items-center gap-2 pt-3 border-t border-gray-100">
+                  <div>
+                    <span className="text-sm font-medium text-gray-500">
+                      Total (IVA incluido):{" "}
+                    </span>
+                    <span className="font-bold text-gray-900">
+                      {formatPrice(order.total_cents, order.currency)}
+                    </span>
+                  </div>
+                  {order.status === "paid" &&
+                    isOrderWithinAutoWithdrawalWindow(order.created_at) && (
+                      <Link
+                        href={`/desistimiento?orderId=${encodeURIComponent(order.id)}`}
+                        className="text-xs font-semibold text-red-700 border border-red-200 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors"
+                      >
+                        Desistir / Cancelar pedido
+                      </Link>
+                    )}
                 </div>
               </div>
             ))}
@@ -233,6 +268,18 @@ export default async function MiCuentaPage() {
           >
             Enviar un email
           </a>
+          <Link
+            href="/desistimiento"
+            className="px-6 py-3 rounded-xl font-semibold border-2 border-gray-200 text-gray-700 hover:border-gray-300 transition-all duration-200"
+          >
+            Desistimiento (14 días)
+          </Link>
+          <Link
+            href="/reclamaciones"
+            className="px-6 py-3 rounded-xl font-semibold border-2 border-gray-200 text-gray-700 hover:border-gray-300 transition-all duration-200"
+          >
+            Hoja de reclamaciones
+          </Link>
         </div>
       </section>
     </div>

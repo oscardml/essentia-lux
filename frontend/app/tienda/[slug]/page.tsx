@@ -28,6 +28,9 @@ export async function generateMetadata({
   return {
     title: formatProductName(product.name),
     description: product.description?.slice(0, 155) ?? undefined,
+    alternates: {
+      canonical: `https://www.essluxam.com/tienda/${slug}`,
+    },
   };
 }
 
@@ -100,9 +103,14 @@ export default async function ProductoPage({
             {title}
           </h1>
 
-          <p className="text-2xl sm:text-3xl font-bold text-primary mt-4">
-            {formatPrice(product.price_cents, product.currency)}
-          </p>
+          <div className="mt-4 flex items-baseline gap-2.5">
+            <p className="text-2xl sm:text-3xl font-bold text-primary">
+              {formatPrice(product.price_cents, product.currency)}
+            </p>
+            <span className="text-xs sm:text-sm font-medium text-gray-500">
+              IVA incluido
+            </span>
+          </div>
 
           <div className="w-16 h-1 bg-gradient-to-r from-secondary to-primary rounded-full my-6" />
 

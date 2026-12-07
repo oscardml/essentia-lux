@@ -321,7 +321,7 @@ export default function EventRegistrationModal({
                       </span>
                     </label>
                     <p className="text-[9px] text-gray-500 leading-tight pl-4">
-                      Responsable: Diana Catalina Tenjo Marroquín (NIF 60405779M). Finalidad: gestión de la solicitud e inscripción al evento. Legitimación: consentimiento. Derechos: acceso, rectificación, supresión y demás derechos en la Política de Privacidad.
+                      Responsable: Diana Catalina Tenjo Marroquín (NIF 60405779M, info@essluxam.com). Finalidad: gestión de la solicitud e inscripción al evento. Legitimación: consentimiento (retirable en cualquier momento). Derechos: acceso, rectificación, supresión y reclamación ante la AEPD en la Política de Privacidad.
                     </p>
                   </div>
                 </div>

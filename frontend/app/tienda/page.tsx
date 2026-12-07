@@ -6,7 +6,10 @@ import type { Product } from "@/types/product";
 export const metadata = {
   title: "Tienda",
   description:
-    "Nuestra tienda en línea exclusiva de productos dermocosméticos profesionales. Envío a domicilio en toda Cantabria y España peninsular.",
+    "Tienda en línea exclusiva de productos dermocosméticos profesionales. Envío gratuito en Santander y pueblos cercanos (~20 km) y 10 € al resto de España (despacho en 24-48 h hábiles).",
+  alternates: {
+    canonical: "https://www.essluxam.com/tienda",
+  },
 };
 
 export const revalidate = 60;
@@ -37,21 +40,35 @@ export default async function TiendaPage() {
           ✨ Productos de alta calidad para el cuidado diario de la piel ✨
         </p>
         <p className="text-gray-600 text-sm sm:text-base mt-2">
-          Nuestra tienda en línea exclusiva de productos dermocosméticos profesionales. Envío a domicilio en toda Cantabria.
+          Tienda en línea exclusiva de productos dermocosméticos profesionales (precios con IVA incluido). Envío gratuito en Santander y pueblos cercanos (~20 km) y 10 € en el resto de España, despachado en 24–48 horas hábiles con seguimiento.
         </p>
       </div>
 
       <TiendaGrid products={products ?? []} />
 
-      <div className="mt-10 text-center text-xs sm:text-sm text-gray-500">
-        Consulta nuestras{" "}
+      <div className="mt-10 text-center text-xs sm:text-sm text-gray-500 space-x-1">
+        <span>Consulta nuestras</span>
         <Link
           href="/condiciones-venta"
           className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
         >
           Condiciones Generales de Contratación
-        </Link>{" "}
-        (plazos de entrega, gastos de envío, garantía legal de 3 años y derecho de desistimiento de 14 días).
+        </Link>
+        <span>(envíos, garantía legal de 3 años),</span>
+        <Link
+          href="/desistimiento"
+          className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
+        >
+          Desistimiento (14 días)
+        </Link>
+        <span>y</span>
+        <Link
+          href="/reclamaciones"
+          className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
+        >
+          Hojas de reclamaciones a distancia
+        </Link>
+        <span>.</span>
       </div>
 
       <div className="h-12 sm:h-16" />

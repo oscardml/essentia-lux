@@ -93,7 +93,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-green-600 hover:text-green-700 font-medium transition-colors duration-300 hover:scale-105 transform text-base sm:text-lg"
               >
-                +34 691 58 9789
+                +34 691 58 97 89
               </a>
             </div>
 
@@ -179,6 +179,20 @@ const Footer = () => {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
             </Link>
             <Link 
+              href="/desistimiento" 
+              className="text-gray-600 hover:text-primary transition-all duration-300 font-medium relative group text-base sm:text-lg"
+            >
+              Desistimiento
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
+            </Link>
+            <Link 
+              href="/reclamaciones" 
+              className="text-gray-600 hover:text-primary transition-all duration-300 font-medium relative group text-base sm:text-lg"
+            >
+              Reclamaciones
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
+            </Link>
+            <Link 
               href="/politica-privacidad" 
               className="text-gray-600 hover:text-primary transition-all duration-300 font-medium relative group text-base sm:text-lg"
             >
@@ -208,7 +222,7 @@ const Footer = () => {
           <div className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-white/5 backdrop-blur-sm rounded-2xl sm:rounded-full border border-white/10">
             <div className="hidden sm:block w-1.5 h-1.5 bg-primary rounded-full animate-pulse opacity-60"></div>
             <p className="text-xs sm:text-sm text-gray-500 text-balance">
-              © {new Date().getFullYear()} Essentia Lux Aesthetic Medicine · Titular: DIANA CATALINA TENJO MARROQUIN (NIF: 60405779M) · Colegio Oficial de Médicos de Cantabria n.º 390860228 · Reg. Sanitario: 06/2025/04211 (Centro Médico Lealtad, autorizado por la Consejería de Salud de Cantabria). Todos los derechos reservados.
+              © {new Date().getFullYear()} Essentia Lux Aesthetic Medicine · Actividad profesional de DIANA CATALINA TENJO MARROQUIN (NIF: 60405779M) · Colegio Oficial de Médicos de Cantabria n.º 390860228 · Reg. Sanitario: 06/2025/04211 (Centro Médico Lealtad · Unidad U.48 Medicina Estética, Consejería de Salud de Cantabria). Todos los derechos reservados.
             </p>
             <div className="hidden sm:block w-1.5 h-1.5 bg-secondary rounded-full animate-pulse opacity-60"></div>
           </div>

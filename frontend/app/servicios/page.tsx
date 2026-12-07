@@ -67,9 +67,9 @@ const servicios = [
     price: ""
   },
   {
-    file: "/Plasma rico en plaquetas facial y capilar.jpg",
-    title: "Bioestimulación cutánea autóloga facial y capilar",
-    description: "Procedimiento médico autólogo y mínimamente invasivo, indicado tras valoración previa, que emplea los propios factores biológicos del paciente para revitalizar la piel y el cabello.",
+    file: "/bioestimulacion-autologa.jpg",
+    title: "Bioestimulación autóloga facial y capilar",
+    description: "Procedimiento médico autólogo y mínimamente invasivo, indicado tras valoración previa, que emplea factores biológicos propios del paciente para revitalizar la piel y el cabello.",
     price: ""
   },
   {
@@ -91,9 +91,9 @@ const servicios = [
     price: ""
   },
   {
-    file: "/Rejuvenecimiento tercio superior y escote con neuromodulador.jpg",
-    title: "Tratamiento de líneas de expresión en tercio superior y escote con neuromodulador",
-    description: "Relaja de forma precisa los músculos responsables de las líneas de expresión para suavizar los rasgos con naturalidad. La indicación, pauta y evolución dependen de la valoración médica individual.",
+    file: "/corrector-arrugas-tercio-superior.jpg",
+    title: "Corrector de arrugas en tercio superior y escote",
+    description: "Tratamiento médico-estético orientado a suavizar de forma precisa las líneas de expresión del tercio superior y el escote respetando la naturalidad del rostro. La indicación, pauta y evolución dependen de la valoración médica individual.",
     price: ""
   },
   {

@@ -9,6 +9,10 @@ import { useCart } from "@/lib/cart-context";
 import { useAuth } from "@/lib/auth-context";
 import { validateDiscountCode } from "@/app/actions/discounts";
 import { formatPrice, formatProductName } from "@/types/product";
+import {
+  calculateShippingDetails,
+  FREE_SHIPPING_MUNICIPALITIES,
+} from "@/config/shipping";
 
 export default function CarritoPage() {
   const router = useRouter();
@@ -22,14 +26,17 @@ export default function CarritoPage() {
     code: string;
     percent: number;
   } | null>(null);
+  const [postalCode, setPostalCode] = useState("");
+  const [showLocalZones, setShowLocalZones] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   // El importe final lo vuelve a calcular el servidor; esto es solo la
-  // previsualización para que el cliente vea lo que va a pagar.
+  // previsualización para que el cliente vea lo que va a pagar antes del botón final.
   const discountCents = appliedCode
     ? Math.round((totalCents * appliedCode.percent) / 100)
     : 0;
-  const finalCents = totalCents - discountCents;
+  const shipping = calculateShippingDetails(postalCode);
+  const finalCents = totalCents - discountCents + shipping.shippingCents;
 
   const handleApplyCode = async () => {
     setCodeError(null);
@@ -49,6 +56,13 @@ export default function CarritoPage() {
   const handleCheckout = async () => {
     if (!user) {
       router.push("/login?redirectTo=/carrito");
+      return;
+    }
+
+    if (!shipping.valid) {
+      setError(
+        "Introduce un código postal español válido (5 dígitos) para calcular los gastos de envío."
+      );
       return;
     }
 
@@ -72,6 +86,7 @@ export default function CarritoPage() {
             quantity: i.quantity,
           })),
           discountCode: appliedCode?.code,
+          postalCode: shipping.postalCode,
         }),
       });
 
@@ -218,10 +233,63 @@ export default function CarritoPage() {
           )}
         </div>
 
+        {/* Código postal para calcular gastos y plazos de envío */}
+        <div className="space-y-2 pt-2 border-t border-gray-100">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label
+              htmlFor="codigo-postal-envio"
+              className="block text-sm font-semibold text-gray-700"
+            >
+              Código postal de entrega (para calcular envío) *
+            </label>
+            <button
+              type="button"
+              onClick={() => setShowLocalZones((prev) => !prev)}
+              className="text-xs font-semibold text-primary underline underline-offset-2 cursor-pointer"
+            >
+              {showLocalZones
+                ? "Ocultar municipios gratuitos"
+                : "Ver zona gratuita (~20 km)"}
+            </button>
+          </div>
+          <input
+            id="codigo-postal-envio"
+            type="text"
+            inputMode="numeric"
+            maxLength={5}
+            value={postalCode}
+            onChange={(e) => {
+              setPostalCode(e.target.value.replace(/\D/g, "").slice(0, 5));
+              setError(null);
+            }}
+            placeholder="Ej. 39002 (Santander) o tu CP en España"
+            className="w-full p-3 border-2 border-gray-200 rounded-xl bg-gray-50 text-black focus:border-[#6A806C] focus:bg-white transition-all duration-200 outline-none"
+          />
+          <p className="text-xs text-gray-600 leading-relaxed">
+            {shipping.deliveryNotice}
+          </p>
+
+          {showLocalZones && (
+            <div className="rounded-xl border border-[#6A806C]/30 bg-[#6A806C]/5 p-3 text-xs text-gray-700 space-y-1">
+              <p className="font-semibold text-[#4E6450]">
+                Municipios con envío gratuito (0 € · radio ~20 km alrededor de Santander):
+              </p>
+              <ul className="space-y-1">
+                {FREE_SHIPPING_MUNICIPALITIES.map((m) => (
+                  <li key={m.name}>
+                    <strong>{m.name}</strong> ({m.localities}) — CP:{" "}
+                    {m.postalCodes.join(", ")}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
         {/* Desglose */}
         <div className="space-y-2 pt-2 border-t border-gray-100">
           <div className="flex items-center justify-between text-sm text-gray-600">
-            <span>Subtotal</span>
+            <span>Subtotal productos (IVA incluido)</span>
             <span>{formatPrice(totalCents, "eur")}</span>
           </div>
 
@@ -232,12 +300,23 @@ export default function CarritoPage() {
             </div>
           )}
 
+          <div className="flex items-center justify-between text-sm text-gray-600">
+            <span>Gastos de envío</span>
+            <span>
+              {!shipping.valid
+                ? "Introduce tu CP"
+                : shipping.shippingCents === 0
+                ? "Gratis (0,00 €)"
+                : formatPrice(shipping.shippingCents, "eur")}
+            </span>
+          </div>
+
           <div className="flex items-center justify-between text-lg font-bold text-gray-900 pt-2 border-t border-gray-100">
-            <span>Total</span>
+            <span>Total (IVA incluido)</span>
             <span>{formatPrice(finalCents, "eur")}</span>
           </div>
-          <p className="text-xs text-gray-500">
-            Precios en euros con impuestos incluidos. Envíos en España (dirección verificada en el siguiente paso de Stripe).
+          <p className="text-xs text-gray-500 leading-relaxed">
+            Precios en euros con IVA incluido. Despacho en las primeras 24–48 horas hábiles desde la solicitud con seguimiento y notificación de entrega. El envío gratuito aplica exclusivamente si la dirección de entrega en Stripe coincide con Santander o pueblos cercanos (~20 km).
           </p>
         </div>
 

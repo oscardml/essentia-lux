@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import {
+  calculateShippingDetails,
+  isValidSpanishPostalCode,
+} from "@/config/shipping";
 
 interface CheckoutItem {
   productId: string;
@@ -9,13 +13,24 @@ interface CheckoutItem {
 }
 
 export async function POST(request: Request) {
-  const { items, discountCode } = (await request.json()) as {
+  const { items, discountCode, postalCode } = (await request.json()) as {
     items: CheckoutItem[];
     discountCode?: string;
+    postalCode?: string;
   };
 
   if (!items || items.length === 0) {
     return NextResponse.json({ error: "El carrito está vacío." }, { status: 400 });
+  }
+
+  if (!postalCode || !isValidSpanishPostalCode(postalCode)) {
+    return NextResponse.json(
+      {
+        error:
+          "Introduce un código postal español válido (5 dígitos) para calcular los gastos de envío.",
+      },
+      { status: 400 }
+    );
   }
 
   const supabase = await createClient();
@@ -104,7 +119,12 @@ export async function POST(request: Request) {
     0
   );
   const discountCents = Math.round((subtotalCents * discountPercent) / 100);
-  const totalCents = subtotalCents - discountCents;
+  // Los gastos de envío se calculan exclusivamente en el servidor según el CP validado.
+  const shipping = calculateShippingDetails(postalCode);
+  const shippingLineLabel = shipping.isFreeLocal
+    ? `Envío gratuito · Santander y entorno ≤ 20 km (CP ${shipping.postalCode})`
+    : `Gastos de envío · Resto de España (CP ${shipping.postalCode})`;
+  const totalCents = subtotalCents - discountCents + shipping.shippingCents;
 
   // Crear el pedido en estado "pending" antes de redirigir a Stripe.
   const { data: order, error: orderError } = await admin
@@ -126,15 +146,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No se pudo crear el pedido." }, { status: 500 });
   }
 
-  await admin.from("order_items").insert(
-    lineItems.map((i) => ({
+  await admin.from("order_items").insert([
+    ...lineItems.map((i) => ({
       order_id: order.id,
       product_id: i.productId,
       product_name: i.name,
       unit_price_cents: i.unitPriceCents,
       quantity: i.quantity,
-    }))
-  );
+    })),
+    {
+      order_id: order.id,
+      product_id: null,
+      product_name: shippingLineLabel,
+      unit_price_cents: shipping.shippingCents,
+      quantity: 1,
+    },
+  ]);
 
   // El dominio se deduce de la propia petición para que las URLs de vuelta
   // de Stripe apunten siempre al sitio real (evita mandar al cliente a
@@ -176,11 +203,36 @@ export async function POST(request: Request) {
     mode: "payment",
     line_items: stripeLineItems,
     discounts,
+    shipping_options: [
+      {
+        shipping_rate_data: {
+          type: "fixed_amount",
+          fixed_amount: {
+            amount: shipping.shippingCents,
+            currency,
+          },
+          display_name: shipping.isFreeLocal
+            ? "Envío gratuito (Santander y entorno ≤ 20 km · 24-48 h hábiles)"
+            : "Envío estándar España (despacho 24-48 h hábiles + seguimiento)",
+          delivery_estimate: shipping.isFreeLocal
+            ? {
+                minimum: { unit: "business_day", value: 1 },
+                maximum: { unit: "business_day", value: 2 },
+              }
+            : undefined,
+        },
+      },
+    ],
     customer_email: user?.email,
     success_url: `${siteUrl}/tienda/exito?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${siteUrl}/tienda/cancelado`,
     shipping_address_collection: { allowed_countries: ["ES"] },
-    metadata: { order_id: order.id },
+    metadata: {
+      order_id: order.id,
+      expected_postal_code: shipping.postalCode,
+      shipping_zone: shipping.isFreeLocal ? "local_free" : "spain_standard",
+      site_url: siteUrl,
+    },
   });
 
   await admin

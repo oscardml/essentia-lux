@@ -145,18 +145,18 @@ export const introductionData = {
   ],
   descripcion: `En Essentia Lux Aesthetic Medicine, resaltamos tu belleza natural a través de tratamientos medico-estéticos avanzados y personalizados a tus necesidades. Nos enorgullece ofrecer un espacio donde la ciencia médica, la tecnología de vanguardia y el bienestar se encuentran para brindar resultados visibles y armoniosos.`,
   mision: `Brindar servicios de medicina estética de alta calidad que promuevan la salud, la autoestima y el bienestar integral de nuestros pacientes, mediante una atención personalizada y el uso de tecnología de última generación.`,
-  vision: `Ser el centro de referencia en estética médica de la región, reconocido por la excelencia en los resultados, la ética profesional y la innovación constante.`,
+  vision: `Ser el referente médico-estético de la región, reconocido por la excelencia asistencial, la ética profesional y la innovación clínica responsable.`,
   fraseInspiradora: "✨ Cuidamos tu belleza con alma y precisión",
   mapaImagen: "/maps.PNG",
-  direccion: "📍 Estamos ubicados en: Centro Medico Lealtad. C. Lealtad, 12, Esc A 1º Izda, 39002 Santander, Cantabria, España",
+  direccion: "📍 Consulta en: Centro Médico Lealtad. C. Lealtad, 12, Esc. A, 1º Izda, 39002 Santander, Cantabria, España",
   mapasUrl: "https://maps.app.goo.gl/7TUJGhKyb4K1Fwfj9",
   equipoTitulo: "⚕️ Dirección Médica & Titular",
   equipoDescripcion: `Dra. Diana Catalina Tenjo Marroquín · N.º Col. 390860228`,
   equipoNombre: "Dra. Diana Catalina Tenjo Marroquín",
-  equipoDetalles: `Licenciada en Medicina y Cirugía, con homologación oficial para ejercer la profesión médica en España de fecha 02/09/2020, y Máster en Medicina Estética por la UCAM Universidad Católica San Antonio de Murcia.
+  equipoDetalles: `Licenciada en Medicina y Cirugía (homologación oficial para ejercer la profesión médica en España de fecha 02/09/2020) y Máster en Medicina Estética por la UCAM Universidad Católica San Antonio de Murcia (formación universitaria de posgrado; en España la Medicina Estética no es una especialidad oficial MIR).
 
-  Colegiada n.º 390860228 en el Colegio Oficial de Médicos de Cantabria. Desarrolla su actividad clínica en Centro Médico Lealtad (Registro Sanitario 06/2025/04211, autorizado por la Consejería de Salud del Gobierno de Cantabria) aplicando medicina estética y regenerativa basada en la valoración médica individualizada, el cumplimiento del Código de Deontología Médica y el rigor anatómico.`,
-  equipoRegistroSanitario: "06/2025/04211 · Centro Médico Lealtad (Consejería de Salud de Cantabria)",
+  Colegiada n.º 390860228 en el Colegio Oficial de Médicos de Cantabria. Ejerce su actividad profesional bajo el nombre comercial Essentia Lux Aesthetic Medicine en la Unidad U.48 (Medicina Estética) del centro sanitario autorizado Centro Médico Lealtad (Registro Sanitario 06/2025/04211, Consejería de Salud del Gobierno de Cantabria), aplicando medicina estética basada en la valoración médica individualizada, el cumplimiento del Código de Deontología Médica y el rigor anatómico.`,
+  equipoRegistroSanitario: "06/2025/04211 · Centro Médico Lealtad · Unidad U.48 (Medicina Estética)",
   equipoColegio: "Colegio Oficial de Médicos de Cantabria · N.º 390860228",
   equipoUcamUrl: "https://www.ucam.edu/",
   horariosTitulo: "🕒 Horarios de apertura",
@@ -193,11 +193,11 @@ export const avisoLegal = `
       <div class="section-content">
         <p class="intro-text">De conformidad con el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, se facilitan los datos de identificación del prestador del servicio:</p>
         
-        <p><strong>🏥 Titular:</strong> DIANA CATALINA TENJO MARROQUIN (nombre comercial: Essentia Lux Aesthetic Medicine)</p>
+        <p><strong>🏥 Titular y profesional responsable:</strong> DIANA CATALINA TENJO MARROQUIN (nombre comercial: Essentia Lux Aesthetic Medicine)</p>
         <p><strong>🪪 NIF:</strong> 60405779M</p>
-        <p><strong>🩺 Registro Sanitario:</strong> 06/2025/04211 — Centro Médico Lealtad (Registro de Centros, Servicios y Establecimientos Sanitarios autorizado por la Consejería de Salud del Gobierno de Cantabria)</p>
+        <p><strong>🩺 Registro Sanitario y Unidad Asistencial:</strong> 06/2025/04211 — Centro Médico Lealtad · Unidad U.48 (Medicina Estética), inscrito en el Registro de Centros, Servicios y Establecimientos Sanitarios de la Consejería de Salud del Gobierno de Cantabria. <em>Essentia Lux Aesthetic Medicine</em> designa exclusivamente la actividad médico-estética y tienda dermocosmética prestada a título profesional en dicho centro autorizado, no constituyendo un centro sanitario independiente del n.º 06/2025/04211.</p>
         <p><strong>⚕️ Colegio Profesional y N.º de Colegiada:</strong> Colegio Oficial de Médicos de Cantabria · N.º de colegiada: 390860228</p>
-        <p><strong>🎓 Titulación académica oficial:</strong> Licenciada en Medicina y Cirugía (homologación oficial para ejercer la profesión médica en España de fecha 02/09/2020). Máster en Medicina Estética por la <a href="https://www.ucam.edu/" target="_blank" rel="noopener noreferrer" class="website-link">UCAM Universidad Católica San Antonio de Murcia</a>.</p>
+        <p><strong>🎓 Titulación académica oficial:</strong> Licenciada en Medicina y Cirugía (homologación oficial para ejercer la profesión médica en España de fecha 02/09/2020). Máster en Medicina Estética por la <a href="https://www.ucam.edu/" target="_blank" rel="noopener noreferrer" class="website-link">UCAM Universidad Católica San Antonio de Murcia</a> (formación universitaria de posgrado; en España la Medicina Estética no constituye una especialidad oficial MIR).</p>
         <p><strong>📜 Normas profesionales aplicables:</strong> Código de Deontología Médica de la Organización Médica Colegial (OMC), Ley 44/2003 (LOPS), Real Decreto 1907/1996, Real Decreto Legislativo 1/2015 y Decreto 4/2020 de Cantabria sobre publicidad sanitaria.</p>
         <p><strong>📍 Domicilio profesional:</strong> Centro Médico Lealtad, C. Lealtad, 12, Esc. A, 1º Izda, 39002 – Santander (Cantabria), España</p>
         <p><strong>📞 Teléfono:</strong> +34 691 58 97 89</p>
@@ -564,10 +564,12 @@ export const politicaPrivacidad = `
       <div class="section-content">
         <p><strong>🏥 Titular y Responsable:</strong> DIANA CATALINA TENJO MARROQUIN (Essentia Lux Aesthetic Medicine)</p>
         <p><strong>🪪 NIF:</strong> 60405779M</p>
+        <p><strong>🩺 Registro Sanitario:</strong> 06/2025/04211 (Centro Médico Lealtad · Unidad U.48 Medicina Estética · Consejería de Salud de Cantabria) · Colegiada n.º 390860228</p>
         <p><strong>📍 Domicilio profesional:</strong> Centro Médico Lealtad, C. Lealtad, 12, Esc. A, 1º Izda, 39002 – Santander (Cantabria), España</p>
         <p><strong>📞 Teléfono:</strong> +34 691 58 97 89</p>
         <p><strong>📧 Correo electrónico:</strong> <span class="contact-email">info@essluxam.com</span></p>
         <p><strong>🌐 Sitio web:</strong> <a href="https://www.essluxam.com/" target="_blank" class="website-link">https://www.essluxam.com/</a></p>
+        <p><strong>🛡️ Delegado de Protección de Datos (DPD):</strong> Conforme al artículo 34.1.l) de la LOPDGDD (Ley Orgánica 3/2018), la titular desarrolla su actividad asistencial (Unidad U.48) a título individual en consulta ubicada en el centro autorizado Centro Médico Lealtad (Registro 06/2025/04211), sin obligación de designar DPD propio respecto de su ejercicio individual. Puedes dirigir cualquier consulta de privacidad a <span class="contact-email">info@essluxam.com</span>.</p>
       </div>
     </section>
 
@@ -577,14 +579,15 @@ export const politicaPrivacidad = `
         <span class="section-text">Finalidad del tratamiento de los datos personales</span>
       </h2>
       <div class="section-content">
-        <p class="intro-text">En Essentia Lux Aesthetic Medicine tratamos los datos personales que se recaban a través de este sitio web con las siguientes finalidades:</p>
+        <p class="intro-text">En Essentia Lux Aesthetic Medicine tratamos los datos personales recabados a través de este sitio web y en consulta con las siguientes finalidades:</p>
         
         <div class="purposes-list">
-          <div class="purpose-item"><span class="purpose-icon">🤝</span>Mantener la relación comercial y prestar los servicios contratados.</div>
-          <div class="purpose-item"><span class="purpose-icon">📅</span>Gestionar citas, consultas y tratamientos estéticos solicitados.</div>
-          <div class="purpose-item"><span class="purpose-icon">💬</span>Atender solicitudes de información enviadas a través de los formularios de contacto.</div>
-          <div class="purpose-item"><span class="purpose-icon">📧</span>Enviar información comercial y novedades del sector, siempre que exista consentimiento previo.</div>
-          <div class="purpose-item"><span class="purpose-icon">📋</span>Cumplir con las obligaciones legales, administrativas y contables de la empresa.</div>
+          <div class="purpose-item"><span class="purpose-icon">🤝</span>Gestionar el registro de usuario, pedidos en la tienda online, pagos, envíos, devoluciones, desistimientos y atención posventa.</div>
+          <div class="purpose-item"><span class="purpose-icon">⚕️</span>Prestar asistencia médico-estética presencial, realizar la valoración clínica previa y custodiar la historia clínica de los pacientes (incluidos datos de salud estrictamente necesarios).</div>
+          <div class="purpose-item"><span class="purpose-icon">📅</span>Gestionar citas, consultas e inscripciones solicitadas por el usuario.</div>
+          <div class="purpose-item"><span class="purpose-icon">💬</span>Atender solicitudes de información y hojas de reclamaciones a distancia recibidas a través de los formularios o canales de contacto.</div>
+          <div class="purpose-item"><span class="purpose-icon">📧</span>Enviar comunicaciones informativas únicamente cuando exista consentimiento previo expreso.</div>
+          <div class="purpose-item"><span class="purpose-icon">📋</span>Cumplir con las obligaciones legales sanitarias, fiscales, contables y de consumo aplicables como titular profesional.</div>
         </div>
       </div>
     </section>
@@ -596,7 +599,10 @@ export const politicaPrivacidad = `
       </h2>
       <div class="section-content">
         <div class="highlight-box">
-          <p>Los datos personales se conservarán mientras se mantenga la relación comercial o hasta que solicites su supresión, así como durante los plazos necesarios para cumplir con obligaciones legales.</p>
+          <p><strong>Plazos legales específicos:</strong></p>
+          <p>• <strong>Historia clínica y datos sanitarios:</strong> mínimo de <strong>5 años</strong> desde la fecha de alta de cada proceso asistencial conforme al artículo 17 de la Ley 41/2002 de autonomía del paciente (o plazo superior mientras resulte necesario para la asistencia o defensa legal).</p>
+          <p>• <strong>Facturación, pedidos, desistimientos y contabilidad:</strong> entre <strong>4 y 6 años</strong> según la Ley General Tributaria y el Código de Comercio.</p>
+          <p>• <strong>Cuenta web, reclamaciones y consultas:</strong> mientras mantengas activa tu cuenta o durante los plazos necesarios para atender la solicitud y prescripción de posibles responsabilidades (o hasta que solicites su supresión).</p>
         </div>
       </div>
     </section>
@@ -604,15 +610,16 @@ export const politicaPrivacidad = `
     <section class="legal-section">
       <h2 class="section-title">
         <span class="section-number">4.</span>
-        <span class="section-text">Legitimación</span>
+        <span class="section-text">Legitimación y datos de salud (Art. 6 y Art. 9 RGPD)</span>
       </h2>
       <div class="section-content">
         <p class="intro-text">El tratamiento de tus datos se basa en:</p>
         
         <div class="legitimacy-list">
-          <div class="legitimacy-item"><span class="legitimacy-icon">📄</span>La ejecución de un contrato o solicitud previa de servicios.</div>
-          <div class="legitimacy-item"><span class="legitimacy-icon">✅</span>El consentimiento libre, específico e informado del usuario.</div>
-          <div class="legitimacy-item"><span class="legitimacy-icon">⚖️</span>El cumplimiento de obligaciones legales aplicables a DIANA CATALINA TENJO MARROQUIN (Essentia Lux Aesthetic Medicine).</div>
+          <div class="legitimacy-item"><span class="legitimacy-icon">📄</span><strong>Ejecución de un contrato o medidas precontractuales (art. 6.1.b RGPD):</strong> tramitación de pedidos, envíos, desistimientos y gestión de cuenta.</div>
+          <div class="legitimacy-item"><span class="legitimacy-icon">🩺</span><strong>Asistencia sanitaria y secreto profesional (art. 9.2.h RGPD):</strong> tratamiento de categorías especiales de datos (datos de salud) necesarios para valoración médica, indicación clínica y seguimiento de tratamientos médico-estéticos por profesional médico colegiada.</div>
+          <div class="legitimacy-item"><span class="legitimacy-icon">✅</span><strong>Consentimiento explícito (art. 6.1.a RGPD):</strong> registro web, formularios de contacto, inscripción en actividades o cookies analíticas opcionales. Tienes derecho a <strong>retirar tu consentimiento en cualquier momento</strong> sin que ello afecte a la licitud del tratamiento basado en el consentimiento previo a su retirada.</div>
+          <div class="legitimacy-item"><span class="legitimacy-icon">⚖️</span><strong>Cumplimiento de obligaciones legales (art. 6.1.c RGPD):</strong> normativa fiscal, consumo (TRLGDCU), autonomía del paciente (Ley 41/2002) y normativa sanitaria aplicable a DIANA CATALINA TENJO MARROQUIN.</div>
         </div>
       </div>
     </section>
@@ -620,23 +627,30 @@ export const politicaPrivacidad = `
     <section class="legal-section">
       <h2 class="section-title">
         <span class="section-number">5.</span>
-        <span class="section-text">Destinatarios</span>
+        <span class="section-text">Destinatarios y transferencias internacionales</span>
       </h2>
       <div class="section-content">
         <div class="info-box">
           <span class="info-icon">🔐</span>
-          <p>Los datos no se cederán a terceros, salvo obligación legal o cuando sea necesario para la prestación del servicio (por ejemplo, laboratorios, plataformas de mensajería segura o proveedores técnicos).</p>
+          <p>No cedemos tus datos a terceros con fines comerciales. Únicamente acceden a los datos los prestadores tecnológicos y colaboradores estrictamente necesarios bajo contrato de encargo de tratamiento o corresponsabilidad, además de Administraciones Públicas por obligación legal:</p>
         </div>
+        <p>• <strong>Doctoralia (Doctoralia Internet, S.L.):</strong> cuando accedes voluntariamente a su plataforma para reservar cita médica.</p>
+        <p>• <strong>Stripe Payments Europe, Ltd. / Stripe, Inc.:</strong> pasarela de pago y devoluciones en compras online.</p>
+        <p>• <strong>Supabase &amp; Vercel Inc.:</strong> base de datos de tienda/cuentas y alojamiento seguro del sitio web.</p>
+        <p>• <strong>Google LLC:</strong> correo corporativo SMTP y analítica web (<em>Google Analytics</em>, únicamente activado tras tu consentimiento expreso).</p>
+        <p>• <strong>Empresas de mensajería y transporte:</strong> exclusivamente dirección y teléfono necesarios para entregar y notificar pedidos de tienda.</p>
+        <p>• <strong>WhatsApp Ireland Limited (Meta):</strong> únicamente si decides escribirnos de forma voluntaria mediante enlace de WhatsApp.</p>
+        <p>En aquellos proveedores cuyos servidores o matrices puedan ubicarse fuera del Espacio Económico Europeo (por ejemplo, EE. UU.), se exigen garantías adecuadas conforme al Capítulo V del RGPD, tales como el Marco de Privacidad de Datos UE-EE.UU. (<em>EU-US Data Privacy Framework</em>) o Cláusulas Contractuales Tipo aprobadas por la Comisión Europea.</p>
       </div>
     </section>
 
     <section class="legal-section">
       <h2 class="section-title">
         <span class="section-number">6.</span>
-        <span class="section-text">Derechos de los usuarios</span>
+        <span class="section-text">Derechos de los usuarios y reclamación ante la AEPD</span>
       </h2>
       <div class="section-content">
-        <p>Podrás ejercer tus derechos enviando una solicitud a <span class="contact-email">info@essluxam.com</span> o por escrito a la dirección indicada en el punto 1:</p>
+        <p>Puedes retirar tu consentimiento en cualquier momento y ejercer tus derechos enviando solicitud a <span class="contact-email">info@essluxam.com</span> o por escrito a la dirección indicada en el punto 1 (así como darte de baja directamente desde el apartado <strong>Mi cuenta</strong>):</p>
         
         <div class="rights-container">
           <div class="rights-list">
@@ -648,6 +662,7 @@ export const politicaPrivacidad = `
             <span class="right-item">📦 Portabilidad</span>
           </div>
         </div>
+        <p style="margin-top: 12px;">Si consideras que el tratamiento de tus datos no se ajusta a la normativa vigente, tienes derecho a <strong>presentar una reclamación ante la autoridad de control competente: Agencia Española de Protección de Datos (AEPD)</strong> a través de <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer" class="website-link">www.aepd.es</a> (art. 13.2.d del RGPD).</p>
       </div>
     </section>
 
@@ -999,10 +1014,18 @@ export const politicaCookies = `
           <div class="cookie-type">
             <div class="cookie-type-header">
               <span class="cookie-type-icon">📊</span>
-              <h3>Cookies analíticas (Google Analytics)</h3>
+              <h3>Cookies analíticas de terceros (Google Analytics)</h3>
             </div>
-            <p>Permiten medir la audiencia y uso agregado de la web (identificador G-NQ2FFYDLSW). Permanecen bloqueadas por defecto y solo se activan si otorgas tu consentimiento explícito en el panel inicial o en la configuración.</p>
+            <p>Permiten medir la audiencia y uso agregado de la web (identificador G-NQ2FFYDLSW, proveedor Google LLC). Permanecen bloqueadas por defecto y solo se activan si otorgas tu consentimiento explícito en el panel inicial o en la configuración.</p>
           </div>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 16px;">
+          <p><strong>Inventario detallado de cookies y almacenamiento local en este dominio:</strong></p>
+          <p>• <strong>sb-*-auth-token</strong> (Supabase · Técnica necesaria): mantiene la sesión autenticada del cliente en Mi cuenta y Tienda. Duración: sesión / renovación hasta cierre de sesión.</p>
+          <p>• <strong>__stripe_mid, __stripe_sid</strong> (Stripe Payments · Técnica/antifraude): únicamente en el paso de pago en pasarela Stripe para prevenir fraude y procesar el cobro con tarjeta. Duración: sesión hasta 1 año según Stripe.</p>
+          <p>• <strong>_ga, _ga_NQ2FFYDLSW, _gid</strong> (Google LLC · Analítica de terceros): distinguen sesiones y recopilan métricas estadísticas agregadas de visitas. <strong>Bloqueadas por defecto</strong>; solo se instalan tras pulsar «Aceptar todas» o activar Analíticas en «Configurar». Duración: 24 horas (_gid) / hasta 2 años (_ga).</p>
+          <p>• <strong>Almacenamiento local (localStorage técnico necesario):</strong> <code>essentia-cookie-consent-v1</code> (guarda tu elección de cookies máx. 24 meses), <code>essentia-cart</code> (conserva los artículos añadidos al carrito) y <code>essentia-theme</code> (preferencia visual).</p>
         </div>
       </div>
     </section>
@@ -1043,23 +1066,23 @@ export const politicaCookies = `
           <p>Puedes permitir, bloquear o eliminar las cookies instaladas en tu dispositivo mediante la configuración de tu navegador. Ten en cuenta que desactivar ciertas cookies podría afectar al funcionamiento del sitio.</p>
         </div>
         <div class="browsers-grid">
-          <a href="http://windows.microsoft.com/es-es/windows-vista/Block-or-allow-cookies" target="_blank" class="browser-link">
+          <a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer" class="browser-link">
             <div class="browser-icon">🌐</div>
-            <span>Internet Explorer / Edge</span>
+            <span>Microsoft Edge</span>
           </a>
-          <a href="http://support.mozilla.org/es/kb/impedir-que-los-sitios-web-guarden-sus-preferencia" target="_blank" class="browser-link">
+          <a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener noreferrer" class="browser-link">
             <div class="browser-icon">🦊</div>
             <span>Mozilla Firefox</span>
           </a>
-          <a href="https://support.google.com/accounts/answer/61416?hl=es" target="_blank" class="browser-link">
+          <a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener noreferrer" class="browser-link">
             <div class="browser-icon">🌈</div>
             <span>Google Chrome</span>
           </a>
-          <a href="http://safari.helpmax.net/es/privacidad-y-seguridad/como-gestionar-las-cookies/" target="_blank" class="browser-link">
+          <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" class="browser-link">
             <div class="browser-icon">🧭</div>
             <span>Safari</span>
           </a>
-          <a href="http://help.opera.com/Linux/10.60/es-ES/cookies.html" target="_blank" class="browser-link">
+          <a href="https://help.opera.com/en/latest/web-preferences/#cookies" target="_blank" rel="noopener noreferrer" class="browser-link">
             <div class="browser-icon">🎭</div>
             <span>Opera</span>
           </a>
@@ -1120,7 +1143,7 @@ export const politicaCookies = `
               <div class="option-icon">⚙️</div>
               <div class="option-content">
                 <h4>Configurar preferencias y revocar</h4>
-                <p>Puedes activar o desactivar categorías de forma granular en cualquier momento desde el enlace permanente <strong>«Configurar cookies»</strong> disponible en el pie de página (preferencia conservada durante un máximo de 24 meses).</p>
+                <p>Puedes activar o desactivar las cookies analíticas de forma independiente en cualquier momento desde el enlace permanente <strong>«Configurar cookies»</strong> disponible en el pie de página (preferencia conservada durante un máximo de 24 meses).</p>
               </div>
             </div>
           </div>
@@ -1520,7 +1543,7 @@ export const condicionesVenta = `
         <p class="intro-text">De acuerdo con la Ley 34/2002 (LSSI-CE) y el Real Decreto Legislativo 1/2007 (TRLGDCU), se facilitan los datos identificativos del prestador responsable de la tienda online:</p>
         <p><strong>🏥 Titular:</strong> DIANA CATALINA TENJO MARROQUIN (nombre comercial: Essentia Lux Aesthetic Medicine)</p>
         <p><strong>🪪 NIF:</strong> 60405779M</p>
-        <p><strong>🩺 Registro Sanitario:</strong> 06/2025/04211 (Centro Médico Lealtad · Consejería de Salud de Cantabria)</p>
+        <p><strong>🩺 Registro Sanitario:</strong> 06/2025/04211 (Centro Médico Lealtad · Unidad U.48 Medicina Estética · Consejería de Salud de Cantabria)</p>
         <p><strong>⚕️ Colegiación Médica:</strong> Colegio Oficial de Médicos de Cantabria · N.º de colegiada: 390860228</p>
         <p><strong>📍 Domicilio profesional:</strong> Centro Médico Lealtad, C. Lealtad, 12, Esc. A, 1º Izda, 39002 – Santander (Cantabria), España</p>
         <p><strong>📞 Teléfono de atención:</strong> +34 691 58 97 89</p>
@@ -1541,14 +1564,14 @@ export const condicionesVenta = `
     <section class="legal-section">
       <h2 class="section-title">
         <span class="section-number">3.</span>
-        <span class="section-text">Proceso de compra y acuse de recibo</span>
+        <span class="section-text">Proceso de compra, archivo del contrato y acuse de recibo</span>
       </h2>
       <div class="section-content">
         <p>El contrato se formaliza en castellano siguiendo estos pasos técnicos:</p>
-        <p>1. Selección de los productos y unidades deseadas en <strong>/tienda</strong> y revisión en <strong>/carrito</strong> (donde podrás modificar cantidades o introducir un código de descuento válido antes de pagar).</p>
-        <p>2. Identificación mediante tu cuenta de usuario en la web y aceptación expresa de estas Condiciones Generales de Contratación y de la Política de Privacidad.</p>
-        <p>3. Confirmación mediante el botón <strong>«Pedido con obligación de pago»</strong> y tramitación segura a través de la pasarela <strong>Stripe</strong>, donde indicarás la dirección de entrega y los datos de pago.</p>
-        <p>Una vez completado el pago, visualizarás la confirmación inmediata en pantalla y podrás consultar tu historial y detalle de pedido en el apartado <strong>Mi cuenta</strong>, recibiendo confirmación electrónica del pedido dentro del plazo máximo legal de 24 horas.</p>
+        <p>1. Selección de los productos y unidades deseadas en <strong>/tienda</strong> y revisión en <strong>/carrito</strong> (donde introducirás tu código postal para calcular los gastos de envío, podrás aplicar un código de descuento válido y aceptar estas Condiciones Generales y la Política de Privacidad).</p>
+        <p>2. Identificación mediante tu cuenta de usuario en la web para garantizar trazabilidad del envío, seguimiento y ejercicio directo de derechos.</p>
+        <p>3. Confirmación mediante el botón <strong>«Pedido con obligación de pago»</strong> y tramitación segura a través de la pasarela <strong>Stripe</strong>, donde indicarás la dirección completa de entrega y los datos de pago.</p>
+        <p><strong>Archivo y confirmación electrónica (art. 27.1.b y 28 LSSI-CE):</strong> Tras completarse el pago, el prestador archiva el registro electrónico del pedido en tu historial accesible desde <strong>Mi cuenta</strong> y genera automáticamente un <strong>correo electrónico de confirmación del pedido</strong> con el desglose completo dentro de las 24 horas siguientes. Las presentes Condiciones Generales permanecen permanentemente accesibles en <a href="/condiciones-venta" class="website-link">/condiciones-venta</a> para su consulta o descarga.</p>
       </div>
     </section>
 
@@ -1558,44 +1581,58 @@ export const condicionesVenta = `
         <span class="section-text">Precios, impuestos, gastos de envío y medios de pago</span>
       </h2>
       <div class="section-content">
-        <p>Todos los precios se expresan en <strong>euros (€)</strong> e incluyen los impuestos legalmente aplicables según la ficha de cada producto.</p>
-        <p><strong>Gastos de envío:</strong> [COMPLETAR: indicar importe de gastos de envío o umbral de envío gratuito]. Cualquier coste adicional aplicable se desglosa expresamente antes de confirmar la operación en la pasarela Stripe.</p>
-        <p>El pago se efectúa mediante tarjeta de crédito o débito a través de la plataforma segura <strong>Stripe</strong>, sin que Essentia Lux almacene los datos completos de tu tarjeta.</p>
+        <p>Todos los precios se expresan en <strong>euros (€)</strong> e <strong>incluyen el IVA</strong> y demás impuestos legalmente aplicables, tal como se muestra en el catálogo, ficha de producto y resumen del carrito.</p>
+        <div class="highlight-box">
+          <p><strong>Gastos de envío por destino en España:</strong></p>
+          <p>• <strong>Ciudad de Santander y pueblos cercanos (alrededor de 20 km): 0,00 € (envío gratuito).</strong> Incluye Santander (39001–39012, 39070, 39071, 39080), Santa Cruz de Bezana (39100, 39108–39110), Camargo / Maliaño / Muriedas (39600, 39608, 39609), El Astillero / Guarnizo (39610, 39611, 39613), Piélagos / Liencres / Renedo (39120, 39470, 39477–39479, 39612), Villaescusa (39690, 39692), Medio Cudeyo / Solares (39619, 39710, 39718, 39724), Marina de Cudeyo / Pedreña (39130, 39719, 39725, 39792), Miengo / Mogro (39310, 39312, 39318), Ribamontán al Mar / Somo / Loredo (39140, 39150, 39160), Penagos (39627), Entrambasaguas (39715), Ribamontán al Monte (39794) y Polanco (39313).</p>
+          <p>• <strong>Resto de destinos en España: 10,00 € (IVA incluido).</strong></p>
+        </div>
+        <p style="margin-top: 10px;">El importe exacto del envío se calcula en el carrito antes de pulsar «Pedido con obligación de pago» y se refleja desglosado en la pasarela Stripe. Si la dirección finalmente introducida en Stripe corresponde a un código postal fuera del área gratuita, se aplicará la tarifa estándar de 10,00 €.</p>
+        <p>El pago se efectúa mediante tarjeta a través de la plataforma segura <strong>Stripe</strong>, sin que Essentia Lux almacene los datos completos de tu tarjeta.</p>
       </div>
     </section>
 
     <section class="legal-section">
       <h2 class="section-title">
         <span class="section-number">5.</span>
-        <span class="section-text">Envíos y plazos de entrega</span>
+        <span class="section-text">Envíos, plazos de entrega y seguimiento</span>
       </h2>
       <div class="section-content">
-        <p>Se realizan envíos dentro del territorio español habilitado en la pasarela de compra (con cobertura habitual en Cantabria y resto de España peninsular). El plazo estimado de entrega es de <strong>[COMPLETAR: ej. 24-72 horas laborables]</strong> y, en todo caso, no superará el plazo máximo legal de <strong>30 días naturales</strong> desde la confirmación del pedido.</p>
+        <p>• <strong>Preparación y salida de pedido:</strong> Todos los pedidos se envían en las <strong>primeras 24 a 48 horas (días hábiles)</strong> desde la solicitud.</p>
+        <p>• <strong>Santander y pueblos cercanos (~20 km):</strong> la entrega se realiza dentro de ese mismo plazo de <strong>24 a 48 horas hábiles</strong>.</p>
+        <p>• <strong>Resto de destinos en España:</strong> tras despacharse en las primeras 24–48 horas hábiles, la entrega se realizará en los <strong>plazos indicados por la empresa de envíos</strong> (y, en todo caso, dentro del máximo legal de <strong>30 días naturales</strong>).</p>
+        <p>• <strong>Seguimiento:</strong> Todos los envíos incluyen <strong>código de seguimiento y notificación de la entrega</strong>.</p>
       </div>
     </section>
 
     <section class="legal-section">
       <h2 class="section-title">
         <span class="section-number">6.</span>
-        <span class="section-text">Derecho de desistimiento (14 días naturales)</span>
+        <span class="section-text">Derecho de desistimiento (14 días naturales) y cancelación automática</span>
       </h2>
       <div class="section-content">
         <div class="highlight-box">
           <p><strong>Plazo general:</strong> Dispones de un plazo de <strong>14 días naturales</strong> desde el día en que tú o un tercero por ti indicado (distinto del transportista) recibáis materialmente el producto para desistir del contrato sin necesidad de justificación.</p>
         </div>
         <p style="margin-top: 10px;"><strong>Excepción legal aplicable a cosmética e higiene (art. 103.e del TRLGDCU):</strong> El derecho de desistimiento <strong>no será aplicable</strong> al suministro de bienes precintados que no sean aptos para ser devueltos por razones de protección de la salud o de higiene y que hayan sido desprecintados tras la entrega.</p>
-        <p><strong>Cómo ejercerlo:</strong> Envía una comunicación inequívoca antes de que venza el plazo de 14 días al correo <span class="contact-email">info@essluxam.com</span> o por escrito a Centro Médico Lealtad, C. Lealtad, 12, Esc. A, 1º Izda, 39002 – Santander (Cantabria), indicando tu nombre, número de pedido, producto y fecha de recepción.</p>
-        <p><strong>Reembolso:</strong> En caso de desistimiento procedente, reembolsaremos los pagos recibidos (incluidos los costes de entrega estándar inicial si los hubiera) sin demora indebida y, en todo caso, en un plazo máximo de <strong>14 días naturales</strong> desde la fecha en que se nos informe de la decisión, utilizando el mismo medio de pago empleado en la compra (pudiendo retener el reembolso hasta recibir los bienes en perfecto estado y sin desprecintar).</p>
+        <p><strong>Cómo ejercerlo y cancelación automática:</strong> Puedes ejercer el desistimiento de forma electrónica e inmediata a través de nuestro <a href="/desistimiento" class="website-link">Formulario de Desistimiento Automático (/desistimiento)</a> (accesible también desde cada pedido en <strong>Mi cuenta</strong>), que cancela el pedido, ordena automáticamente el reembolso íntegro en Stripe y envía justificante en soporte duradero a tu correo electrónico. También puedes enviar el modelo oficial por correo a <span class="contact-email">info@essluxam.com</span> o por escrito a Centro Médico Lealtad, C. Lealtad, 12, Esc. A, 1º Izda, 39002 – Santander (Cantabria).</p>
+        <p><strong>Costes de devolución y reembolso (art. 97.1.j y 108 TRLGDCU):</strong> Si solicitas el desistimiento antes de la expedición, no habrá coste alguno de envío ni devolución. Si el pedido ya hubiera sido entregado, <strong>el consumidor asumirá el coste directo de devolución de los bienes precintados</strong> hasta nuestro domicilio en Santander (salvo producto defectuoso o error de envío). Reembolsaremos los pagos recibidos (incluido el coste de entrega estándar inicial si existió) en un máximo de <strong>14 días naturales</strong> mediante el mismo medio de pago (Stripe), pudiendo retener la devolución material hasta recibir el producto precintado o prueba de envío.</p>
+        <div class="info-box" style="margin-top: 10px; display: block;">
+          <p style="margin:0 0 4px 0;"><strong>Modelo de formulario de desistimiento (Anexo I.B RDL 1/2007):</strong></p>
+          <p style="margin:0;font-size:12px;">A la atención de DIANA CATALINA TENJO MARROQUIN (NIF 60405779M), C. Lealtad, 12, Esc. A, 1º Izda, 39002 Santander, info@essluxam.com: Por la presente le comunico que desisto de mi contrato de venta del siguiente bien [referencia de pedido/producto], pedido el [fecha] / recibido el [fecha], nombre del consumidor [nombre], domicilio [dirección], firma (si es en papel) y fecha. <a href="/desistimiento" class="website-link">Cumplimentar online aquí</a>.</p>
+        </div>
       </div>
     </section>
 
     <section class="legal-section">
       <h2 class="section-title">
         <span class="section-number">7.</span>
-        <span class="section-text">Garantía legal, reclamaciones y fuero</span>
+        <span class="section-text">Garantía legal, hojas de reclamaciones a distancia, RAL y fuero</span>
       </h2>
       <div class="section-content">
-        <p>Los productos cuentan con la <strong>garantía legal de 3 años</strong> por falta de conformidad prevista en el TRLGDCU, así como con atención posventa a través de <span class="contact-email">info@essluxam.com</span> y el teléfono +34 691 58 97 89. Existen hojas de reclamaciones a disposición de los consumidores en el centro físico.</p>
+        <p>Los productos cuentan con la <strong>garantía legal de 3 años</strong> por falta de conformidad prevista en el TRLGDCU, así como con atención posventa a través de <span class="contact-email">info@essluxam.com</span> y el teléfono +34 691 58 97 89.</p>
+        <p><strong>Hojas de reclamaciones a distancia (Cantabria · Ley 1/2006 y Decreto 21/2021):</strong> Existen hojas de reclamaciones a disposición de los consumidores tanto en el centro físico como por vía telemática a través de nuestra sección <a href="/reclamaciones" class="website-link">Hojas de Reclamaciones a Distancia (/reclamaciones)</a>, donde puedes registrar tu reclamación con acuse de recibo automático y plazo máximo legal de respuesta de 1 mes, o acceder a los canales oficiales de Consumo del Gobierno de Cantabria (<a href="https://comercioyconsumodecantabria.es/" target="_blank" rel="noopener noreferrer" class="website-link">comercioyconsumodecantabria.es</a>).</p>
+        <p><strong>Resolución alternativa de litigios (Ley 7/2017):</strong> El titular no se encuentra adherido con carácter previo obligatorio a una Junta Arbitral de Consumo u entidad RAL específica (sin perjuicio de valorar su aceptación caso por caso). En cumplimiento del Reglamento (UE) 2024/3228, la plataforma europea de resolución de litigios en línea (ODR) quedó clausurada definitivamente el 20 de julio de 2025.</p>
         <p>Estas condiciones se rigen por la legislación española, sometiéndose las partes a los juzgados y tribunales competentes conforme a la normativa vigente en materia de consumidores y usuarios.</p>
       </div>
     </section>

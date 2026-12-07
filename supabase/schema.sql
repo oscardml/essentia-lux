@@ -152,6 +152,19 @@ as $$
   where id = p_product_id;
 $$;
 
+create or replace function public.increment_product_stock(
+  p_product_id uuid,
+  p_quantity   int
+)
+returns void
+language sql
+security definer set search_path = public
+as $$
+  update public.products
+  set stock = stock + p_quantity
+  where id = p_product_id;
+$$;
+
 
 -- ------------------------------------------------------------
 -- 5. DISCOUNT_CODES (Codigos fisicos de tarjeta)
