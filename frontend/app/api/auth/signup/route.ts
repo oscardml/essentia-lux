@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getTrustedAuthSiteUrl } from "@/lib/auth-url";
+import { buildAuthConfirmPath } from "@/lib/auth-redirect";
 import { sendSignupConfirmationEmail } from "@/lib/email";
 import { validateOptionalNifCif } from "@/lib/tax-id";
 
@@ -119,9 +120,11 @@ export async function POST(request: Request) {
   }
 
   const siteUrl = getTrustedAuthSiteUrl(request);
-  const confirmUrl = `${siteUrl}/auth/callback?token_hash=${encodeURIComponent(
-    hashedToken
-  )}&type=signup&next=/mi-cuenta`;
+  const confirmUrl = `${siteUrl}${buildAuthConfirmPath({
+    tokenHash: hashedToken,
+    type: "signup",
+    next: "/mi-cuenta",
+  })}`;
 
   const emailResult = await sendSignupConfirmationEmail({
     email: cleanEmail,
