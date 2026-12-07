@@ -137,6 +137,7 @@ export default function ProductCard({ product }: { product: Product }) {
                 >
                   {formatPrice(product.price_cents, product.currency)}
                 </motion.span>
+                <span className="text-[11px] text-gray-500">IVA incluido</span>
                 {!agotado && product.stock <= 5 && (
                   <span className="text-[11px] font-medium text-amber-600">
                     ¡Solo quedan {product.stock}!

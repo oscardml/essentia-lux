@@ -78,7 +78,7 @@ export default function RegistroPage() {
         <div className="bg-gradient-to-r from-[#6A806C] to-[#AF7E44] px-8 py-6">
           <h1 className="text-2xl font-bold text-white">Crear cuenta</h1>
           <p className="text-white/80 mt-2">
-            Regístrate y disfruta de ventajas exclusivas para socios
+            Gestiona tus pedidos, seguimiento de envíos y códigos promocionales
           </p>
         </div>
 
@@ -155,7 +155,7 @@ export default function RegistroPage() {
               </span>
             </label>
             <p className="text-[11px] text-gray-500 leading-relaxed pl-6">
-              Responsable: Diana Catalina Tenjo Marroquín (NIF 60405779M). Finalidad: gestión de tu solicitud y registro de usuario. Legitimación: consentimiento. Derechos: acceso, rectificación, supresión y demás derechos en la Política de Privacidad.
+              Responsable: Diana Catalina Tenjo Marroquín (NIF 60405779M, info@essluxam.com). Finalidad: gestión de tu solicitud y registro de usuario. Legitimación: consentimiento (retirable en cualquier momento). Derechos: acceso, rectificación, supresión, oposición, limitación, portabilidad y reclamación ante la AEPD según la Política de Privacidad.
             </p>
           </div>
 

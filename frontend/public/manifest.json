@@ -1,0 +1,22 @@
+{
+  "name": "Essentia Lux Aesthetic Medicine",
+  "short_name": "Essentia Lux",
+  "description": "Medicina estética en Santander (Unidad U.48 · Centro Médico Lealtad) y dermocosmética profesional.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#AF7E44",
+  "lang": "es-ES",
+  "icons": [
+    {
+      "src": "/icono.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icono.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

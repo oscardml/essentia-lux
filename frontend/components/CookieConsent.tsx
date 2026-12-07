@@ -167,7 +167,7 @@ export default function CookieConsent() {
                   <span>Uso de cookies en Essentia Lux</span>
                 </p>
                 <p>
-                  Utilizamos cookies técnicas necesarias para el funcionamiento de la web, tu sesión y tu carrito, y cookies analíticas propias o de terceros (<strong>Google Analytics</strong>) para medir la audiencia de forma estadística. Puedes{" "}
+                  Utilizamos cookies técnicas necesarias para el funcionamiento de la web, tu sesión y tu carrito, y cookies analíticas de terceros (<strong>Google Analytics</strong>) para medir la audiencia de forma estadística. Puedes{" "}
                   <strong>aceptar todas</strong>, <strong>rechazar todas</strong> las no esenciales o{" "}
                   <strong>configurar</strong> tus preferencias en cualquier momento desde el pie de página. Más información en la{" "}
                   <Link

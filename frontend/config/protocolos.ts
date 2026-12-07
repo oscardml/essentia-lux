@@ -157,7 +157,7 @@ export const PROTOCOLOS_INTEGRALES: ProtocoloIntegral[] = [
     description:
       "Sinergia regenerativa enfocada en estimular el colágeno, unificar la textura cutánea y devolver luminosidad al rostro desde el interior.",
     procedures: [
-      "Bioestimulación facial con plasma rico en plaquetas",
+      "Bioestimulación autóloga facial",
       "Peeling químico médico",
       "Asesoramiento dermocosmético personalizado",
     ],
@@ -196,7 +196,7 @@ export const PROTOCOLOS_INTEGRALES: ProtocoloIntegral[] = [
       "Abordaje tricológico concebido para nutrir la raíz, activar la microcirculación del cuero cabelludo y estimular un crecimiento vigoroso y resistente.",
     procedures: [
       "Protocolo personalizado de mesoterapia capilar",
-      "Bioestimulación con plasma rico en plaquetas",
+      "Bioestimulación autóloga capilar",
       "Seguimiento y pauta médica capilar personalizada en consulta",
       "Valoración tricológica personalizada en consulta",
     ],

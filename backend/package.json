@@ -1,7 +1,7 @@
 {
   "name": "essentia-lux-backend",
   "version": "1.0.0",
-  "description": "Backend API para Centro Médico Essentia Lux",
+  "description": "API legada (desactivada por defecto) de Essentia Lux",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

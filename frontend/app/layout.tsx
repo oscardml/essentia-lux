@@ -34,11 +34,11 @@ export const metadata: Metadata = {
     default: "Essentia Lux - Medicina Estética en Santander | Tratamientos Faciales y Corporales",
     template: "%s | Essentia Lux"
   },
-  description: "Centro de medicina estética en Santander. Tratamientos faciales, corporales y capilares con tecnología médica avanzada. Armonización facial, tratamiento de líneas de expresión con neuromodulador, mesoterapia, peeling y más. ¡Solicita tu valoración!",
+  description: "Medicina estética en Santander (Unidad U.48 en Centro Médico Lealtad) por la Dra. Diana Catalina Tenjo Marroquín. Tratamientos faciales, corporales y capilares: armonización facial, corrector de arrugas, mesoterapia, peeling y dermocosmética.",
   keywords: [
     "medicina estética Santander",
     "tratamientos faciales",
-    "tratamiento de líneas de expresión con neuromodulador",
+    "corrector de arrugas",
     "armonización facial",
     "mesoterapia",
     "peeling químico",
@@ -51,7 +51,8 @@ export const metadata: Metadata = {
     "radiofrecuencia",
     "criolipólisis",
     "mesoterapia capilar",
-    "clínica estética Santander"
+    "consulta medicina estética Santander",
+    "Centro Médico Lealtad Santander"
   ],
   authors: [{ name: "DIANA CATALINA TENJO MARROQUIN - Essentia Lux Aesthetic Medicine" }],
   creator: "DIANA CATALINA TENJO MARROQUIN",
@@ -86,7 +87,7 @@ export const metadata: Metadata = {
   
   openGraph: {
     title: "Essentia Lux - Medicina Estética en Santander",
-    description: "Centro de medicina estética con tratamientos faciales, corporales y capilares. Tecnología avanzada y resultados profesionales. ¡Agenda tu valoración!",
+    description: "Medicina estética en Santander (Unidad U.48 · Centro Médico Lealtad). Tratamientos faciales, corporales, capilares y tienda dermocosmética.",
     url: "https://www.essluxam.com",
     siteName: "Essentia Lux",
     images: [
@@ -94,7 +95,7 @@ export const metadata: Metadata = {
         url: "/Logo-essentia-lux.jpeg",
         width: 1200,
         height: 630,
-        alt: "Essentia Lux - Centro de Medicina Estética",
+        alt: "Essentia Lux Aesthetic Medicine - Santander",
       },
     ],
     locale: "es_ES",
@@ -104,16 +105,15 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Essentia Lux - Medicina Estética en Santander",
-    description: "Centro de medicina estética con tratamientos faciales, corporales y capilares. Tecnología avanzada y resultados profesionales.",
+    description: "Medicina estética en Santander (Unidad U.48 · Centro Médico Lealtad). Tratamientos faciales, corporales y capilares tras valoración clínica.",
     images: ["/Logo-essentia-lux.jpeg"],
   },
   
   verification: {
-    google: "_CXIy8zuF_026lUoLOSQLHqeYsmH0pw47Ox2IiQZ1LI",
-  },
-  
-  alternates: {
-    canonical: "https://www.essluxam.com",
+    google: [
+      "_CXIy8zuF_026lUoLOSQLHqeYsmH0pw47Ox2IiQZ1LI",
+      "_CXIy8zuF_026lUoLOSQLHqeY6Lnfx29oUE5P8s4LZ8",
+    ],
   },
 };
 
@@ -146,8 +146,6 @@ export default function RootLayout({
         <meta name="contact" content="info@essluxam.com" />
         <meta name="author" content="DIANA CATALINA TENJO MARROQUIN" />
         
-        <meta name="google-site-verification" content="_CXIy8zuF_026lUoLOSQLHqeY6Lnfx29oUE5P8s4LZ8" />
-        
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -158,7 +156,8 @@ export default function RootLayout({
               "name": "Essentia Lux Aesthetic Medicine",
               "legalName": "DIANA CATALINA TENJO MARROQUIN",
               "taxID": "60405779M",
-              "description": "Centro de medicina estética especializado en tratamientos faciales, corporales y capilares con tecnología avanzada.",
+              "identifier": "Registro Sanitario 06/2025/04211 · Centro Médico Lealtad · Unidad U.48",
+              "description": "Actividad médico-estética de la Dra. Diana Catalina Tenjo Marroquín (Unidad U.48) en Centro Médico Lealtad, Santander, y tienda dermocosmética.",
               "url": "https://www.essluxam.com",
               "telephone": "+34691589789",
               "priceRange": "€€",
@@ -166,7 +165,7 @@ export default function RootLayout({
               "logo": "https://www.essluxam.com/icono.png",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Centro Médico Lealtad. C. Lealtad, 12, Esc A 1º Izda, 39002 Santander, Cantabria, España",
+                "streetAddress": "C. Lealtad, 12, Esc. A, 1º Izda (Centro Médico Lealtad)",
                 "addressLocality": "Santander",
                 "addressRegion": "Cantabria",
                 "postalCode": "39002",
@@ -187,14 +186,17 @@ export default function RootLayout({
               ],
               "sameAs": [
                 "https://www.instagram.com/essentialux_am",
-                "https://linkedin.com/in/dracatalinatenjo"
+                "https://linkedin.com/in/dracatalinatenjo",
+                "https://www.doctoralia.es/perfil/catalina-tenjo",
+                "https://www.doctoralia.es/clinicas/essentia-lux-aesthetic-medicine"
               ],
-              "medicalSpecialty": "Aesthetic Medicine",
+              "medicalSpecialty": "Dermatology",
+              "knowsAbout": ["Medicina Estética (U.48)", "Dermocosmética"],
               "availableService": [
                 {
                   "@type": "MedicalProcedure",
                   "name": "Tratamientos Faciales",
-                  "description": "Armonización facial, tratamiento de líneas de expresión con neuromodulador, mesoterapia, peeling químico"
+                  "description": "Armonización facial, corrector de arrugas de expresión, mesoterapia, peeling químico"
                 },
                 {
                   "@type": "MedicalProcedure",
@@ -204,7 +206,7 @@ export default function RootLayout({
                 {
                   "@type": "MedicalProcedure",
                   "name": "Tratamientos Capilares",
-                  "description": "Mesoterapia capilar, bioestimulación con PRP"
+                  "description": "Mesoterapia capilar, bioestimulación autóloga"
                 }
               ]
             })
