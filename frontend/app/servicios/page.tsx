@@ -309,9 +309,6 @@ export default function ServiciosPage() {
               </p>
             </div>
 
-            {/* Bloque protagonista Opción A: Selector comparativo Serie Sculpt */}
-            <SerieSculptShowcase initialNivelId={serieSculptNivelId} />
-
             {/* Grid de protocolos faciales, regenerativos, capilares y de mirada */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
               {PROTOCOLOS_INTEGRALES.map((protocolo) => {
@@ -331,6 +328,9 @@ export default function ServiciosPage() {
                 );
               })}
             </div>
+
+            {/* Bloque Opción A: Selector comparativo Serie Sculpt al final de la página */}
+            <SerieSculptShowcase initialNivelId={serieSculptNivelId} />
 
             {/* Línea divisora decorativa */}
             <div className="my-8 sm:my-12 md:my-16 flex items-center justify-center">

@@ -98,7 +98,7 @@ export const SERIE_SCULPT: SerieSculptNivel[] = [
     enfoqueBadge: "Remodelación multizona",
     idealPara:
       "Indicado cuando existe mayor acúmulo en varias regiones y se busca reducir volumen preservando la elasticidad del tejido.",
-    file: "/Sculpt Lux.png",
+    file: "/Sculpt-lux.jpg",
     imageAlt: "Protocolo Sculpt Lux de remodelación corporal avanzada",
     description:
       "Abordaje integral para tratar la adiposidad localizada, estilizar el contorno y mejorar la estructura cutánea bajo criterio clínico.",
@@ -256,16 +256,6 @@ export const TOTAL_PROTOCOLOS_AUTOR =
   SERIE_SCULPT.length + PROTOCOLOS_INTEGRALES.length;
 
 export const PROTOCOLOS_DESTACADOS_HOME: ProtocoloDestacadoHome[] = [
-  {
-    id: "serie-sculpt",
-    href: "/servicios?seccion=protocolos#serie-sculpt",
-    file: "/Sculpt Lux.png",
-    alt: "Serie Sculpt — Protocolos corporales en tres grados de intensidad",
-    categoria: "Serie Corporal · 3 Niveles",
-    nombreCorto: "Serie Sculpt",
-    beneficioClinico:
-      "Definición focalizada, remodelación avanzada o transformación médica supervisada.",
-  },
   ...PROTOCOLOS_INTEGRALES.filter((protocolo) => protocolo.destacado).map(
     (protocolo) => ({
       id: protocolo.id,
@@ -277,4 +267,14 @@ export const PROTOCOLOS_DESTACADOS_HOME: ProtocoloDestacadoHome[] = [
       beneficioClinico: protocolo.beneficioClinico,
     })
   ),
+  {
+    id: "serie-sculpt",
+    href: "/servicios?seccion=protocolos#serie-sculpt",
+    file: "/Sculpt-lux.jpg",
+    alt: "Serie Sculpt — Protocolos corporales en tres grados de intensidad",
+    categoria: "Serie Corporal · 3 Niveles",
+    nombreCorto: "Serie Sculpt",
+    beneficioClinico:
+      "Definición focalizada, remodelación avanzada o transformación médica supervisada.",
+  },
 ];

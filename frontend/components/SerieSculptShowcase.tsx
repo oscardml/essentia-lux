@@ -44,7 +44,7 @@ export default function SerieSculptShowcase({
     <section
       id="serie-sculpt"
       aria-labelledby="serie-sculpt-titulo"
-      className="scroll-mt-44 lg:scroll-mt-52 mb-10 sm:mb-14"
+      className="scroll-mt-44 lg:scroll-mt-52 mt-10 sm:mt-14"
     >
       <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#C59D5F]/35 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F7F2E9] shadow-elegant-lg">
         {/* Línea superior en dorado cepillado */}
