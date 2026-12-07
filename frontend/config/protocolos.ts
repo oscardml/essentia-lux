@@ -75,7 +75,7 @@ export const SERIE_SCULPT: SerieSculptNivel[] = [
     enfoqueBadge: "Adiposidad localizada leve",
     idealPara:
       "Pensado para siluetas armónicas que buscan estilizar áreas concretas y ganar tonicidad.",
-    file: "/Sculpt.jpg",
+    file: "/Sculpt.jpeg",
     imageAlt: "Tratamiento médico corporal Sculpt para definición localizada",
     description:
       "Abordaje de precisión que actúa sobre zonas rebeldes, estimula el drenaje linfático y optimiza la firmeza cutánea mediante apoyo nutricional y aparatología selectiva.",
@@ -121,7 +121,7 @@ export const SERIE_SCULPT: SerieSculptNivel[] = [
     enfoqueBadge: "Reducción global y control ponderal",
     idealPara:
       "Diseñado para acompañar procesos de descenso de peso, remodelar la figura de manera progresiva y proteger la tonicidad de la piel.",
-    file: "/Sculpt Lux Intensive.jpg",
+    file: "/Sculpt-lux-intensive.jpeg",
     imageAlt: "Programa médico corporal Sculpt Lux Intensive",
     description:
       "Programa clínico de alta intensidad que coordina supervisión metabólica con tecnologías avanzadas de modelado, drenaje y reafirmación.",
