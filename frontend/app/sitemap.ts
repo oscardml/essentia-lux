@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { STORE_ENABLED } from "@/config/features";
+import { getProductHref } from "@/types/product";
 
 export const revalidate = 3600;
 
@@ -98,7 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .eq("active", true);
 
       productRoutes = (products ?? []).map((p) => ({
-        url: `${baseUrl}/tienda/${p.slug}`,
+        url: `${baseUrl}${getProductHref(p.slug)}`,
         lastModified: p.created_at ? new Date(p.created_at) : STATIC_LAST_MODIFIED,
         changeFrequency: "weekly",
         priority: 0.7,
