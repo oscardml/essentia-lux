@@ -10,6 +10,7 @@ export interface ProtocoloIntegral {
   medicalNote?: string;
   price: string;
   destacado?: boolean;
+  active?: boolean;
 }
 
 export interface SerieSculptNivel {
@@ -203,7 +204,7 @@ export const PROTOCOLOS_INTEGRALES: ProtocoloIntegral[] = [
   },
   {
     id: "carboxi-glow",
-    file: "/Carboxiterapia corporal.jpg",
+    file: "/Carboxiterapia facial.jpg",
     nombreCorto: "Carboxi Glow",
     categoria: "Protocolo Luminosidad",
     beneficioClinico:
@@ -237,6 +238,8 @@ export const PROTOCOLOS_INTEGRALES: ProtocoloIntegral[] = [
     price: "",
   },
   {
+    // Desactivado temporalmente por petición del centro; mantener aquí facilita reactivarlo sin perder texto.
+    active: false,
     id: "carboxi-eyes",
     file: "/Carboxiterapia facial.jpg",
     nombreCorto: "Carboxi Eyes",
@@ -252,11 +255,15 @@ export const PROTOCOLOS_INTEGRALES: ProtocoloIntegral[] = [
   },
 ];
 
+export const PROTOCOLOS_ACTIVOS = PROTOCOLOS_INTEGRALES.filter(
+  (protocolo) => protocolo.active !== false
+);
+
 export const TOTAL_PROTOCOLOS_AUTOR =
-  SERIE_SCULPT.length + PROTOCOLOS_INTEGRALES.length;
+  SERIE_SCULPT.length + PROTOCOLOS_ACTIVOS.length;
 
 export const PROTOCOLOS_DESTACADOS_HOME: ProtocoloDestacadoHome[] = [
-  ...PROTOCOLOS_INTEGRALES.filter((protocolo) => protocolo.destacado).map(
+  ...PROTOCOLOS_ACTIVOS.filter((protocolo) => protocolo.destacado).map(
     (protocolo) => ({
       id: protocolo.id,
       href: `/servicios?seccion=protocolos#protocolo-${protocolo.id}`,

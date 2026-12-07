@@ -10,7 +10,7 @@ import { Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { STORE_ENABLED } from "@/config/features";
 import {
-  PROTOCOLOS_INTEGRALES,
+  PROTOCOLOS_ACTIVOS,
   PROTOCOLOS_SECTION_COPY,
   type SerieSculptNivel,
 } from "@/config/protocolos";
@@ -309,9 +309,9 @@ export default function ServiciosPage() {
               </p>
             </div>
 
-            {/* Grid de protocolos faciales, regenerativos, capilares y de mirada */}
+            {/* Grid de protocolos faciales, regenerativos y capilares activos */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-              {PROTOCOLOS_INTEGRALES.map((protocolo) => {
+              {PROTOCOLOS_ACTIVOS.map((protocolo) => {
                 const esDestacadoPorAncla = protocoloDestacadoId === protocolo.id;
                 return (
                   <div

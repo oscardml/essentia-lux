@@ -4,8 +4,8 @@ import Link from "next/link";
 import { Sparkles, ArrowRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import {
+  PROTOCOLOS_ACTIVOS,
   PROTOCOLOS_DESTACADOS_HOME,
-  PROTOCOLOS_INTEGRALES,
   PROTOCOLOS_SECTION_COPY,
   PROTOCOLOS_WHATSAPP_HREF,
   TOTAL_PROTOCOLOS_AUTOR,
@@ -16,7 +16,7 @@ import {
  * enlazado a la colección completa y a cada protocolo individual en /servicios.
  */
 export default function ProtocolosIntegralesShowcase() {
-  const restantesCount = PROTOCOLOS_INTEGRALES.filter(
+  const restantesCount = PROTOCOLOS_ACTIVOS.filter(
     (protocolo) => !protocolo.destacado
   ).length;
 
@@ -148,7 +148,7 @@ export default function ProtocolosIntegralesShowcase() {
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-primary transition-colors duration-200"
                   >
                     <span>
-                      +{restantesCount} protocolos faciales, capilares y de mirada en la colección completa
+                      +{restantesCount} protocolos faciales y capilares en la colección completa
                     </span>
                     <ArrowRight className="w-3 h-3" aria-hidden="true" />
                   </Link>
