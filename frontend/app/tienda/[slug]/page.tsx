@@ -54,7 +54,6 @@ export default async function ProductoPage({
   }
 
   const title = formatProductName(product.name);
-  const agotado = product.stock <= 0;
 
   return (
     <div className="max-w-5xl mx-auto pt-4">
@@ -81,12 +80,6 @@ export default async function ProductoPage({
           ) : (
             <div className="w-full h-full flex items-center justify-center text-gray-300 text-sm">
               Sin imagen
-            </div>
-          )}
-
-          {agotado && (
-            <div className="absolute top-4 left-4 bg-gray-900/80 backdrop-blur-sm px-4 py-1.5 rounded-full">
-              <span className="text-xs font-semibold text-white">Agotado</span>
             </div>
           )}
         </div>
@@ -123,37 +116,7 @@ export default async function ProductoPage({
           )}
 
           <div className="mt-8">
-            {!agotado ? (
-              <>
-                <AddToCartButton product={product} />
-                {product.stock <= 5 && (
-                  <p className="text-sm font-medium text-amber-600 mt-3 text-center">
-                    ¡Date prisa! Solo quedan {product.stock} unidades
-                  </p>
-                )}
-              </>
-            ) : (
-              <div className="rounded-xl bg-gray-50 border border-gray-200 p-5 text-center">
-                <p className="font-semibold text-gray-700">
-                  Producto temporalmente agotado
-                </p>
-                <p className="text-sm text-gray-500 mt-1">
-                  Escríbenos por WhatsApp y te avisamos en cuanto vuelva a estar
-                  disponible.
-                </p>
-                <a
-                  href={`https://wa.me/34691589789?text=${encodeURIComponent(
-                    `¡Hola! Me interesa el producto "${title}". ¿Cuándo volverá a estar disponible?`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block mt-4 text-white font-semibold py-2.5 px-6 rounded-lg text-sm transition-transform duration-300 hover:scale-105"
-                  style={{ backgroundColor: "#6A806C" }}
-                >
-                  Consultar por WhatsApp
-                </a>
-              </div>
-            )}
+            <AddToCartButton product={product} />
 
             <p className="text-xs text-gray-500 mt-4 leading-relaxed">
               Compra sujeta a nuestras{" "}

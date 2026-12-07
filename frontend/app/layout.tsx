@@ -240,7 +240,7 @@ export default function RootLayout({
             <main
               className="
                 min-h-screen
-                pt-[136px] sm:pt-[150px] md:pt-40 lg:pt-44 xl:pt-48
+                pt-[168px] md:pt-[142px] lg:pt-[160px] xl:pt-[178px]
                 px-3 sm:px-4 md:px-6 lg:px-8
                 pb-24
               "

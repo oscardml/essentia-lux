@@ -16,14 +16,11 @@ export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
   const { user, loaded } = useAuth();
   const [added, setAdded] = useState(false);
-  const agotado = product.stock <= 0;
   const title = formatProductName(product.name);
 
   const handleComprar = () => {
-    if (agotado) return;
-
-    // Comprar exige cuenta: así se aplica el descuento de socio y el pedido
-    // queda asociado a alguien a quien poder avisar del envío.
+    // Comprar exige cuenta: así el pedido queda asociado a un cliente
+    // al que poder avisar del envío y gestionar seguimiento/desistimiento.
     if (!user) {
       router.push(`/login?redirectTo=/tienda/${product.slug}`);
       return;
@@ -85,15 +82,6 @@ export default function ProductCard({ product }: { product: Product }) {
             </motion.div>
           )}
 
-          {/* Aviso de agotado */}
-          {agotado && (
-            <div className="absolute top-3 left-3 bg-gray-900/80 backdrop-blur-sm px-3 py-1 rounded-full">
-              <span className="text-[10px] sm:text-xs font-semibold text-white">
-                Agotado
-              </span>
-            </div>
-          )}
-
           {/* Efecto de brillo en hover */}
           <motion.div
             className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"
@@ -125,7 +113,7 @@ export default function ProductCard({ product }: { product: Product }) {
               tengan los botones alineados aunque el texto varíe de largo. */}
           <div className="flex-1" />
 
-          {/* Precio, stock y acciones */}
+          {/* Precio y acciones */}
           <div className="pt-3 border-t border-gray-200 space-y-3 mt-auto">
             <div className="flex items-center justify-between gap-2">
               <div className="flex flex-col">
@@ -138,11 +126,6 @@ export default function ProductCard({ product }: { product: Product }) {
                   {formatPrice(product.price_cents, product.currency)}
                 </motion.span>
                 <span className="text-[11px] text-gray-500">IVA incluido</span>
-                {!agotado && product.stock <= 5 && (
-                  <span className="text-[11px] font-medium text-amber-600">
-                    ¡Solo quedan {product.stock}!
-                  </span>
-                )}
               </div>
 
               <Link
@@ -156,19 +139,12 @@ export default function ProductCard({ product }: { product: Product }) {
             {/* Botón de compra */}
             <motion.button
               onClick={handleComprar}
-              disabled={agotado}
-              className={`w-full font-semibold py-2.5 px-4 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm ${
-                agotado
-                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  : "text-white hover:shadow-lg"
-              }`}
-              style={agotado ? undefined : { backgroundColor: added ? "#4B7F52" : "#6A806C" }}
-              whileHover={agotado ? undefined : { scale: 1.02 }}
-              whileTap={agotado ? undefined : { scale: 0.98 }}
+              className="w-full font-semibold py-2.5 px-4 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm text-white hover:shadow-lg"
+              style={{ backgroundColor: added ? "#4B7F52" : "#6A806C" }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
-              {agotado ? (
-                "Sin stock"
-              ) : added ? (
+              {added ? (
                 <>
                   <FaCheck className="text-base" />
                   Añadido al carrito

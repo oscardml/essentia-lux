@@ -2,7 +2,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaWhatsapp, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
-import { socialNetworks } from '@/data';
 import { OPEN_COOKIE_SETTINGS_EVENT } from '@/components/CookieConsent';
 
 const marcasConfianza = [
@@ -112,40 +111,6 @@ const Footer = () => {
                 info@essluxam.com
               </a>
             </div>
-          </div>
-        </div>
-
-        {/* Redes sociales */}
-        <div className="flex flex-col items-center gap-3 mb-8 sm:mb-10">
-          <p className="text-sm sm:text-base text-gray-600 font-medium">
-            Síguenos
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            {socialNetworks.map(({ id, name, logo, src, isImageBadge }) => (
-              <a
-                key={id}
-                href={src}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={isImageBadge ? name : `Visítanos en ${name}`}
-                title={name}
-                className={
-                  isImageBadge
-                    ? "h-11 sm:h-12 w-[112px] sm:w-[124px] px-2 flex items-center justify-center rounded-full bg-[#F7F3EB] border border-[#C59D5F]/35 hover:border-primary/50 hover:scale-105 transition-all duration-300 shadow-sm hover:shadow-md overflow-hidden"
-                    : "w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-white/40 backdrop-blur-md border border-white/30 text-gray-600 hover:text-primary hover:border-primary/40 hover:scale-110 transition-all duration-300 shadow-sm hover:shadow-md"
-                }
-              >
-                <span
-                  className={
-                    isImageBadge
-                      ? "flex items-center justify-center h-full w-full"
-                      : "text-xl sm:text-2xl flex items-center justify-center"
-                  }
-                >
-                  {logo}
-                </span>
-              </a>
-            ))}
           </div>
         </div>
 

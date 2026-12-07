@@ -50,11 +50,11 @@ export async function POST(request: Request) {
 
   const admin = createAdminClient();
 
-  // Revalidar precios y stock en el servidor: nunca confiar en el cliente.
+  // Revalidar precios y disponibilidad en el servidor: nunca confiar en el cliente.
   const productIds = items.map((i) => i.productId);
   const { data: products, error: productsError } = await admin
     .from("products")
-    .select("id, name, price_cents, currency, stock, active")
+    .select("id, name, price_cents, currency, active")
     .in("id", productIds);
 
   if (productsError || !products || products.length !== productIds.length) {
@@ -98,9 +98,11 @@ export async function POST(request: Request) {
     if (!product || !product.active) {
       return NextResponse.json({ error: "Alguno de los productos ya no está disponible." }, { status: 400 });
     }
-    if (item.quantity < 1 || item.quantity > product.stock) {
+    // Permitimos la compra de productos activos aunque su stock en Supabase sea 0,
+    // validando únicamente que la cantidad solicitada sea un entero razonable.
+    if (!Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 99) {
       return NextResponse.json(
-        { error: `No hay suficiente stock de "${product.name}".` },
+        { error: `Cantidad no válida para "${product.name}".` },
         { status: 400 }
       );
     }

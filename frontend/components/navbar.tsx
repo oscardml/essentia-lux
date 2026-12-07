@@ -91,7 +91,7 @@ const Navbar = () => {
       <nav
         style={{
           position: 'fixed',
-          top: '80px',
+          top: isMobile ? '102px' : '73px',
           left: 0,
           right: 0,
           zIndex: 9998,
@@ -177,7 +177,7 @@ const Navbar = () => {
         exit="hidden"
         style={{
           position: 'fixed',
-          top: '110px',
+          top: windowWidth >= 1280 ? '97px' : '81px',
           left: 0,
           right: 0,
           zIndex: 9998,
