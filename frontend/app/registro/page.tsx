@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { validateOptionalNifCif } from "@/lib/tax-id";
 
 export default function RegistroPage() {
   const [fullName, setFullName] = useState("");
+  const [nifCif, setNifCif] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
@@ -17,6 +19,12 @@ export default function RegistroPage() {
     e.preventDefault();
     setError(null);
 
+    const nifValidation = validateOptionalNifCif(nifCif);
+    if (!nifValidation.valid) {
+      setError(nifValidation.error ?? "NIF o CIF no válido.");
+      return;
+    }
+
     if (!acceptedPrivacy) {
       setError("Debes leer y aceptar la Política de Privacidad para crear tu cuenta.");
       return;
@@ -26,10 +34,13 @@ export default function RegistroPage() {
 
     const supabase = createClient();
     const { error } = await supabase.auth.signUp({
-      email,
+      email: email.trim(),
       password,
       options: {
-        data: { full_name: fullName },
+        data: {
+          full_name: fullName.trim(),
+          ...(nifValidation.normalized ? { nif_cif: nifValidation.normalized } : {}),
+        },
         // Sin esto, el enlace del email de confirmación usa el "Site URL"
         // configurado en Supabase (que apuntaba a localhost). Tomando el
         // origen real del navegador, el enlace siempre lleva al dominio
@@ -41,11 +52,16 @@ export default function RegistroPage() {
     setLoading(false);
 
     if (error) {
-      setError(
-        error.message.includes("already registered")
-          ? "Ya existe una cuenta con ese correo."
-          : "No se pudo completar el registro. Inténtalo de nuevo."
-      );
+      const msg = error.message.toLowerCase();
+      if (msg.includes("already registered")) {
+        setError("Ya existe una cuenta con ese correo.");
+      } else if (error.status === 429 || msg.includes("rate limit")) {
+        setError(
+          "Se han enviado varios correos seguidos. Espera unos minutos antes de volver a intentarlo."
+        );
+      } else {
+        setError("No se pudo completar el registro. Inténtalo de nuevo.");
+      }
       return;
     }
 
@@ -91,11 +107,34 @@ export default function RegistroPage() {
               id="fullName"
               type="text"
               required
+              autoComplete="name"
               className="w-full p-4 border-2 border-gray-200 rounded-xl bg-gray-50 text-black focus:border-[#6A806C] focus:bg-white transition-all duration-200 outline-none"
               placeholder="Tu nombre completo"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
             />
+          </div>
+
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="nifCif" className="block text-sm font-semibold text-gray-700">
+                NIF / CIF
+              </label>
+              <span className="text-xs font-medium text-gray-400">Opcional</span>
+            </div>
+            <input
+              id="nifCif"
+              type="text"
+              autoComplete="off"
+              maxLength={20}
+              className="w-full p-4 border-2 border-gray-200 rounded-xl bg-gray-50 text-black uppercase focus:border-[#6A806C] focus:bg-white transition-all duration-200 outline-none"
+              placeholder="Ej. 12345678A o B12345678"
+              value={nifCif}
+              onChange={(e) => setNifCif(e.target.value)}
+            />
+            <p className="text-xs text-gray-500">
+              Solo necesario si deseas factura con tus datos fiscales.
+            </p>
           </div>
 
           <div className="space-y-2">

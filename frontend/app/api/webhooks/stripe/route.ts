@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     const { data: order } = await admin
       .from("orders")
       .select(
-        "id, status, discount_code, subtotal_cents, discount_cents, total_cents, currency, created_at, customer_email"
+        "id, user_id, status, discount_code, subtotal_cents, discount_cents, total_cents, currency, created_at, customer_email"
       )
       .eq("stripe_checkout_session_id", session.id)
       .single();
@@ -100,6 +100,16 @@ export async function POST(request: Request) {
         process.env.NEXT_PUBLIC_SITE_URL ||
         "https://www.essluxam.com";
 
+      let customerNifCif: string | null = null;
+      if (order.user_id) {
+        const { data: customerProfile } = await admin
+          .from("profiles")
+          .select("nif_cif")
+          .eq("id", order.user_id)
+          .maybeSingle();
+        customerNifCif = customerProfile?.nif_cif ?? null;
+      }
+
       try {
         await sendOrderConfirmationEmails({
           orderId: order.id,
@@ -107,6 +117,7 @@ export async function POST(request: Request) {
           customerEmail,
           customerName:
             shippingDetails?.name ?? session.customer_details?.name ?? null,
+          customerNifCif,
           subtotalCents: order.subtotal_cents,
           discountCents: order.discount_cents,
           discountCode: order.discount_code,

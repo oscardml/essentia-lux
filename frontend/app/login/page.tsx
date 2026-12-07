@@ -1,9 +1,16 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+
+function sanitizeRedirectTarget(rawTarget: string | null): string {
+  if (!rawTarget || !rawTarget.startsWith("/") || rawTarget.startsWith("//")) {
+    return "/mi-cuenta";
+  }
+  return rawTarget;
+}
 
 export default function LoginPage() {
   return (
@@ -19,7 +26,34 @@ function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    searchParams.get("error") === "enlace_invalido"
+      ? "El enlace de verificación ha caducado o no es válido."
+      : null
+  );
+
+  useEffect(() => {
+    const code = searchParams.get("code");
+    if (!code) return;
+
+    let cancelled = false;
+    const supabase = createClient();
+
+    supabase.auth.exchangeCodeForSession(code).then(({ error: exchangeError }) => {
+      if (cancelled) return;
+      if (exchangeError) {
+        setError("El enlace de confirmación ha caducado o ya ha sido utilizado.");
+        return;
+      }
+      const redirectTo = sanitizeRedirectTarget(searchParams.get("redirectTo"));
+      router.replace(redirectTo);
+      router.refresh();
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [router, searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,18 +62,24 @@ function LoginForm() {
 
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithPassword({
-      email,
+      email: email.trim(),
       password,
     });
 
     setLoading(false);
 
     if (error) {
-      setError("Email o contraseña incorrectos.");
+      if (error.message.toLowerCase().includes("email not confirmed")) {
+        setError(
+          "Tu correo aún no está confirmado. Revisa tu bandeja de entrada o spam y pulsa el enlace de verificación."
+        );
+      } else {
+        setError("Email o contraseña incorrectos.");
+      }
       return;
     }
 
-    const redirectTo = searchParams.get("redirectTo") || "/mi-cuenta";
+    const redirectTo = sanitizeRedirectTarget(searchParams.get("redirectTo"));
     router.push(redirectTo);
     router.refresh();
   };
@@ -69,13 +109,22 @@ function LoginForm() {
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="password" className="block text-sm font-semibold text-gray-700">
-              Contraseña
-            </label>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="password" className="block text-sm font-semibold text-gray-700">
+                Contraseña
+              </label>
+              <Link
+                href="/recuperar-contrasena"
+                className="text-xs sm:text-sm font-semibold text-[#AF7E44] hover:underline"
+              >
+                ¿Has olvidado tu contraseña?
+              </Link>
+            </div>
             <input
               id="password"
               type="password"
               required
+              autoComplete="current-password"
               className="w-full p-4 border-2 border-gray-200 rounded-xl bg-gray-50 text-black focus:border-[#6A806C] focus:bg-white transition-all duration-200 outline-none"
               placeholder="••••••••"
               value={password}
