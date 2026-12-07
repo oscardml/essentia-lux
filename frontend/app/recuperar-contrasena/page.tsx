@@ -3,7 +3,6 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 
 const RESEND_COOLDOWN_SECONDS = 60;
 
@@ -50,32 +49,33 @@ function RecuperarContrasenaForm() {
     setError(null);
     setLoading(true);
 
-    const supabase = createClient();
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(
-      cleanEmail,
-      {
-        redirectTo: `${window.location.origin}/auth/callback?next=/restablecer-contrasena`,
-      }
-    );
+    try {
+      const res = await fetch("/api/auth/recover", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: cleanEmail }),
+      });
 
-    setLoading(false);
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
 
-    if (resetError) {
-      const msg = resetError.message.toLowerCase();
-      if (resetError.status === 429 || msg.includes("rate limit")) {
+      if (!res.ok || !data.ok) {
         setError(
-          "Has realizado varias solicitudes seguidas. Espera unos minutos antes de volver a intentarlo."
+          data.error ||
+            "No se pudo enviar el correo de recuperación. Inténtalo de nuevo en unos instantes."
         );
-      } else {
-        setError(
-          "No se pudo enviar el correo de recuperación. Inténtalo de nuevo en unos instantes."
-        );
+        return;
       }
-      return;
+
+      setSent(true);
+      setCooldown(RESEND_COOLDOWN_SECONDS);
+    } catch {
+      setError("Error de conexión al solicitar el correo de recuperación.");
+    } finally {
+      setLoading(false);
     }
-
-    setSent(true);
-    setCooldown(RESEND_COOLDOWN_SECONDS);
   };
 
   return (
