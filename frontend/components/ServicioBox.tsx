@@ -12,12 +12,25 @@ interface ServicioBoxProps {
     description: string;
     price?: string; // Precio opcional
     originalPrice?: string; // Precio original para descuentos (opcional)
+    categoria?: string;
+    procedures?: string[];
+    medicalNote?: string;
   };
 }
 
 const ServicioBox = ({ data }: ServicioBoxProps) => {
-  const { file, title, description, price, originalPrice } = data;
+  const {
+    file,
+    title,
+    description,
+    price,
+    originalPrice,
+    categoria,
+    procedures,
+    medicalNote,
+  } = data;
   const [isHovered, setIsHovered] = useState(false);
+  const hasProcedures = Boolean(procedures && procedures.length > 0);
 
   // Mensaje de WhatsApp personalizado para el servicio
   const whatsappMessage = encodeURIComponent(
@@ -120,6 +133,12 @@ const ServicioBox = ({ data }: ServicioBoxProps) => {
 
         {/* Contenido */}
         <div className="flex-1 flex flex-col">
+          {categoria && (
+            <span className="inline-block self-start rounded-full border border-[#6A806C]/25 bg-[#6A806C]/10 px-3 py-0.5 text-xs font-semibold tracking-wide text-[#4E6450] mb-2.5">
+              {categoria}
+            </span>
+          )}
+
           {/* Título - más grande en móvil */}
           <motion.h3 
             className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-3 sm:mb-4 group-hover:text-secondary transition-colors duration-300 leading-tight"
@@ -128,15 +147,49 @@ const ServicioBox = ({ data }: ServicioBoxProps) => {
             {title}
           </motion.h3>
 
-          {/* Descripción - más grande y mejor espaciado */}
-          <motion.p 
-            className="text-gray-600 dark:text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed mb-4 sm:mb-6 flex-1 text-justify font-medium"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.4 }}
-          >
-            {description}
-          </motion.p>
+          {/* Descripción + procedimientos incluidos */}
+          <div className="flex-1 flex flex-col">
+            <motion.p 
+              className={`text-gray-600 dark:text-gray-300 leading-relaxed font-medium ${
+                hasProcedures
+                  ? "text-sm sm:text-base text-left mb-4"
+                  : "text-sm sm:text-base md:text-lg mb-4 sm:mb-6 flex-1 text-justify"
+              }`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.4 }}
+            >
+              {description}
+            </motion.p>
+
+            {hasProcedures && procedures && (
+              <div className="mb-4 rounded-xl border border-[#C59D5F]/25 bg-[#FAF6EF]/80 p-3.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8F642B] mb-2.5">
+                  Procedimientos integrados
+                </p>
+                <ul className="flex flex-wrap gap-1.5">
+                  {procedures.map((procedure) => (
+                    <li
+                      key={procedure}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#C59D5F]/30 bg-white/95 px-2.5 py-1 text-xs font-medium text-gray-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-[#6A806C] shrink-0"
+                      />
+                      <span>{procedure}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {medicalNote && (
+              <p className="mt-auto mb-4 text-xs leading-relaxed text-gray-500 italic">
+                {medicalNote}
+              </p>
+            )}
+          </div>
 
           {/* Línea decorativa */}
           <motion.div 
