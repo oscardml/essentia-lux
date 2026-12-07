@@ -726,3 +726,112 @@ export async function sendAccountDeletionConfirmationEmail(params: {
     }),
   ]);
 }
+
+async function sendAuthActionEmail(params: {
+  to: string;
+  subject: string;
+  headerTitle: string;
+  headerSubtitle: string;
+  badgeText: string;
+  introHtml: string;
+  buttonLabel: string;
+  actionUrl: string;
+  noteHtml: string;
+  plainText: string;
+  logTag: string;
+}): Promise<{ sent: boolean; error?: string }> {
+  const username = (process.env.SMTP_USERNAME || process.env.SMTP_USER || "").trim();
+  const transporter = getTransporter();
+
+  if (!transporter || !username) {
+    const msg = "Variables SMTP_USERNAME y/o SMTP_PASSWORD no configuradas.";
+    console.error(`[${params.logTag}]`, msg);
+    return { sent: false, error: msg };
+  }
+
+  const safeUrl = escapeHtml(params.actionUrl);
+  const html = buildBrandEmailHtml({
+    headerTitle: params.headerTitle,
+    headerSubtitle: params.headerSubtitle,
+    badgeText: params.badgeText,
+    bodyHtml: `
+      ${params.introHtml}
+      <div style="text-align:center;margin:24px 0;">
+        <a href="${safeUrl}" style="display:inline-block;background-color:#AF7E44;color:#ffffff;text-decoration:none;font-weight:600;padding:13px 26px;border-radius:10px;font-size:15px;">
+          ${escapeHtml(params.buttonLabel)}
+        </a>
+      </div>
+      ${params.noteHtml}
+      <p style="font-size:12px;color:#64748b;word-break:break-all;margin-top:16px;">
+        Si el botón no funciona, copia y pega este enlace en tu navegador:<br>
+        <a href="${safeUrl}">${safeUrl}</a>
+      </p>
+    `,
+    footerText:
+      "DIANA CATALINA TENJO MARROQUIN (Essentia Lux Aesthetic Medicine) · NIF 60405779M · C. Lealtad, 12, Esc. A, 1º Izda, 39002 Santander · info@essluxam.com",
+  });
+
+  try {
+    await transporter.sendMail({
+      from: getSenderAddress(username),
+      to: params.to,
+      replyTo: CLINIC_EMAIL,
+      subject: params.subject,
+      text: params.plainText,
+      html,
+    });
+    return { sent: true };
+  } catch (err) {
+    const errorMsg = err instanceof Error ? err.message : "Error SMTP desconocido";
+    console.error(`[${params.logTag} ERROR]`, errorMsg);
+    return { sent: false, error: errorMsg };
+  }
+}
+
+export async function sendPasswordRecoveryEmail(params: {
+  email: string;
+  resetUrl: string;
+}): Promise<{ sent: boolean; error?: string }> {
+  return sendAuthActionEmail({
+    to: params.email,
+    subject: "Restablece tu contraseña — Essentia Lux",
+    headerTitle: "Restablecer contraseña",
+    headerSubtitle: "Essentia Lux Aesthetic Medicine · Acceso de clientes",
+    badgeText: "Solicitud de recuperación",
+    introHtml: `
+      <p>Hola,</p>
+      <p>Hemos recibido una solicitud para restablecer la contraseña de tu cuenta en <strong>Essentia Lux</strong>. Pulsa el botón siguiente para elegir una nueva contraseña:</p>
+    `,
+    buttonLabel: "Elegir nueva contraseña",
+    actionUrl: params.resetUrl,
+    noteHtml:
+      '<p style="font-size:13px;color:#475569;">Este enlace es de un solo uso y caduca tras unos minutos. Si no solicitaste este cambio, puedes ignorar este correo de forma segura.</p>',
+    plainText: `Restablece tu contraseña de Essentia Lux accediendo al siguiente enlace:\n\n${params.resetUrl}\n\nSi no solicitaste este cambio, puedes ignorar este correo.`,
+    logTag: "AUTH RECOVERY EMAIL",
+  });
+}
+
+export async function sendSignupConfirmationEmail(params: {
+  email: string;
+  fullName?: string | null;
+  confirmUrl: string;
+}): Promise<{ sent: boolean; error?: string }> {
+  const greeting = params.fullName ? ` ${escapeHtml(params.fullName)}` : "";
+  return sendAuthActionEmail({
+    to: params.email,
+    subject: "Confirma tu cuenta — Essentia Lux",
+    headerTitle: "Bienvenido a Essentia Lux",
+    headerSubtitle: "Essentia Lux Aesthetic Medicine · Tienda Online",
+    badgeText: "Confirmación de registro",
+    introHtml: `
+      <p>Hola${greeting},</p>
+      <p>Gracias por registrarte en <strong>Essentia Lux Aesthetic Medicine</strong>. Para activar tu cuenta y acceder a tu perfil y pedidos, confirma tu correo electrónico:</p>
+    `,
+    buttonLabel: "Confirmar mi cuenta",
+    actionUrl: params.confirmUrl,
+    noteHtml:
+      '<p style="font-size:13px;color:#475569;">Si no creaste esta cuenta, puedes ignorar este mensaje.</p>',
+    plainText: `Confirma tu cuenta de Essentia Lux accediendo a este enlace:\n\n${params.confirmUrl}\n\nSi no te registraste en nuestra web, ignora este correo.`,
+    logTag: "AUTH SIGNUP EMAIL",
+  });
+}

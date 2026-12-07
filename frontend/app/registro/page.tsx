@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
 import { validateOptionalNifCif } from "@/lib/tax-id";
 
 export default function RegistroPage() {
@@ -32,40 +31,37 @@ export default function RegistroPage() {
 
     setLoading(true);
 
-    const supabase = createClient();
-    const { error } = await supabase.auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        data: {
-          full_name: fullName.trim(),
-          ...(nifValidation.normalized ? { nif_cif: nifValidation.normalized } : {}),
-        },
-        // Sin esto, el enlace del email de confirmación usa el "Site URL"
-        // configurado en Supabase (que apuntaba a localhost). Tomando el
-        // origen real del navegador, el enlace siempre lleva al dominio
-        // desde el que el usuario se ha registrado.
-        emailRedirectTo: `${window.location.origin}/login`,
-      },
-    });
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          nifCif: nifValidation.normalized ?? "",
+          email: email.trim(),
+          password,
+          acceptedPrivacy,
+        }),
+      });
 
-    setLoading(false);
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
 
-    if (error) {
-      const msg = error.message.toLowerCase();
-      if (msg.includes("already registered")) {
-        setError("Ya existe una cuenta con ese correo.");
-      } else if (error.status === 429 || msg.includes("rate limit")) {
+      if (!res.ok || !data.ok) {
         setError(
-          "Se han enviado varios correos seguidos. Espera unos minutos antes de volver a intentarlo."
+          data.error || "No se pudo completar el registro. Inténtalo de nuevo."
         );
-      } else {
-        setError("No se pudo completar el registro. Inténtalo de nuevo.");
+        return;
       }
-      return;
-    }
 
-    setSuccess(true);
+      setSuccess(true);
+    } catch {
+      setError("Error de conexión al completar el registro. Inténtalo de nuevo.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (success) {
