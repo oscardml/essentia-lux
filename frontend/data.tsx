@@ -131,19 +131,20 @@ export const introductionData = {
   mapaImagen: "/maps.PNG",
   direccion: "📍 Estamos ubicados en: Centro Medico Lealtad. C. Lealtad, 12, Esc A 1º Izda, 39002 Santander, Cantabria, España",
   mapasUrl: "https://maps.app.goo.gl/7TUJGhKyb4K1Fwfj9",
-  equipoTitulo: "⚕️ CEO & Fundadora",
-  equipoDescripcion: `Dra. Diana Catalina Tenjo`,
-  equipoNombre: "Dra. Catalina Tenjo Marroquín",
-  equipoDetalles: `Médico especialista en medicina estética y regenerativa, experta en armonización facial y corporal con más de 14 años de experiencia en el sector salud.
+  equipoTitulo: "⚕️ Dirección Médica & Titular",
+  equipoDescripcion: `Dra. Diana Catalina Tenjo Marroquín · N.º Col. 390860228`,
+  equipoNombre: "Dra. Diana Catalina Tenjo Marroquín",
+  equipoDetalles: `Licenciada en Medicina y Cirugía, con homologación oficial para ejercer la profesión médica en España de fecha 02/09/2020, y Máster en Medicina Estética por la UCAM Universidad Católica San Antonio de Murcia.
 
-  Se ha desempeñado con éxito en entornos de trabajos multidisciplinarios y equipos de alto rendimiento, destacando por su compromiso, liderazgo y orientación a resultados.
-
-  Actualmente, se enfoca en fortalecer su carrera en el campo de la medicina estética, aplicando sus conocimientos y experiencia para contribuir al bienestar integral de los pacientes y mantenerse a la vanguardia de los avances en este campo en constante evolución.`,
+  Colegiada n.º 390860228 en el Colegio Oficial de Médicos de Cantabria. Desarrolla su actividad clínica en Centro Médico Lealtad (Registro Sanitario 06/2025/04211) aplicando medicina estética y regenerativa basada en la valoración médica individualizada, la ética profesional y el rigor anatómico.`,
+  equipoRegistroSanitario: "06/2025/04211 · Centro Médico Lealtad (Cantabria)",
+  equipoColegio: "Colegio Oficial de Médicos de Cantabria · N.º 390860228",
+  equipoUcamUrl: "https://www.ucam.edu/",
   horariosTitulo: "🕒 Horarios de apertura",
   horarios: ["Lunes a Viernes: 10:00 - 19:30", "Sábado y Domingo: Cerrado"],
   contactoTitulo: "📞 Contáctanos",
   whatsapp: {
-    numero: "+34 691 58 97 89",
+    numero: "+34 691 58 97 89",
     url: "https://wa.me/34691589789",
     icono: "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg",
   },
@@ -160,7 +161,7 @@ export const avisoLegal = `
   <div class="document-header">
     <h1 class="document-title">📋 Aviso Legal</h1>
     <div class="last-updated">
-      <span class="update-badge">Última actualización: 14/08/2025</span>
+      <span class="update-badge">Última actualización: 07/12/2026</span>
     </div>
   </div>
 
@@ -173,8 +174,14 @@ export const avisoLegal = `
       <div class="section-content">
         <p class="intro-text">De conformidad con el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, se facilitan los datos de identificación del prestador del servicio:</p>
         
-        <p><strong>🏥 Titular:</strong> Essentia Lux Aesthetic Medicine</p>
+        <p><strong>🏥 Titular:</strong> DIANA CATALINA TENJO MARROQUIN (nombre comercial: Essentia Lux Aesthetic Medicine)</p>
+        <p><strong>🪪 NIF:</strong> 60405779M</p>
+        <p><strong>🩺 Registro Sanitario:</strong> 06/2025/04211 — Centro Médico Lealtad (Registro de Centros, Servicios y Establecimientos Sanitarios de la Consejería de Salud del Gobierno de Cantabria)</p>
+        <p><strong>⚕️ Colegio Profesional y N.º de Colegiada:</strong> Colegio Oficial de Médicos de Cantabria · N.º de colegiada: 390860228</p>
+        <p><strong>🎓 Titulación académica oficial:</strong> Licenciada en Medicina y Cirugía (homologación oficial para ejercer la profesión médica en España de fecha 02/09/2020). Máster en Medicina Estética por la <a href="https://www.ucam.edu/" target="_blank" rel="noopener noreferrer" class="website-link">UCAM Universidad Católica San Antonio de Murcia</a>.</p>
+        <p><strong>📜 Normas profesionales aplicables:</strong> Código de Deontología Médica de la Organización Médica Colegial (OMC), Ley 44/2003 (LOPS), Real Decreto 1907/1996, Real Decreto Legislativo 1/2015 y Decreto 4/2020 de Cantabria sobre publicidad sanitaria.</p>
         <p><strong>📍 Domicilio profesional:</strong> Centro Médico Lealtad, C. Lealtad, 12, Esc. A, 1º Izda, 39002 – Santander (Cantabria), España</p>
+        <p><strong>📞 Teléfono:</strong> +34 691 58 97 89</p>
         <p><strong>📧 Correo electrónico:</strong> <span class="contact-email">info@essluxam.com</span></p>
         <p><strong>🌐 Sitio web:</strong> <a href="https://www.essluxam.com/" target="_blank" class="website-link">https://www.essluxam.com/</a></p>
       </div>
@@ -187,7 +194,7 @@ export const avisoLegal = `
       </h2>
       <div class="section-content">
         <div class="highlight-box">
-          <p>El sitio web proporciona información corporativa y divulgativa sobre medicina estética, tratamientos y servicios de Essentia Lux Aesthetic Medicine. La información publicada tiene carácter orientativo y no constituye asesoramiento médico ni oferta vinculante; cualquier tratamiento requiere valoración clínica personalizada en consulta por personal cualificado.</p>
+          <p>El sitio web proporciona información corporativa y divulgativa sobre medicina estética, tratamientos y servicios de Essentia Lux Aesthetic Medicine, bajo la titularidad de DIANA CATALINA TENJO MARROQUIN. La información publicada tiene carácter orientativo y no constituye asesoramiento médico ni oferta vinculante; cualquier tratamiento requiere valoración clínica personalizada en consulta por personal cualificado.</p>
         </div>
       </div>
     </section>
@@ -208,7 +215,7 @@ export const avisoLegal = `
         <span class="section-text">Propiedad intelectual e industrial</span>
       </h2>
       <div class="section-content">
-        <p>Salvo indicación en contrario, los contenidos (textos, imágenes, logotipos, diseño, combinaciones de colores, código, etc.) son titularidad de Essentia Lux Aesthetic Medicine o se utilizan con autorización/licencia. Queda prohibida su reproducción, distribución, comunicación pública, transformación o cualquier uso no autorizado. Las marcas y signos distintivos de terceros que puedan aparecer pertenecen a sus respectivos titulares y su exhibición no confiere licencia alguna.</p>
+        <p>Salvo indicación en contrario, los contenidos (textos, imágenes, logotipos, diseño, combinaciones de colores, código, etc.) son titularidad de DIANA CATALINA TENJO MARROQUIN (Essentia Lux Aesthetic Medicine) o se utilizan con autorización/licencia. Queda prohibida su reproducción, distribución, comunicación pública, transformación o cualquier uso no autorizado. Las marcas y signos distintivos de terceros que puedan aparecer pertenecen a sus respectivos titulares y su exhibición no confiere licencia alguna.</p>
       </div>
     </section>
 
@@ -218,7 +225,7 @@ export const avisoLegal = `
         <span class="section-text">Enlaces externos</span>
       </h2>
       <div class="section-content">
-        <p>Este sitio puede incluir enlaces a páginas de terceros. Essentia Lux Aesthetic Medicine no controla dichos contenidos y no asume responsabilidad por la información, materiales o cualquier resultado derivado del acceso a esos sitios.</p>
+        <p>Este sitio puede incluir enlaces a páginas de terceros. DIANA CATALINA TENJO MARROQUIN (Essentia Lux Aesthetic Medicine) no controla dichos contenidos y no asume responsabilidad por la información, materiales o cualquier resultado derivado del acceso a esos sitios.</p>
       </div>
     </section>
 
@@ -229,7 +236,7 @@ export const avisoLegal = `
       </h2>
       <div class="section-content">
         <div class="warning-box">
-          <p>Aunque se procura mantener la información actualizada y exacta, no se garantiza la ausencia de errores u omisiones. Essentia Lux Aesthetic Medicine no será responsable por interrupciones de servicio, fallos técnicos, o por el uso que los usuarios hagan de la información publicada. Las decisiones clínicas deben tomarse tras consulta presencial y evaluación profesional.</p>
+          <p>Aunque se procura mantener la información actualizada y exacta, no se garantiza la ausencia de errores u omisiones. DIANA CATALINA TENJO MARROQUIN (Essentia Lux Aesthetic Medicine) no será responsable por interrupciones de servicio, fallos técnicos, o por el uso que los usuarios hagan de la información publicada. Las decisiones clínicas deben tomarse tras consulta presencial y evaluación profesional.</p>
         </div>
       </div>
     </section>
@@ -285,7 +292,7 @@ export const avisoLegal = `
       <div class="section-content">
         <div class="medical-notice">
           <span class="info-icon">⚕️</span>
-          <p>Los procedimientos de medicina estética deben ser indicados y realizados por profesionales habilitados, conforme a la normativa sanitaria vigente. Las imágenes de resultados son orientativas y pueden variar según la valoración clínica individual.</p>
+          <p>Todos los procedimientos médico-estéticos requieren indicación y valoración clínica individualizada por médico habilitado en el centro autorizado (Registro Sanitario 06/2025/04211), conforme al Real Decreto 1907/1996, el Real Decreto Legislativo 1/2015 y el Decreto 4/2020 de Cantabria. Esta web no publicita medicamentos sujetos a prescripción médica ni garantiza resultados uniformes, ya que la respuesta terapéutica varía según cada paciente.</p>
         </div>
       </div>
     </section>
@@ -525,7 +532,7 @@ export const politicaPrivacidad = `
   <div class="document-header">
     <h1 class="document-title">🔒 Política de Privacidad</h1>
     <div class="last-updated">
-      <span class="update-badge">Última actualización: 14/08/2025</span>
+      <span class="update-badge">Última actualización: 07/12/2026</span>
     </div>
   </div>
 
@@ -536,8 +543,10 @@ export const politicaPrivacidad = `
         <span class="section-text">Responsable del tratamiento</span>
       </h2>
       <div class="section-content">
-        <p><strong>🏥 Titular:</strong> Essentia Lux Aesthetic Medicine</p>
+        <p><strong>🏥 Titular y Responsable:</strong> DIANA CATALINA TENJO MARROQUIN (Essentia Lux Aesthetic Medicine)</p>
+        <p><strong>🪪 NIF:</strong> 60405779M</p>
         <p><strong>📍 Domicilio profesional:</strong> Centro Médico Lealtad, C. Lealtad, 12, Esc. A, 1º Izda, 39002 – Santander (Cantabria), España</p>
+        <p><strong>📞 Teléfono:</strong> +34 691 58 97 89</p>
         <p><strong>📧 Correo electrónico:</strong> <span class="contact-email">info@essluxam.com</span></p>
         <p><strong>🌐 Sitio web:</strong> <a href="https://www.essluxam.com/" target="_blank" class="website-link">https://www.essluxam.com/</a></p>
       </div>
@@ -584,7 +593,7 @@ export const politicaPrivacidad = `
         <div class="legitimacy-list">
           <div class="legitimacy-item"><span class="legitimacy-icon">📄</span>La ejecución de un contrato o solicitud previa de servicios.</div>
           <div class="legitimacy-item"><span class="legitimacy-icon">✅</span>El consentimiento libre, específico e informado del usuario.</div>
-          <div class="legitimacy-item"><span class="legitimacy-icon">⚖️</span>El cumplimiento de obligaciones legales aplicables a Essentia Lux Aesthetic Medicine.</div>
+          <div class="legitimacy-item"><span class="legitimacy-icon">⚖️</span>El cumplimiento de obligaciones legales aplicables a DIANA CATALINA TENJO MARROQUIN (Essentia Lux Aesthetic Medicine).</div>
         </div>
       </div>
     </section>
@@ -631,7 +640,7 @@ export const politicaPrivacidad = `
       <div class="section-content">
         <div class="security-box">
           <span class="info-icon">🛡️</span>
-          <p>Essentia Lux Aesthetic Medicine adopta medidas técnicas y organizativas para garantizar la confidencialidad, integridad y disponibilidad de los datos personales, conforme al Reglamento (UE) 2016/679.</p>
+          <p>DIANA CATALINA TENJO MARROQUIN (Essentia Lux Aesthetic Medicine) adopta medidas técnicas y organizativas para garantizar la confidencialidad, integridad y disponibilidad de los datos personales, conforme al Reglamento (UE) 2016/679.</p>
         </div>
       </div>
     </section>
@@ -642,7 +651,7 @@ export const politicaPrivacidad = `
         <span class="section-text">Propiedad intelectual e industrial</span>
       </h2>
       <div class="section-content">
-        <p>Los contenidos, imágenes, logotipos, textos y material presente en esta web son propiedad de Essentia Lux Aesthetic Medicine o se utilizan con autorización, quedando prohibida su reproducción sin permiso expreso.</p>
+        <p>Los contenidos, imágenes, logotipos, textos y material presente en esta web son propiedad de DIANA CATALINA TENJO MARROQUIN (Essentia Lux Aesthetic Medicine) o se utilizan con autorización, quedando prohibida su reproducción sin permiso expreso.</p>
       </div>
     </section>
 
@@ -922,7 +931,7 @@ export const politicaCookies = `
   <div class="document-header">
     <h1 class="document-title">🍪 Política de Cookies</h1>
     <div class="last-updated">
-      <span class="update-badge">Última actualización: 14/08/2025</span>
+      <span class="update-badge">Última actualización: 07/12/2026</span>
     </div>
   </div>
 
@@ -934,7 +943,7 @@ export const politicaCookies = `
       </h2>
       <div class="section-content">
         <div class="intro-banner">
-          <p>En <strong>Essentia Lux Aesthetic Medicine</strong> utilizamos cookies con el objetivo de garantizar el correcto funcionamiento de nuestro sitio web <a href="https://www.essluxam.com/" target="_blank" class="website-link">https://www.essluxam.com/</a> y mejorar la experiencia de nuestros usuarios.</p>
+          <p>En <strong>Essentia Lux Aesthetic Medicine</strong> (bajo titularidad de <strong>DIANA CATALINA TENJO MARROQUIN</strong>, NIF <strong>60405779M</strong>) utilizamos cookies con el objetivo de garantizar el correcto funcionamiento de nuestro sitio web <a href="https://www.essluxam.com/" target="_blank" class="website-link">https://www.essluxam.com/</a> y mejorar la experiencia de nuestros usuarios.</p>
           <p>En esta política explicamos qué son las cookies, qué tipos utilizamos y cómo puedes gestionarlas.</p>
         </div>
       </div>
@@ -963,49 +972,17 @@ export const politicaCookies = `
           <div class="cookie-type">
             <div class="cookie-type-header">
               <span class="cookie-type-icon">⚙️</span>
-              <h3>Cookies técnicas</h3>
+              <h3>Cookies técnicas y necesarias</h3>
             </div>
-            <p>Necesarias para el funcionamiento básico del sitio, como la navegación, el control de sesión o el acceso a áreas seguras.</p>
-          </div>
-          
-          <div class="cookie-type">
-            <div class="cookie-type-header">
-              <span class="cookie-type-icon">🎨</span>
-              <h3>Cookies de personalización</h3>
-            </div>
-            <p>Permiten recordar tus preferencias, como el idioma o la configuración de la interfaz.</p>
+            <p>Imprescindibles para el funcionamiento básico del sitio, el mantenimiento del carrito de compra, la autenticación de sesión y el almacenamiento de tus preferencias de cookies (exentas de consentimiento conforme al art. 22.2 LSSI-CE).</p>
           </div>
           
           <div class="cookie-type">
             <div class="cookie-type-header">
               <span class="cookie-type-icon">📊</span>
-              <h3>Cookies de análisis</h3>
+              <h3>Cookies analíticas (Google Analytics)</h3>
             </div>
-            <p>Nos ayudan a entender cómo interactúan los usuarios con el sitio para mejorar su funcionamiento y contenidos.</p>
-          </div>
-          
-          <div class="cookie-type">
-            <div class="cookie-type-header">
-              <span class="cookie-type-icon">📢</span>
-              <h3>Cookies publicitarias</h3>
-            </div>
-            <p>Gestionan de forma eficiente los espacios publicitarios.</p>
-          </div>
-          
-          <div class="cookie-type">
-            <div class="cookie-type-header">
-              <span class="cookie-type-icon">🎯</span>
-              <h3>Cookies de publicidad comportamental</h3>
-            </div>
-            <p>Muestran anuncios adaptados a tus intereses según tus hábitos de navegación.</p>
-          </div>
-          
-          <div class="cookie-type">
-            <div class="cookie-type-header">
-              <span class="cookie-type-icon">📱</span>
-              <h3>Cookies de redes sociales</h3>
-            </div>
-            <p>Facilitan la interacción con contenido en plataformas como Facebook, Instagram o YouTube.</p>
+            <p>Permiten medir la audiencia y uso agregado de la web (identificador G-NQ2FFYDLSW). Permanecen bloqueadas por defecto y solo se activan si otorgas tu consentimiento explícito en el panel inicial o en la configuración.</p>
           </div>
         </div>
       </div>
@@ -1100,31 +1077,31 @@ export const politicaCookies = `
     <section class="legal-section">
       <h2 class="section-title">
         <span class="section-number">7.</span>
-        <span class="section-text">Aceptación de la Política de Cookies</span>
+        <span class="section-text">Aceptación, rechazo y revocación del consentimiento</span>
       </h2>
       <div class="section-content">
         <div class="acceptance-info">
-          <p>Al acceder a nuestro sitio web, se mostrará un aviso que te permitirá:</p>
+          <p>Conforme a la Guía sobre el uso de las cookies de la AEPD y al artículo 22.2 de la LSSI-CE, al acceder a nuestro sitio web se muestra un panel en primera capa que te permite:</p>
           <div class="acceptance-options">
             <div class="option-item">
               <div class="option-icon">✅</div>
               <div class="option-content">
-                <h4>Aceptar las cookies</h4>
-                <p>No volverás a ver el aviso durante la sesión.</p>
+                <h4>Aceptar todas</h4>
+                <p>Autorizas el uso de las cookies analíticas además de las técnicas necesarias.</p>
+              </div>
+            </div>
+            <div class="option-item">
+              <div class="option-icon">🚫</div>
+              <div class="option-content">
+                <h4>Rechazar no esenciales</h4>
+                <p>Mantiene bloqueadas las cookies analíticas (Google Analytics) al mismo nivel de accesibilidad que la aceptación. Seguir navegando no implica consentimiento.</p>
               </div>
             </div>
             <div class="option-item">
               <div class="option-icon">⚙️</div>
               <div class="option-content">
-                <h4>Configurar las cookies</h4>
-                <p>Podrás modificarlas o rechazarlas según tus preferencias.</p>
-              </div>
-            </div>
-            <div class="option-item">
-              <div class="option-icon">❌</div>
-              <div class="option-content">
-                <h4>Cerrar el aviso</h4>
-                <p>Se ocultará el mensaje, pero mantendremos tu configuración previa.</p>
+                <h4>Configurar preferencias y revocar</h4>
+                <p>Puedes activar o desactivar categorías de forma granular en cualquier momento desde el enlace permanente <strong>«Configurar cookies»</strong> disponible en el pie de página.</p>
               </div>
             </div>
           </div>
@@ -1500,6 +1477,225 @@ export const politicaCookies = `
       .cookie-type, .duration-item, .browser-link, .tool-link, .option-item {
         padding: 12px;
       }
+    }
+  </style>
+</div>
+`;
+
+export const condicionesVenta = `
+<div class="legal-document">
+  <div class="document-header">
+    <h1 class="document-title">🛍️ Condiciones Generales de Venta</h1>
+    <div class="last-updated">
+      <span class="update-badge">Última actualización: 07/12/2026</span>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <section class="legal-section">
+      <h2 class="section-title">
+        <span class="section-number">1.</span>
+        <span class="section-text">Identificación del vendedor</span>
+      </h2>
+      <div class="section-content">
+        <p class="intro-text">De acuerdo con la Ley 34/2002 (LSSI-CE) y el Real Decreto Legislativo 1/2007 (TRLGDCU), se facilitan los datos identificativos del prestador responsable de la tienda online:</p>
+        <p><strong>🏥 Titular:</strong> DIANA CATALINA TENJO MARROQUIN (nombre comercial: Essentia Lux Aesthetic Medicine)</p>
+        <p><strong>🪪 NIF:</strong> 60405779M</p>
+        <p><strong>🩺 Registro Sanitario:</strong> 06/2025/04211 (Centro Médico Lealtad · Consejería de Salud de Cantabria)</p>
+        <p><strong>⚕️ Colegiación Médica:</strong> Colegio Oficial de Médicos de Cantabria · N.º de colegiada: 390860228</p>
+        <p><strong>📍 Domicilio profesional:</strong> Centro Médico Lealtad, C. Lealtad, 12, Esc. A, 1º Izda, 39002 – Santander (Cantabria), España</p>
+        <p><strong>📞 Teléfono de atención:</strong> +34 691 58 97 89</p>
+        <p><strong>📧 Correo electrónico:</strong> <span class="contact-email">info@essluxam.com</span></p>
+      </div>
+    </section>
+
+    <section class="legal-section">
+      <h2 class="section-title">
+        <span class="section-number">2.</span>
+        <span class="section-text">Objeto y productos ofertados</span>
+      </h2>
+      <div class="section-content">
+        <p>Estas Condiciones Generales regulan la compra online de productos dermocosméticos a través de <a href="https://www.essluxam.com/tienda" class="website-link">https://www.essluxam.com/tienda</a>. Los procedimientos médico-estéticos requieren valoración clínica presencial en consulta y no son objeto de contratación automatizada en la tienda electrónica.</p>
+      </div>
+    </section>
+
+    <section class="legal-section">
+      <h2 class="section-title">
+        <span class="section-number">3.</span>
+        <span class="section-text">Proceso de compra y acuse de recibo</span>
+      </h2>
+      <div class="section-content">
+        <p>El contrato se formaliza en castellano siguiendo estos pasos técnicos:</p>
+        <p>1. Selección de los productos y unidades deseadas en <strong>/tienda</strong> y revisión en <strong>/carrito</strong> (donde podrás modificar cantidades o introducir un código de descuento válido antes de pagar).</p>
+        <p>2. Identificación mediante tu cuenta de usuario en la web y aceptación expresa de estas Condiciones de Venta y de la Política de Privacidad.</p>
+        <p>3. Confirmación mediante el botón con obligación de pago y tramitación segura a través de la pasarela <strong>Stripe</strong>, donde indicarás la dirección de entrega y los datos de pago.</p>
+        <p>Una vez completado el pago, visualizarás la confirmación inmediata en pantalla y podrás consultar tu historial y detalle de pedido en el apartado <strong>Mi cuenta</strong>, recibiendo confirmación electrónica del pedido dentro del plazo máximo legal de 24 horas.</p>
+      </div>
+    </section>
+
+    <section class="legal-section">
+      <h2 class="section-title">
+        <span class="section-number">4.</span>
+        <span class="section-text">Precios, impuestos y medios de pago</span>
+      </h2>
+      <div class="section-content">
+        <p>Todos los precios se expresan en <strong>euros (€)</strong> e incluyen los impuestos legalmente aplicables según la ficha de cada producto. Los posibles gastos de envío o descuentos aplicables se detallan antes de confirmar la operación en el resumen del carrito y pasarela Stripe.</p>
+        <p>El pago se efectúa mediante tarjeta de crédito o débito a través de la plataforma segura <strong>Stripe</strong>, sin que Essentia Lux almacene los datos completos de tu tarjeta.</p>
+      </div>
+    </section>
+
+    <section class="legal-section">
+      <h2 class="section-title">
+        <span class="section-number">5.</span>
+        <span class="section-text">Envíos y plazos de entrega</span>
+      </h2>
+      <div class="section-content">
+        <p>Se realizan envíos dentro del territorio español habilitado en la pasarela de compra (con cobertura habitual en Cantabria y resto de España peninsular). Salvo indicación expresa distinta, el plazo máximo legal de entrega será de <strong>30 días naturales</strong> desde la confirmación del pedido.</p>
+      </div>
+    </section>
+
+    <section class="legal-section">
+      <h2 class="section-title">
+        <span class="section-number">6.</span>
+        <span class="section-text">Derecho de desistimiento (14 días naturales)</span>
+      </h2>
+      <div class="section-content">
+        <div class="highlight-box">
+          <p><strong>Plazo general:</strong> Dispones de un plazo de <strong>14 días naturales</strong> desde el día en que tú o un tercero por ti indicado (distinto del transportista) recibáis materialmente el producto para desistir del contrato sin necesidad de justificación.</p>
+        </div>
+        <p style="margin-top: 10px;"><strong>Excepción legal aplicable a cosmética e higiene (art. 103.e del TRLGDCU):</strong> El derecho de desistimiento <strong>no será aplicable</strong> al suministro de bienes precintados que no sean aptos para ser devueltos por razones de protección de la salud o de higiene y que hayan sido desprecintados tras la entrega.</p>
+        <p><strong>Cómo ejercerlo:</strong> Envía una comunicación inequívoca antes de que venza el plazo de 14 días al correo <span class="contact-email">info@essluxam.com</span> o por escrito a Centro Médico Lealtad, C. Lealtad, 12, Esc. A, 1º Izda, 39002 – Santander (Cantabria), indicando tu nombre, número de pedido, producto y fecha de recepción.</p>
+        <p><strong>Reembolso:</strong> En caso de desistimiento procedente, reembolsaremos los pagos recibidos (incluidos los costes de entrega estándar inicial si los hubiera) sin demora indebida y, en todo caso, en un plazo máximo de <strong>14 días naturales</strong> desde la fecha en que se nos informe de la decisión, utilizando el mismo medio de pago empleado en la compra (pudiendo retener el reembolso hasta recibir los bienes en perfecto estado y sin desprecintar).</p>
+      </div>
+    </section>
+
+    <section class="legal-section">
+      <h2 class="section-title">
+        <span class="section-number">7.</span>
+        <span class="section-text">Garantía legal, reclamaciones y fuero</span>
+      </h2>
+      <div class="section-content">
+        <p>Los productos cuentan con la <strong>garantía legal de 3 años</strong> por falta de conformidad prevista en el TRLGDCU, así como con atención posventa a través de <span class="contact-email">info@essluxam.com</span> y el teléfono +34 691 58 97 89. Existen hojas de reclamaciones a disposición de los consumidores en el centro físico.</p>
+        <p>Estas condiciones se rigen por la legislación española, sometiéndose las partes a los juzgados y tribunales competentes conforme a la normativa vigente en materia de consumidores y usuarios.</p>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    .legal-document {
+      max-width: 800px;
+      margin: 0 auto;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      color: #2c3e50;
+      background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f4 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .document-header {
+      background: linear-gradient(135deg, #AF7E44 0%, #6A806C 100%);
+      color: white;
+      padding: 30px 25px;
+      text-align: center;
+      position: relative;
+    }
+
+    .document-title {
+      font-size: 2.1rem;
+      margin: 0 0 12px 0;
+      font-weight: 700;
+    }
+
+    .update-badge {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .content-wrapper {
+      padding: 20px;
+    }
+
+    .legal-section {
+      margin-bottom: 12px;
+      background: white;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      margin: 0 0 10px 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .section-number {
+      background: linear-gradient(135deg, #AF7E44, #6A806C);
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-right: 10px;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+    }
+
+    .section-content {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.45;
+    }
+
+    .section-content p {
+      margin-bottom: 8px;
+    }
+
+    .section-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .intro-text {
+      margin-bottom: 12px;
+      font-style: italic;
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    .website-link {
+      color: #6A806C;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(175, 126, 68, 0.08), rgba(175, 126, 68, 0.04));
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 3px solid #AF7E44;
+    }
+
+    .contact-email {
+      background: linear-gradient(135deg, #AF7E44, #6A806C);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.85rem;
     }
   </style>
 </div>
