@@ -24,23 +24,21 @@ export const GIFT_CARDS_DATA: GiftCardOption[] = [
     amountLabel: "80",
     title: "Peeling Químico Personalizado",
     summary:
-      "Tratamiento médico-estético renovador adaptado a las necesidades de tu piel para devolverle luminosidad, suavidad y uniformidad.",
-    badge: "Experiencia Flash",
-    badgeTone: "sage",
+      "Cuidado dermocosmético o procedimiento renovador sujeto a valoración médica previa obligatoria en consulta (excluye medicamentos de prescripción).",
     image: "/gift-cards/Tarjeta de regalo (5).jpg",
     whatsappMessage:
-      "Hola Essentia Lux, me gustaría adquirir la Tarjeta de Regalo de 80 € (Peeling Químico Personalizado) de la campaña de diciembre.",
+      "Hola Essentia Lux, me gustaría solicitar la Tarjeta de Regalo de 80 € (Peeling Químico Personalizado, sujeta a valoración médica previa).",
   },
   {
     id: "gift-100",
     amount: 100,
     amountLabel: "100",
-    title: "Válido para todos los productos y tratamientos",
+    title: "Bono de Cuidado Facial, Corporal o Dermocosmética",
     summary:
-      "Libertad total para canjear en cualquiera de nuestros procedimientos faciales, corporales o línea dermocosmética.",
+      "Canjeable en dermocosmética o tratamientos sujetos a valoración médica previa obligatoria. Excluye expresamente medicamentos sujetos a prescripción médica.",
     image: "/gift-cards/Tarjeta de regalo.jpg",
     whatsappMessage:
-      "Hola Essentia Lux, me gustaría adquirir la Tarjeta de Regalo de 100 € (Válido para todos los productos y tratamientos) de la campaña de diciembre.",
+      "Hola Essentia Lux, me gustaría solicitar la Tarjeta de Regalo de 100 € (Bono de cuidado estético sujeto a valoración médica previa).",
   },
   {
     id: "gift-120",
@@ -48,47 +46,47 @@ export const GIFT_CARDS_DATA: GiftCardOption[] = [
     amountLabel: "120",
     title: "Hidrafacial y Dermapen con Vitaminas",
     summary:
-      "Protocolo combinado de higiene facial profunda, hidratación intensiva y bioestimulación vitamínica para una piel radiante.",
+      "Cuidado facial orientado a higiene e hidratación cutánea, sujeto a valoración médica previa obligatoria en consulta (excluye medicamentos de prescripción).",
     image: "/gift-cards/Tarjeta de regalo 120.jpg",
     whatsappMessage:
-      "Hola Essentia Lux, me gustaría adquirir la Tarjeta de Regalo de 120 € (Hidrafacial y Dermapen con Vitaminas) de la campaña de diciembre.",
+      "Hola Essentia Lux, me gustaría solicitar la Tarjeta de Regalo de 120 € (Hidrafacial y Dermapen con Vitaminas, sujeta a valoración médica previa).",
   },
   {
     id: "gift-300",
     amount: 300,
     amountLabel: "300",
-    title: "Válido para todos los productos y tratamientos",
+    title: "Bono de Cuidado Médico-Estético Personalizado",
     summary:
-      "Nuestro bono más elegido para combinar tratamientos faciales avanzados, armonización o dermocosmética médica.",
+      "Canjeable en dermocosmética o procedimientos indicados tras valoración médica previa obligatoria en consulta (excluye medicamentos sujetos a prescripción).",
     badge: "Más regalada",
     badgeTone: "gold",
     image: "/gift-cards/Tarjeta de regalo (2).jpg",
     whatsappMessage:
-      "Hola Essentia Lux, me gustaría adquirir la Tarjeta de Regalo de 300 € (Válido para todos los productos y tratamientos) de la campaña de diciembre.",
+      "Hola Essentia Lux, me gustaría solicitar la Tarjeta de Regalo de 300 € (Bono de cuidado médico-estético sujeto a valoración médica previa).",
   },
   {
     id: "gift-500",
     amount: 500,
     amountLabel: "500",
-    title: "Válido para todos los productos y tratamientos",
+    title: "Bono Integral de Cuidado Estético Personalizado",
     summary:
-      "Experiencia médico-estética integral diseñada a medida tras valoración clínica personalizada en el centro.",
+      "Diseñado tras valoración médica previa obligatoria e indicación clínica individualizada. Excluye expresamente medicamentos de prescripción médica.",
     image: "/gift-cards/Tarjeta de regalo (3).jpg",
     whatsappMessage:
-      "Hola Essentia Lux, me gustaría adquirir la Tarjeta de Regalo de 500 € (Válido para todos los productos y tratamientos) de la campaña de diciembre.",
+      "Hola Essentia Lux, me gustaría solicitar la Tarjeta de Regalo de 500 € (Bono integral sujeto a valoración médica previa).",
   },
   {
     id: "gift-1000",
     amount: 1000,
     amountLabel: "1.000",
-    title: "Válido para todos los productos y tratamientos",
+    title: "Bono VIP de Cuidado y Bienestar Estético",
     summary:
-      "Nuestro obsequio más exclusivo para programas completos de cuidado y rejuvenecimiento facial o corporal.",
+      "Programa personalizado de cuidado facial, corporal o dermocosmética sujeto a valoración médica previa obligatoria. Excluye medicamentos con receta médica.",
     badge: "VIP",
     badgeTone: "dark",
     image: "/gift-cards/Tarjeta de regalo (4).jpg",
     whatsappMessage:
-      "Hola Essentia Lux, me gustaría adquirir la Tarjeta de Regalo de 1.000 € (Válido para todos los productos y tratamientos) de la campaña de diciembre.",
+      "Hola Essentia Lux, me gustaría solicitar la Tarjeta de Regalo de 1.000 € (Bono VIP sujeto a valoración médica previa).",
   },
 ];
 

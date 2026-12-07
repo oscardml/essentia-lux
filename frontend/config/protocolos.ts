@@ -43,7 +43,7 @@ export const PROTOCOLOS_SECTION_COPY = {
   eyebrow: "SINERGIA MÉDICO-ESTÉTICA DE AUTOR",
   title: "Protocolos Integrales",
   description:
-    "Experiencias médico-estéticas concebidas en sinergia, como Sculpt Lux y Regenera Lux, para elevar tu armonía natural con resultados visibles, progresivos y duraderos.",
+    "Experiencias médico-estéticas concebidas en sinergia, como Sculpt Lux y Regenera Lux, para favorecer la armonía natural con resultados progresivos adaptados a cada paciente.",
   medicalNote:
     "La combinación exacta, secuencia y número de sesiones se adaptan de forma personalizada tras la valoración médica inicial.",
 } as const;
@@ -85,7 +85,7 @@ export const SERIE_SCULPT: SerieSculptNivel[] = [
       "Cavitación ultrasónica",
       "Maderoterapia",
       "Presoterapia",
-      "Formulación dietaria",
+      "Pauta nutricional personalizada",
     ],
     medicalNote: DEFAULT_PROTOCOL_MEDICAL_NOTE,
   },
@@ -134,7 +134,8 @@ export const SERIE_SCULPT: SerieSculptNivel[] = [
       "Protocolo personalizado de mesoterapia corporal",
       "Maderoterapia",
       "Presoterapia",
-      "Formulación farmacológica y dietaria",
+      "Seguimiento y pauta médica personalizada en consulta",
+      "Asesoramiento nutricional personalizado",
     ],
     medicalNote: DEFAULT_PROTOCOL_MEDICAL_NOTE,
   },
@@ -176,7 +177,7 @@ export const PROTOCOLOS_INTEGRALES: ProtocoloIntegral[] = [
       "Abordaje estético orientado a redensificar el tejido, suavizar los signos de fatiga y proyectar un rostro fresco, firme y natural.",
     procedures: [
       "Protocolo personalizado de mesoterapia facial (Skin Firm & Lift)",
-      "Neuromodulador",
+      "Seguimiento y pauta médica personalizada en consulta",
       "Asesoramiento en dermocosmética de uso médico personalizado",
     ],
     medicalNote: DEFAULT_PROTOCOL_MEDICAL_NOTE,
@@ -196,8 +197,8 @@ export const PROTOCOLOS_INTEGRALES: ProtocoloIntegral[] = [
     procedures: [
       "Protocolo personalizado de mesoterapia capilar",
       "Bioestimulación con plasma rico en plaquetas",
-      "Tratamiento farmacológico capilar especializado",
-      "Asesoramiento médico en terapia oral",
+      "Seguimiento y pauta médica capilar personalizada en consulta",
+      "Valoración tricológica personalizada en consulta",
     ],
     medicalNote: DEFAULT_PROTOCOL_MEDICAL_NOTE,
     price: "",
@@ -232,7 +233,7 @@ export const PROTOCOLOS_INTEGRALES: ProtocoloIntegral[] = [
       "Protocolo de alta precisión diseñado para suavizar la tensión muscular y potenciar la hidratación y el volumen sutil respetando la anatomía facial.",
     procedures: [
       "Armonización labial con ácido hialurónico",
-      "Neuromodulador",
+      "Seguimiento y pauta médica perioral personalizada en consulta",
     ],
     medicalNote: DEFAULT_PROTOCOL_MEDICAL_NOTE,
     price: "",

@@ -18,8 +18,9 @@ const BADGE_CLASSES: Record<NonNullable<GiftCardOption["badgeTone"]>, string> = 
 };
 
 const VALUE_HIGHLIGHTS = [
-  "Válida con otras promociones",
-  "Entrega física en clínica y a domicilio (solo en Santander y ciudades cercanas)",
+  "Sujeta a valoración médica previa obligatoria para tratamientos",
+  "Excluye expresamente medicamentos sujetos a prescripción médica",
+  "Entrega física en clínica o a domicilio (Santander y ciudades cercanas)",
 ];
 
 /**
@@ -298,7 +299,7 @@ export default function CampanaDiciembreGiftCards() {
               <span className="font-medium text-gray-700">
                 Centro Médico Lealtad (C. Lealtad, 12, Esc A 1º Izda, Santander)
               </span>
-              .
+              . Cualquier tratamiento queda sujeto a valoración médica previa obligatoria e indicación clínica en consulta, excluyendo expresamente medicamentos sujetos a prescripción médica.
             </p>
           </footer>
         </div>

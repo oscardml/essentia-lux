@@ -193,11 +193,33 @@ const Introduction = () => {
 
           <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 items-center">
             <div className="order-2 lg:order-1 space-y-4 sm:space-y-6">
-              <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed text-justify font-medium">
+              <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed text-justify font-semibold">
                 {introductionData.equipoDescripcion}
               </p>
+
+              <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
+                <span className="inline-flex items-center rounded-full border border-[#6A806C]/30 bg-[#6A806C]/10 px-3 py-1 font-medium text-[#4E6450]">
+                  Reg. Sanitario: {introductionData.equipoRegistroSanitario}
+                </span>
+                <span className="inline-flex items-center rounded-full border border-[#C59D5F]/35 bg-[#FAF6EF] px-3 py-1 font-medium text-[#8F642B]">
+                  {introductionData.equipoColegio}
+                </span>
+              </div>
+
               <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed whitespace-pre-line text-justify font-medium">
                 {introductionData.equipoDetalles}
+              </p>
+
+              <p className="text-sm text-gray-600">
+                Formación especializada:{" "}
+                <a
+                  href={introductionData.equipoUcamUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-primary hover:underline"
+                >
+                  Máster en Medicina Estética · UCAM Universidad Católica San Antonio de Murcia
+                </a>
               </p>
             </div>
             

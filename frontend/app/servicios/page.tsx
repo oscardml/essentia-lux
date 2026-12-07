@@ -19,7 +19,7 @@ const servicios = [
   {
     file: "/Valoración diagnostica.jpg",
     title: "Valoración diagnóstica",
-    description: "Se realiza un análisis integral de la piel y las condiciones médicas, evaluamos las expectativas de los resultados y ofrecemos diferentes opciones de tratamiento.(Gratuito si se realiza algún procedimiento)",
+    description: "Se realiza un análisis integral de la piel y de los antecedentes médicos, valoramos tus expectativas de forma realista y planteamos las opciones terapéuticas más indicadas en cada caso.",
     price: ""
   },
   {
@@ -33,7 +33,7 @@ const servicios = [
   {
     file: "/Peeling químico facial.PNG",
     title: "Peeling químico personalizado",
-    description: "El tratamiento se adapta a las características de tu piel y la zona a tratar (cara, cuello, escote y manos), utilizando los mejores productos del mercado, seleccionados especialmente. Este proceso estimula la regeneración celular y activa la producción natural de colágeno, mejorando las manchas y las líneas de expresión",
+    description: "El tratamiento se adapta a las características de tu piel y la zona a tratar (cara, cuello, escote y manos), utilizando formulaciones dermocosméticas de grado médico seleccionadas de forma personalizada. Este proceso estimula la regeneración celular y activa la producción natural de colágeno, mejorando las manchas y las líneas de expresión",
     price: ""
   },
   {
@@ -45,7 +45,7 @@ const servicios = [
   {
     file: "/Mesoterapia capilar.png",
     title: "Mesoterapia capilar",
-    description: "Su objetivo principal es nutrir y revitalizar los folículos pilosos, mejorar la microcirculación sanguínea local, estimular el crecimiento del cabello y reducir su caída.",
+    description: "Su objetivo principal es nutrir y revitalizar los folículos pilosos, mejorar la microcirculación sanguínea local y favorecer la densidad del cabello, según evolución y respuesta clínica individual.",
     price: ""
   },
   {
@@ -63,13 +63,13 @@ const servicios = [
   {
     file: "/Carboxiterapia corporal.jpg",
     title: "Carboxiterapia corporal",
-    description: "Este procedimiento mejora la microcirculación sanguínea, estimula la oxigenación de los tejidos y favorece la eliminación de la grasa localizada. Además, contribuye a reducir la celulitis, mejorar la flacidez y la textura de la piel, logrando una silueta más firme y uniforme sin necesidad de cirugía.",
+    description: "Este procedimiento mejora la microcirculación sanguínea, estimula la oxigenación de los tejidos y favorece el metabolismo de la grasa localizada como apoyo médico no quirúrgico para mejorar el aspecto de la celulitis, la flacidez y la textura de la piel.",
     price: ""
   },
   {
     file: "/Plasma rico en plaquetas facial y capilar.jpg",
     title: "Bioestimulación cutánea autóloga facial y capilar",
-    description: "Es un procedimiento seguro, natural y mínimamente invasivo, que aprovecha los propios recursos del cuerpo para rejuvenecer y revitalizar la piel y el cabello.",
+    description: "Procedimiento médico autólogo y mínimamente invasivo, indicado tras valoración previa, que emplea los propios factores biológicos del paciente para revitalizar la piel y el cabello.",
     price: ""
   },
   {
@@ -81,43 +81,43 @@ const servicios = [
   {
     file: "/Rellenos dérmicos.jpg",
     title: "Armonización facial",
-    description: "Tratamiento con ácido hialurónico, que ayuda a restaurar el volumen facial, suavizar arrugas y mejorar el contorno, logrando un rejuvenecimiento natural y duradero.",
+    description: "Tratamiento con ácido hialurónico orientado a restaurar el volumen facial, suavizar arrugas y armonizar el contorno con un enfoque natural adaptado a cada paciente.",
     price: ""
   },
   {
     file: "/Hilos tensores.jpg",
     title: "Hilos tensores",
-    description: "Procedimiento no quirúrgico que estimula la producción de colágeno y tensa la piel, logrando un efecto lifting natural, inmediato y progresivo.",
+    description: "Procedimiento médico no quirúrgico que estimula la síntesis de colágeno y favorece la firmeza cutánea de manera natural y progresiva según la respuesta individual.",
     price: ""
   },
   {
     file: "/Rejuvenecimiento tercio superior y escote con neuromodulador.jpg",
-    title: "Rejuvenecimiento tercio superior y escote con neuromodulador",
-    description: "Relaja de forma precisa los músculos responsables de las líneas de expresión, logrando un rostro más fresco y natural. Resultados visibles en pocos días, previniendo la formación de arrugas permanentes.",
+    title: "Tratamiento de líneas de expresión en tercio superior y escote con neuromodulador",
+    description: "Relaja de forma precisa los músculos responsables de las líneas de expresión para suavizar los rasgos con naturalidad. La indicación, pauta y evolución dependen de la valoración médica individual.",
     price: ""
   },
   {
-    file: "/Infiltración de toxina botulínica para bruxismo.jpg",
-    title: "Infiltración de toxina botulínica para el tratamiento del bruxismo",
-    description: "El neuromodulador se infiltra en los músculos maseteros para disminuir la tensión y el desgaste dental, aliviar el dolor y estilizar el tercio inferior del rostro.",
+    file: "/tratamiento-bruxismo.jpg",
+    title: "Abordaje médico del bruxismo",
+    description: "Procedimiento médico individualizado sobre la musculatura maseterina tras valoración clínica previa, orientado a disminuir la sobrecarga mandibular y el desgaste dental según respuesta individual.",
     price: ""
   },
   {
-    file: "/Infiltración de toxina botulínica para hiperhidrosis.jpg",
-    title: "Infiltración de toxina botulínica para el tratamiento de la hiperhidrosis",
-    description: "El neuromodulador se aplica en axilas, manos, pies u otras zonas con sudoración excesiva para bloquear de forma temporal la actividad de las glándulas sudoríparas, logrando una reducción significativa de la sudoración.",
+    file: "/tratamiento-hiperhidrosis.jpg",
+    title: "Abordaje médico de la hiperhidrosis",
+    description: "Procedimiento médico personalizado en axilas, manos o pies tras diagnóstico clínico en consulta, orientado a controlar la sudoración excesiva según valoración e indicación médica.",
     price: ""
   },
   {
     file: "/Rinomodelación.png",
     title: "Rinomodelación con ácido hialurónico",
-    description: "Este tratamiento se utiliza para armonizar el perfil nasal, disimular irregularidades, levantar ligeramente la punta o suavizar el dorso, logrando un aspecto más equilibrado y natural del rostro.",
+    description: "Este tratamiento se utiliza para armonizar el perfil nasal, disimular irregularidades, levantar ligeramente la punta o suavizar el dorso buscando un resultado equilibrado y natural tras valoración médica individual.",
     price: ""
   },
   {
     file: "/Crioterapia.jpg",
     title: "Criolipólisis",
-    description: "Es un procedimiento seguro, no invasivo, que permite mejorar la silueta corporal, textura cutánea y firmeza sin cirugía.",
+    description: "Procedimiento médico no invasivo indicado, tras evaluación clínica, para tratar áreas corporales localizadas y mejorar la textura y firmeza cutánea sin cirugía.",
     price: ""
   },
   {
@@ -129,19 +129,19 @@ const servicios = [
   {
     file: "/Radiofrecuencia Corporal.jpg",
     title: "Radiofrecuencia Corporal",
-    description: "Es un procedimiento seguro, indoloro y no requiere tiempo de recuperación, ideal para modelar y rejuvenecer el cuerpo sin cirugía.",
+    description: "Técnica no invasiva habitualmente bien tolerada, sin cirugía ni baja médica prolongada, orientada a favorecer la firmeza tisular y el contorno corporal tras valoración previa.",
     price: ""
   },
   {
     file: "/Cavitación.jpg",
     title: "Cavitación",
-    description: "La cavitación es un tratamiento no invasivo que ayuda a eliminar la grasa localizada mediante ondas ultrasónicas. Estas ondas actúan sobre las células de grasa, facilitando que el cuerpo las elimine de forma natural. Es un procedimiento seguro, indoloro y sin cirugía, ideal para mejorar la silueta y el contorno corporal de manera rápida y eficaz.",
+    description: "La cavitación emplea ondas ultrasónicas de forma no invasiva sobre áreas de adiposidad localizada para favorecer su movilización fisiológica dentro de un plan corporal médico individualizado, sin cirugía.",
     price: ""
   },
   {
     file: "/Lipoláser.jpg",
     title: "Lipoláser",
-    description: "El LipoLaser es un tratamiento no invasivo que ayuda a eliminar la grasa localizada y remodelar la silueta corporal.",
+    description: "Técnica médica no invasiva orientada a favorecer la remodelación corporal y el tratamiento de áreas localizadas tras evaluación clínica individualizada.",
     price: ""
   },
 ];

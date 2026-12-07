@@ -22,6 +22,7 @@ export default function CarritoPage() {
     code: string;
     percent: number;
   } | null>(null);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   // El importe final lo vuelve a calcular el servidor; esto es solo la
   // previsualización para que el cliente vea lo que va a pagar.
@@ -48,6 +49,13 @@ export default function CarritoPage() {
   const handleCheckout = async () => {
     if (!user) {
       router.push("/login?redirectTo=/carrito");
+      return;
+    }
+
+    if (!acceptedTerms) {
+      setError(
+        "Debes leer y aceptar las Condiciones Generales de Contratación y la Política de Privacidad antes de continuar."
+      );
       return;
     }
 
@@ -228,6 +236,52 @@ export default function CarritoPage() {
             <span>Total</span>
             <span>{formatPrice(finalCents, "eur")}</span>
           </div>
+          <p className="text-xs text-gray-500">
+            Precios en euros con impuestos incluidos. Envíos en España (dirección verificada en el siguiente paso de Stripe).
+          </p>
+        </div>
+
+        {/* Aceptación expresa de Condiciones Generales de Contratación y primera capa RGPD */}
+        <div className="rounded-xl border border-[#C59D5F]/30 bg-[#FAF6EF]/70 p-3.5 space-y-2">
+          <label
+            htmlFor="acepta-condiciones-venta"
+            className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700 cursor-pointer select-none"
+          >
+            <input
+              id="acepta-condiciones-venta"
+              type="checkbox"
+              checked={acceptedTerms}
+              onChange={(e) => {
+                setAcceptedTerms(e.target.checked);
+                if (e.target.checked) setError(null);
+              }}
+              className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary shrink-0"
+            />
+            <span className="leading-relaxed">
+              He leído y acepto las{" "}
+              <Link
+                href="/condiciones-venta"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline underline-offset-2"
+              >
+                Condiciones Generales de Contratación
+              </Link>{" "}
+              (incluyendo plazos de entrega, gastos de envío, garantía legal de 3 años y derecho de desistimiento de 14 días naturales con sus excepciones por higiene) y la{" "}
+              <Link
+                href="/politica-privacidad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline underline-offset-2"
+              >
+                Política de Privacidad
+              </Link>
+              .
+            </span>
+          </label>
+          <p className="text-[11px] text-gray-500 leading-relaxed pl-6">
+            Responsable: DIANA CATALINA TENJO MARROQUIN (NIF 60405779M). Finalidad: gestionar tu pedido y entrega. Legitimación: ejecución del contrato y cumplimiento legal. Derechos: acceso, rectificación, supresión y demás derechos en la Política de Privacidad (info@essluxam.com).
+          </p>
         </div>
 
         {error && <p className="text-red-600 text-sm font-medium">{error}</p>}
@@ -235,13 +289,13 @@ export default function CarritoPage() {
         <button
           onClick={handleCheckout}
           disabled={loading}
-          className="w-full bg-primary hover:bg-primary/90 text-white py-4 px-8 rounded-xl font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+          className="w-full bg-primary hover:bg-primary/90 text-white py-4 px-8 rounded-xl font-semibold text-base sm:text-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
         >
           {loading
             ? "Redirigiendo al pago..."
             : loaded && !user
             ? "Inicia sesión para pagar"
-            : "Pagar con tarjeta"}
+            : "Pedido con obligación de pago"}
         </button>
 
         {loaded && !user && (

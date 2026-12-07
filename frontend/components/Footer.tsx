@@ -3,12 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaWhatsapp, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
 import { socialNetworks } from '@/data';
+import { OPEN_COOKIE_SETTINGS_EVENT } from '@/components/CookieConsent';
 
 const marcasConfianza = [
   { name: 'Mesoestetic', src: '/marca1.png' },
   { name: 'NAQUA', src: '/naqua.png' },
-  { name: 'Merz Aesthetics', src: '/marca3.png' },
-  { name: 'Sinclair', src: '/marca4.png' },
 ];
 
 const Footer = () => {
@@ -74,7 +73,7 @@ const Footer = () => {
               </div>
               <h3 className="font-semibold text-gray-800 mb-2 text-base sm:text-lg">Ubicación</h3>
               <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                Centro Medico Lealtad<br />
+                Centro Médico Lealtad<br />
                 C. Lealtad, 12, Esc A 1º Izda<br />
                 39002 Santander, Cantabria
               </p>
@@ -121,17 +120,28 @@ const Footer = () => {
           <p className="text-sm sm:text-base text-gray-600 font-medium">
             Síguenos
           </p>
-          <div className="flex items-center justify-center gap-3 sm:gap-4">
-            {socialNetworks.map(({ id, name, logo, src }) => (
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            {socialNetworks.map(({ id, name, logo, src, isImageBadge }) => (
               <a
                 key={id}
                 href={src}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Visítanos en ${name}`}
-                className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-white/40 backdrop-blur-md border border-white/30 text-gray-600 hover:text-primary hover:border-primary/40 hover:scale-110 transition-all duration-300 shadow-sm hover:shadow-md"
+                aria-label={isImageBadge ? name : `Visítanos en ${name}`}
+                title={name}
+                className={
+                  isImageBadge
+                    ? "h-11 sm:h-12 w-[112px] sm:w-[124px] px-2 flex items-center justify-center rounded-full bg-[#F7F3EB] border border-[#C59D5F]/35 hover:border-primary/50 hover:scale-105 transition-all duration-300 shadow-sm hover:shadow-md overflow-hidden"
+                    : "w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-white/40 backdrop-blur-md border border-white/30 text-gray-600 hover:text-primary hover:border-primary/40 hover:scale-110 transition-all duration-300 shadow-sm hover:shadow-md"
+                }
               >
-                <span className="text-xl sm:text-2xl flex items-center justify-center">
+                <span
+                  className={
+                    isImageBadge
+                      ? "flex items-center justify-center h-full w-full"
+                      : "text-xl sm:text-2xl flex items-center justify-center"
+                  }
+                >
                   {logo}
                 </span>
               </a>
@@ -151,14 +161,21 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Enlaces legales */}
+        {/* Enlaces legales y gestión de cookies */}
         <div className="text-center mb-6 sm:mb-8">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 md:gap-6 lg:gap-8">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-6 lg:gap-8">
             <Link 
               href="/aviso-legal" 
               className="text-gray-600 hover:text-primary transition-all duration-300 font-medium relative group text-base sm:text-lg"
             >
               Aviso Legal
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
+            </Link>
+            <Link 
+              href="/condiciones-venta" 
+              className="text-gray-600 hover:text-primary transition-all duration-300 font-medium relative group text-base sm:text-lg"
+            >
+              Condiciones de Contratación
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
             </Link>
             <Link 
@@ -175,17 +192,25 @@ const Footer = () => {
               Política de Cookies
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
             </Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
+              className="text-gray-600 hover:text-primary transition-all duration-300 font-medium relative group text-base sm:text-lg cursor-pointer"
+            >
+              Configurar cookies
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
+            </button>
           </div>
         </div>
 
-        {/* Créditos finales más transparentes */}
+        {/* Créditos finales, titularidad e identificación sanitaria obligatoria */}
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-white/5 backdrop-blur-sm rounded-full border border-white/10">
-            <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse opacity-60"></div>
-            <p className="text-sm sm:text-base text-gray-500">
-              © {new Date().getFullYear()} Essentia Lux Aesthetic Medicine. Todos los derechos reservados.
+          <div className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-white/5 backdrop-blur-sm rounded-2xl sm:rounded-full border border-white/10">
+            <div className="hidden sm:block w-1.5 h-1.5 bg-primary rounded-full animate-pulse opacity-60"></div>
+            <p className="text-xs sm:text-sm text-gray-500 text-balance">
+              © {new Date().getFullYear()} Essentia Lux Aesthetic Medicine · Titular: DIANA CATALINA TENJO MARROQUIN (NIF: 60405779M) · Colegio Oficial de Médicos de Cantabria n.º 390860228 · Reg. Sanitario: 06/2025/04211 (Centro Médico Lealtad, autorizado por la Consejería de Salud de Cantabria). Todos los derechos reservados.
             </p>
-            <div className="w-1.5 h-1.5 bg-secondary rounded-full animate-pulse opacity-60"></div>
+            <div className="hidden sm:block w-1.5 h-1.5 bg-secondary rounded-full animate-pulse opacity-60"></div>
           </div>
         </div>
       </div>

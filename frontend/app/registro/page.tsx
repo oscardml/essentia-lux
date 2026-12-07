@@ -8,6 +8,7 @@ export default function RegistroPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -15,6 +16,12 @@ export default function RegistroPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (!acceptedPrivacy) {
+      setError("Debes leer y aceptar la Política de Privacidad para crear tu cuenta.");
+      return;
+    }
+
     setLoading(true);
 
     const supabase = createClient();
@@ -120,6 +127,36 @@ export default function RegistroPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+          </div>
+
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-3.5 space-y-1.5">
+            <label
+              htmlFor="registro-privacidad"
+              className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700 cursor-pointer select-none"
+            >
+              <input
+                id="registro-privacidad"
+                type="checkbox"
+                checked={acceptedPrivacy}
+                onChange={(e) => setAcceptedPrivacy(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#6A806C] focus:ring-[#6A806C] shrink-0"
+              />
+              <span className="leading-snug">
+                He leído y acepto la{" "}
+                <Link
+                  href="/politica-privacidad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#AF7E44] underline underline-offset-2"
+                >
+                  Política de Privacidad
+                </Link>
+                .
+              </span>
+            </label>
+            <p className="text-[11px] text-gray-500 leading-relaxed pl-6">
+              Responsable: Diana Catalina Tenjo Marroquín (NIF 60405779M). Finalidad: gestión de tu solicitud y registro de usuario. Legitimación: consentimiento. Derechos: acceso, rectificación, supresión y demás derechos en la Política de Privacidad.
+            </p>
           </div>
 
           {error && (
