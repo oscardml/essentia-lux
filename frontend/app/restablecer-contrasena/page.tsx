@@ -2,10 +2,13 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import type { EmailOtpType } from "@supabase/supabase-js";
+import { useRouter, useSearchParams } from "next/navigation";
 import { FaCheck } from "react-icons/fa";
 import { createClient } from "@/lib/supabase/client";
+import {
+  buildAuthConfirmPath,
+  isValidEmailOtpType,
+} from "@/lib/auth-redirect";
 
 export default function RestablecerContrasenaPage() {
   return (
@@ -16,6 +19,7 @@ export default function RestablecerContrasenaPage() {
 }
 
 function RestablecerContrasenaForm() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [checking, setChecking] = useState(true);
   const [hasSession, setHasSession] = useState(false);
@@ -47,12 +51,26 @@ function RestablecerContrasenaForm() {
     const verifyAccess = async () => {
       const code = searchParams.get("code");
       const tokenHash = searchParams.get("token_hash");
-      const type = searchParams.get("type") as EmailOtpType | null;
+      const rawType = searchParams.get("type");
 
       if (code) {
         await supabase.auth.exchangeCodeForSession(code);
-      } else if (tokenHash && type) {
-        await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
+      } else if (tokenHash && isValidEmailOtpType(rawType)) {
+        const {
+          data: { user: existingUser },
+        } = await supabase.auth.getUser();
+        if (!active) return;
+
+        if (!existingUser) {
+          router.replace(
+            buildAuthConfirmPath({
+              tokenHash,
+              type: rawType,
+              next: "/restablecer-contrasena",
+            })
+          );
+          return;
+        }
       }
 
       const {
@@ -92,7 +110,7 @@ function RestablecerContrasenaForm() {
       active = false;
       subscription.unsubscribe();
     };
-  }, [searchParams]);
+  }, [router, searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

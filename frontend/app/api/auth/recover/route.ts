@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getTrustedAuthSiteUrl } from "@/lib/auth-url";
+import { buildAuthConfirmPath } from "@/lib/auth-redirect";
 import { sendPasswordRecoveryEmail } from "@/lib/email";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -77,9 +78,11 @@ export async function POST(request: Request) {
   }
 
   const siteUrl = getTrustedAuthSiteUrl(request);
-  const resetUrl = `${siteUrl}/auth/callback?token_hash=${encodeURIComponent(
-    hashedToken
-  )}&type=recovery&next=/restablecer-contrasena`;
+  const resetUrl = `${siteUrl}${buildAuthConfirmPath({
+    tokenHash: hashedToken,
+    type: "recovery",
+    next: "/restablecer-contrasena",
+  })}`;
 
   const emailResult = await sendPasswordRecoveryEmail({
     email: cleanEmail,

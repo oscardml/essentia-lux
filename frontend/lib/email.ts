@@ -805,8 +805,8 @@ export async function sendPasswordRecoveryEmail(params: {
     buttonLabel: "Elegir nueva contraseña",
     actionUrl: params.resetUrl,
     noteHtml:
-      '<p style="font-size:13px;color:#475569;">Este enlace es de un solo uso y caduca tras unos minutos. Si no solicitaste este cambio, puedes ignorar este correo de forma segura.</p>',
-    plainText: `Restablece tu contraseña de Essentia Lux accediendo al siguiente enlace:\n\n${params.resetUrl}\n\nSi no solicitaste este cambio, puedes ignorar este correo.`,
+      '<p style="font-size:13px;color:#475569;">Este enlace es de un solo uso y caduca tras unos minutos. Si solicitaste varios correos seguidos, utiliza únicamente el del último correo recibido. Si no solicitaste este cambio, puedes ignorar este mensaje de forma segura.</p>',
+    plainText: `Restablece tu contraseña de Essentia Lux accediendo al siguiente enlace:\n\n${params.resetUrl}\n\nEste enlace es de un solo uso; si solicitaste varios correos seguidos, utiliza el último recibido. Si no solicitaste este cambio, ignora este correo.`,
     logTag: "AUTH RECOVERY EMAIL",
   });
 }

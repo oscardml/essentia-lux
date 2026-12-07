@@ -24,7 +24,7 @@ function RecuperarContrasenaForm() {
   const [cooldown, setCooldown] = useState(0);
   const [error, setError] = useState<string | null>(
     urlError === "enlace_invalido"
-      ? "El enlace de recuperación ha caducado o ya ha sido utilizado. Solicita uno nuevo."
+      ? "El enlace de recuperación ha caducado o ya ha sido utilizado. Solicita uno nuevo y utiliza siempre el último correo recibido."
       : null
   );
 
