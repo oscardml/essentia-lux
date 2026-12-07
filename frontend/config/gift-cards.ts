@@ -58,8 +58,6 @@ export const GIFT_CARDS_DATA: GiftCardOption[] = [
     title: "Bono de Cuidado Médico-Estético Personalizado",
     summary:
       "Canjeable en dermocosmética o procedimientos indicados tras valoración médica previa obligatoria en consulta (excluye medicamentos sujetos a prescripción).",
-    badge: "Más regalada",
-    badgeTone: "gold",
     image: "/gift-cards/Tarjeta de regalo (2).jpg",
     whatsappMessage:
       "Hola Essentia Lux, me gustaría solicitar la Tarjeta de Regalo de 300 € (Bono de cuidado médico-estético sujeto a valoración médica previa).",

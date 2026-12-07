@@ -17,26 +17,27 @@ export default function AuthNavItem() {
 
   // Mientras no sepamos si hay sesión reservamos el hueco, así la cabecera
   // no "salta" al cargar.
-  if (!loaded) return <div className="w-10 h-10" aria-hidden />;
+  if (!loaded) return <div className="w-[118px] sm:w-[132px] h-8 sm:h-9" aria-hidden />;
 
   if (user) {
     return (
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 sm:gap-1.5">
         <Link
           href="/mi-cuenta"
           title="Mi cuenta"
           aria-label="Mi cuenta"
-          className="flex items-center justify-center p-2 rounded-full text-gray-600 hover:text-primary hover:bg-gray-50 transition-all duration-300"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-[#6A806C]/30 bg-white hover:bg-[#6A806C]/10 text-gray-700 hover:text-secondary font-semibold text-[11px] sm:text-xs whitespace-nowrap transition-all duration-300 shadow-sm"
         >
-          <FaUser className="text-xl sm:text-2xl" />
+          <FaUser className="text-xs sm:text-sm text-secondary shrink-0" />
+          <span>Mi cuenta</span>
         </Link>
         <button
           onClick={handleLogout}
           title="Cerrar sesión"
           aria-label="Cerrar sesión"
-          className="flex items-center justify-center p-2 rounded-full text-gray-500 hover:text-red-500 hover:bg-red-50 transition-all duration-300"
+          className="flex items-center justify-center p-1.5 sm:p-2 rounded-full text-gray-500 hover:text-red-500 hover:bg-red-50 transition-all duration-300 cursor-pointer"
         >
-          <FaSignOutAlt className="text-xl sm:text-2xl" />
+          <FaSignOutAlt className="text-base sm:text-lg" />
         </button>
       </div>
     );
@@ -45,11 +46,12 @@ export default function AuthNavItem() {
   return (
     <Link
       href="/login"
-      title="Iniciar sesión"
-      aria-label="Iniciar sesión"
-      className="flex items-center justify-center p-2 rounded-full text-gray-600 hover:text-primary hover:bg-gray-50 transition-all duration-300"
+      title="Acceso clientes · Iniciar sesión"
+      aria-label="Acceso clientes"
+      className="group inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-[#AF7E44]/40 bg-[#FAF6EF] hover:bg-primary hover:text-white text-gray-800 font-semibold text-[11px] sm:text-xs md:text-sm whitespace-nowrap transition-all duration-300 shadow-sm"
     >
-      <FaSignInAlt className="text-xl sm:text-2xl" />
+      <FaSignInAlt className="text-xs sm:text-sm text-primary group-hover:text-white transition-colors shrink-0" />
+      <span>Acceso clientes</span>
     </Link>
   );
 }

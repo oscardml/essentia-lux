@@ -28,7 +28,7 @@ const VALUE_HIGHLIGHTS = [
  * Mantiene la estética marfil cálido, dorado cepillado y verde salvia de las tarjetas reales.
  */
 export default function CampanaDiciembreGiftCards() {
-  // Seleccionamos por defecto la tarjeta de 300 € ("Más regalada") para destacar el formato estrella.
+  // Seleccionamos por defecto la tarjeta de 300 €.
   const defaultCard =
     GIFT_CARDS_DATA.find((card) => card.amount === 300) ?? GIFT_CARDS_DATA[0];
   const [selectedId, setSelectedId] = useState<string>(defaultCard.id);

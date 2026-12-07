@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import AuthNavItem from "@/components/AuthNavItem";
 import CartNavItem from "@/components/CartNavItem";
+import SocialLinksBar from "@/components/SocialLinksBar";
 import { STORE_ENABLED } from "@/config/features";
 
 const fadeIn = (position: "right" | "bottom") => {
@@ -32,138 +33,110 @@ const fadeIn = (position: "right" | "bottom") => {
 
 const Header = () => {
   const pathname = usePathname();
-  const [isMobile, setIsMobile] = useState(false);
+  const [viewportWidth, setViewportWidth] = useState(0);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 1024);
+    const updateViewport = () => {
+      setViewportWidth(window.innerWidth);
     };
 
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    updateViewport();
+    window.addEventListener("resize", updateViewport);
+    return () => window.removeEventListener("resize", updateViewport);
   }, []);
 
   if (!mounted) return null;
 
-  // Para móvil/tablet: Header fijo SIN AnimatePresence - SIEMPRE VISIBLE
-  if (isMobile) {
+  const isPhone = viewportWidth < 768;
+  const isCompactHeader = viewportWidth < 1024;
+
+  // Para móvil y tablet (< 1024px): Header fijo SIN AnimatePresence - SIEMPRE VISIBLE
+  if (isCompactHeader) {
     return (
       <div
         style={{
-          position: 'fixed',
+          position: "fixed",
           top: 0,
           left: 0,
           right: 0,
-          width: '100%',
+          width: "100%",
           zIndex: 9999,
-          transform: 'translate3d(0, 0, 0)',
-          WebkitTransform: 'translate3d(0, 0, 0)',
+          transform: "translate3d(0, 0, 0)",
+          WebkitTransform: "translate3d(0, 0, 0)",
         }}
       >
-        <header 
+        <header
           style={{
-            position: 'relative',
-            width: '100%',
-            backgroundColor: 'rgba(249, 250, 251, 0.98)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
-            borderBottom: '1px solid rgba(229, 231, 235, 0.8)',
-            boxShadow: '0 4px 20px -4px rgba(31, 41, 55, 0.1)',
+            position: "relative",
+            width: "100%",
+            backgroundColor: "rgba(249, 250, 251, 0.98)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
+            borderBottom: "1px solid rgba(229, 231, 235, 0.8)",
+            boxShadow: "0 4px 20px -4px rgba(31, 41, 55, 0.1)",
           }}
         >
-        <div 
-          style={{
-            width: '100%',
-            padding: '12px 16px',
-          }}
-        >
-          <div 
-            style={{
-              maxWidth: '1280px',
-              margin: '0 auto',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '16px',
-            }}
-          >
-            
-            {/* Logo responsivo */}
-            <Link href="/" 
-              style={{
-                flexShrink: 0,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                textDecoration: 'none',
-              }}
-            >
-              <div style={{ position: 'relative' }}>
-                <Image
-                  src="/icono.png"
-                  alt="Icono Essentia Lux"
-                  width={50}
-                  height={50}
-                  style={{
-                    width: '48px',
-                    height: '48px',
-                    objectFit: 'contain',
-                    transition: 'transform 0.3s',
-                  }}
-                  priority={true}
-                  quality={90}
-                  sizes="50px"
-                />
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
-                <span 
-                  style={{
-                    color: '#AF7E44',
-                    fontWeight: 'bold',
-                    fontSize: '20px',
-                    lineHeight: '1.2',
-                    letterSpacing: '-0.02em',
-                  }}
-                >
-                  Essentia Lux
-                </span>
-                <span 
-                  style={{
-                    color: '#6A806C',
-                    fontWeight: '500',
-                    fontSize: '14px',
-                    lineHeight: '1.2',
-                  }}
-                >
-                  Aesthetic Medicine
-                </span>
-              </div>
-            </Link>
+          <div className="w-full px-3 sm:px-5 py-2.5 sm:py-3">
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+              {/* Logo responsivo */}
+              <Link
+                href="/"
+                className="flex-shrink-0 flex items-center gap-2 sm:gap-3 no-underline"
+              >
+                <div className="relative">
+                  <Image
+                    src="/icono.png"
+                    alt="Icono Essentia Lux"
+                    width={50}
+                    height={50}
+                    className="w-10 h-10 sm:w-12 sm:h-12 object-contain transition-transform duration-300"
+                    priority={true}
+                    quality={90}
+                    sizes="50px"
+                  />
+                </div>
+                <div className="flex flex-col text-left">
+                  <span className="text-primary font-bold text-base sm:text-xl leading-tight tracking-tight whitespace-nowrap">
+                    Essentia Lux
+                  </span>
+                  <span className="text-secondary font-medium text-[11px] sm:text-sm leading-tight whitespace-nowrap">
+                    Aesthetic Medicine
+                  </span>
+                </div>
+              </Link>
 
-            {/* Cuenta y carrito. Las redes sociales viven ahora en el footer:
-                la cabecera se reserva para lo accionable del propio sitio. */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '4px',
-              }}
-            >
-              {STORE_ENABLED && <CartNavItem />}
-              {STORE_ENABLED && <AuthNavItem />}
+              {/* Tablet (>= 768px): Síguenos justo a la izquierda de Acceso clientes */}
+              <div className="flex items-center justify-end gap-2 sm:gap-3 shrink-0">
+                {!isPhone && (
+                  <>
+                    <SocialLinksBar compact />
+                    {STORE_ENABLED && (
+                      <div className="h-5 w-px bg-gray-200 shrink-0" aria-hidden="true" />
+                    )}
+                  </>
+                )}
+                {STORE_ENABLED && <CartNavItem />}
+                {STORE_ENABLED && <AuthNavItem />}
+              </div>
             </div>
           </div>
-        </div>
-      </header>
-    </div>
+
+          {/* Móvil (< 768px): franja inferior compacta con "Síguenos" alineada a la derecha sin romper el ancho */}
+          {isPhone && (
+            <div className="w-full border-t border-gray-200/70 bg-[#FAF6EF]/65 px-3 py-1.5">
+              <div className="max-w-7xl mx-auto flex items-center justify-end">
+                <SocialLinksBar compact />
+              </div>
+            </div>
+          )}
+        </header>
+      </div>
     );
   }
 
-  // Para desktop: Header con animación
+  // Para desktop (>= 1024px): Header con animación y bloque Síguenos justo a la izquierda del acceso clientes
   return (
     <AnimatePresence mode="wait">
       <motion.header
@@ -173,50 +146,54 @@ const Header = () => {
         animate="visible"
         exit="hidden"
         style={{
-          position: 'fixed',
+          position: "fixed",
           top: 0,
           left: 0,
           right: 0,
           zIndex: 9999,
-          backgroundColor: 'rgba(249, 250, 251, 0.98)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          borderBottom: '1px solid rgba(229, 231, 235, 0.8)',
-          boxShadow: '0 4px 20px -4px rgba(31, 41, 55, 0.1)',
+          backgroundColor: "rgba(249, 250, 251, 0.98)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+          borderBottom: "1px solid rgba(229, 231, 235, 0.8)",
+          boxShadow: "0 4px 20px -4px rgba(31, 41, 55, 0.1)",
         }}
       >
-        <div className="w-full py-3 sm:py-4 md:py-5 px-4 sm:px-6 md:px-8">
+        <div className="w-full py-3 xl:py-4 px-6 xl:px-8">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            
-            {/* Logo responsivo mejorado con tamaños más grandes */}
-            <Link href="/" className="flex-shrink-0 flex items-center gap-3 sm:gap-4 group">
+            {/* Logo */}
+            <Link href="/" className="flex-shrink-0 flex items-center gap-3 group">
               <div className="relative">
                 <Image
                   src="/icono.png"
                   alt="Icono Essentia Lux"
                   width={70}
                   height={70}
-                  className="w-12 h-12 sm:w-16 sm:h-16 md:w-18 md:h-18 lg:w-20 lg:h-20 object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="w-14 h-14 xl:w-16 xl:h-16 object-contain transition-transform duration-300 group-hover:scale-105"
                   priority={true}
                   quality={90}
                   sizes="70px"
                 />
               </div>
               <div className="flex flex-col text-left">
-                <span className="text-primary font-bold text-lg sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-tight tracking-tight transition-colors duration-300 group-hover:text-primary/80">
+                <span className="text-primary font-bold text-2xl xl:text-4xl leading-tight tracking-tight transition-colors duration-300 group-hover:text-primary/80 whitespace-nowrap">
                   Essentia Lux
                 </span>
-                <span className="text-secondary font-medium text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl leading-tight transition-colors duration-300 group-hover:text-secondary/80">
+                <span className="text-secondary font-medium text-sm xl:text-lg leading-tight transition-colors duration-300 group-hover:text-secondary/80 whitespace-nowrap">
                   Aesthetic Medicine
                 </span>
               </div>
             </Link>
 
-            {/* Cuenta y carrito. Las redes sociales viven ahora en el footer:
-                la cabecera se reserva para lo accionable del propio sitio. */}
-            <div className="flex items-center justify-center gap-1 sm:gap-2">
-              {STORE_ENABLED && <CartNavItem />}
-              {STORE_ENABLED && <AuthNavItem />}
+            {/* Redes sociales ("Síguenos") a la izquierda de carrito y Acceso clientes */}
+            <div className="flex items-center justify-end gap-2.5 xl:gap-4 shrink-0">
+              <SocialLinksBar />
+              {STORE_ENABLED && (
+                <div className="h-6 w-px bg-gray-200 shrink-0" aria-hidden="true" />
+              )}
+              <div className="flex items-center gap-1.5">
+                {STORE_ENABLED && <CartNavItem />}
+                {STORE_ENABLED && <AuthNavItem />}
+              </div>
             </div>
           </div>
         </div>
