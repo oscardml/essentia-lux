@@ -4,21 +4,21 @@ import Link from "next/link";
 import { Sparkles, ArrowRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import {
+  PROTOCOLOS_DESTACADOS_HOME,
   PROTOCOLOS_INTEGRALES,
   PROTOCOLOS_SECTION_COPY,
   PROTOCOLOS_WHATSAPP_HREF,
+  TOTAL_PROTOCOLOS_AUTOR,
 } from "@/config/protocolos";
-
-const PROTOCOLOS_DESTACADOS = PROTOCOLOS_INTEGRALES.filter(
-  (protocolo) => protocolo.destacado
-);
 
 /**
  * Escaparate editorial para presentar los Protocolos Integrales en portada,
  * enlazado a la colección completa y a cada protocolo individual en /servicios.
  */
 export default function ProtocolosIntegralesShowcase() {
-  const restantesCount = PROTOCOLOS_INTEGRALES.length - PROTOCOLOS_DESTACADOS.length;
+  const restantesCount = PROTOCOLOS_INTEGRALES.filter(
+    (protocolo) => !protocolo.destacado
+  ).length;
 
   return (
     <section
@@ -58,12 +58,16 @@ export default function ProtocolosIntegralesShowcase() {
                 className="w-14 h-0.5 bg-gradient-to-r from-[#AF7E44] to-[#6A806C] rounded-full my-4"
               />
 
-              <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-5 max-w-md lg:max-w-none">
+              <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-4 max-w-md lg:max-w-none">
                 {PROTOCOLOS_SECTION_COPY.description}
               </p>
 
+              <p className="text-xs italic text-gray-500 leading-relaxed mb-4 max-w-md lg:max-w-none">
+                {PROTOCOLOS_SECTION_COPY.medicalNote}
+              </p>
+
               <p className="text-xs font-medium tracking-wide text-[#4E6450] mb-6">
-                Colección clínica · {PROTOCOLOS_INTEGRALES.length} protocolos de autor
+                Colección clínica · {TOTAL_PROTOCOLOS_AUTOR} protocolos de autor
               </p>
 
               <div className="w-full sm:w-auto flex flex-col items-center lg:items-start gap-3.5">
@@ -93,10 +97,10 @@ export default function ProtocolosIntegralesShowcase() {
 
             {/* Columna derecha: Escaparate visual de protocolos destacados */}
             <div className="lg:col-span-7 flex flex-col gap-3.5">
-              {PROTOCOLOS_DESTACADOS.map((protocolo) => (
+              {PROTOCOLOS_DESTACADOS_HOME.map((protocolo) => (
                 <Link
                   key={protocolo.id}
-                  href={`/servicios?seccion=protocolos#protocolo-${protocolo.id}`}
+                  href={protocolo.href}
                   scroll={false}
                   className="group relative flex items-center gap-4 rounded-2xl border border-[#C59D5F]/30 bg-white/95 p-3.5 sm:p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#AF7E44]/75 hover:shadow-[0_14px_34px_-14px_rgba(175,126,68,0.25)]"
                 >
@@ -104,7 +108,7 @@ export default function ProtocolosIntegralesShowcase() {
                   <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-[#C59D5F]/25 bg-[#FAF6EE]">
                     <img
                       src={protocolo.file}
-                      alt={`${protocolo.nombreCorto} — ${protocolo.categoria}`}
+                      alt={protocolo.alt}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import ServicioBox from "@/components/ServicioBox";
 import AvatarServices from "@/components/avatar-services";
+import SerieSculptShowcase from "@/components/SerieSculptShowcase";
 import { motion } from "framer-motion";
 import { FaCalendarAlt, FaFlask, FaArrowRight } from "react-icons/fa";
 import { Sparkles } from "lucide-react";
@@ -11,6 +12,7 @@ import { STORE_ENABLED } from "@/config/features";
 import {
   PROTOCOLOS_INTEGRALES,
   PROTOCOLOS_SECTION_COPY,
+  type SerieSculptNivel,
 } from "@/config/protocolos";
 
 const servicios = [
@@ -147,6 +149,9 @@ const servicios = [
 export default function ServiciosPage() {
   const [seccionActiva, setSeccionActiva] = useState<"servicios" | "protocolos">("servicios");
   const [protocoloDestacadoId, setProtocoloDestacadoId] = useState<string | null>(null);
+  const [serieSculptNivelId, setSerieSculptNivelId] = useState<
+    SerieSculptNivel["id"] | null
+  >(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -159,16 +164,29 @@ export default function ServiciosPage() {
       seccionParam === "protocolos" ||
       seccionParam === "combos" ||
       hash === "protocolos-integrales" ||
+      hash === "serie-sculpt" ||
       hash.startsWith("protocolo-");
 
     if (!debeAbrirProtocolos) return;
 
     setSeccionActiva("protocolos");
+
+    let targetId = hash || "protocolos-integrales";
     if (hash.startsWith("protocolo-")) {
-      setProtocoloDestacadoId(hash.replace(/^protocolo-/, ""));
+      const protocoloId = hash.replace(/^protocolo-/, "");
+      if (
+        protocoloId === "sculpt" ||
+        protocoloId === "sculpt-lux" ||
+        protocoloId === "sculpt-lux-intensive"
+      ) {
+        setSerieSculptNivelId(protocoloId);
+        setProtocoloDestacadoId(null);
+        targetId = "serie-sculpt";
+      } else {
+        setProtocoloDestacadoId(protocoloId);
+      }
     }
 
-    const targetId = hash || "protocolos-integrales";
     const timer = window.setTimeout(() => {
       document.getElementById(targetId)?.scrollIntoView({
         behavior: "smooth",
@@ -283,12 +301,18 @@ export default function ServiciosPage() {
               <h2 className="text-2xl sm:text-3xl font-bold text-secondary mb-3">
                 {PROTOCOLOS_SECTION_COPY.title}
               </h2>
-              <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+              <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
                 {PROTOCOLOS_SECTION_COPY.description}
+              </p>
+              <p className="inline-block rounded-full border border-[#C59D5F]/35 bg-[#FAF6EF] px-4 py-1.5 text-xs sm:text-sm font-medium text-[#4E6450]">
+                {PROTOCOLOS_SECTION_COPY.medicalNote}
               </p>
             </div>
 
-            {/* Grid de protocolos integrales */}
+            {/* Bloque protagonista Opción A: Selector comparativo Serie Sculpt */}
+            <SerieSculptShowcase initialNivelId={serieSculptNivelId} />
+
+            {/* Grid de protocolos faciales, regenerativos, capilares y de mirada */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
               {PROTOCOLOS_INTEGRALES.map((protocolo) => {
                 const esDestacadoPorAncla = protocoloDestacadoId === protocolo.id;
