@@ -89,12 +89,8 @@ const Navbar = () => {
   if (isMobile || isTablet) {
     return (
       <nav
+        className="fixed left-0 right-0 z-[9998] top-[102px] md:top-[73px]"
         style={{
-          position: 'fixed',
-          top: isMobile ? '102px' : '73px',
-          left: 0,
-          right: 0,
-          zIndex: 9998,
           backgroundColor: 'rgba(255, 255, 255, 0.98)',
           backdropFilter: 'blur(10px)',
           WebkitBackdropFilter: 'blur(10px)',
@@ -175,12 +171,8 @@ const Navbar = () => {
         initial="hidden"
         animate="visible"
         exit="hidden"
+        className="fixed left-0 right-0 z-[9998] top-[81px] xl:top-[97px]"
         style={{
-          position: 'fixed',
-          top: windowWidth >= 1280 ? '97px' : '81px',
-          left: 0,
-          right: 0,
-          zIndex: 9998,
           backgroundColor: 'rgba(255, 255, 255, 0.98)',
           backdropFilter: 'blur(10px)',
           WebkitBackdropFilter: 'blur(10px)',

@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
 import TiendaGrid from "@/components/TiendaGrid";
-import type { Product } from "@/types/product";
+import { getActiveProducts } from "@/lib/products";
 
 export const metadata = {
   title: "Tienda",
@@ -15,20 +14,7 @@ export const metadata = {
 export const revalidate = 60;
 
 export default async function TiendaPage() {
-  const supabase = await createClient();
-
-  const { data: products, error } = await supabase
-    .from("products")
-    .select("*")
-    .eq("active", true)
-    .order("created_at", { ascending: false })
-    .returns<Product[]>();
-
-  // Sin esto, un fallo de esquema o de RLS se ve igual que "no hay
-  // productos" y es muy difícil de diagnosticar desde fuera.
-  if (error) {
-    console.error("[tienda] error al leer productos de Supabase:", error);
-  }
+  const products = await getActiveProducts();
 
   return (
     <div className="pt-4">

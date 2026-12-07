@@ -37,6 +37,44 @@ create policy "Products are publicly readable"
   on public.products for select
   using (active = true);
 
+-- Normalizacion idempotente de slugs existentes con espacios, mayusculas o simbolos (p. ej. ®).
+update public.products
+set slug = 'grascontrol-lipactive-solution'
+where slug = 'Grascontrol®-Lipactive-Solution'
+  and not exists (
+    select 1 from public.products p2 where p2.slug = 'grascontrol-lipactive-solution'
+  );
+
+update public.products
+set slug = 'tricology-hair-loss-supplement'
+where trim(slug) = 'tricology-hair-loss-supplement'
+  and slug <> 'tricology-hair-loss-supplement'
+  and not exists (
+    select 1 from public.products p2 where p2.slug = 'tricology-hair-loss-supplement'
+  );
+
+create or replace function public.sanitize_product_slug()
+returns trigger
+language plpgsql
+as $$
+begin
+  if new.slug is not null then
+    new.slug := trim(both '-' from regexp_replace(
+      lower(regexp_replace(trim(new.slug), '[®™©]', '', 'g')),
+      '[^a-z0-9-]+',
+      '-',
+      'g'
+    ));
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists sanitize_product_slug_trigger on public.products;
+create trigger sanitize_product_slug_trigger
+  before insert or update of slug on public.products
+  for each row execute procedure public.sanitize_product_slug();
+
 
 -- ------------------------------------------------------------
 -- 2. PROFILES  (perfil de usuario + ventaja de socio)
@@ -323,3 +361,89 @@ on conflict (slug) do update set
   features_included = excluded.features_included,
   capacity = excluded.capacity,
   active = excluded.active;
+
+
+-- ------------------------------------------------------------
+-- 7. Alta/actualizacion idempotente de nuevos productos dermocosmeticos
+--    IMPORTANTE: Si usan imagenes locales (/NAQUA Q1 SERUM.png, etc.),
+--    asegurate de haber subido esas imagenes a GitHub/Vercel ANTES de
+--    ejecutar este bloque en produccion con active = true.
+-- ------------------------------------------------------------
+do $$
+declare
+  rec record;
+begin
+  for rec in
+    select * from (
+      values
+        (
+          'q1-serum-peptide-lift',
+          'q1 serum peptide lift',
+          'SERUM',
+          5000,
+          'eur',
+          '/NAQUA Q1 SERUM.png',
+          10,
+          true,
+          E'Q1 Serum Peptide Lift (15 ml)\nSérum concentrado de efecto lifting formulado con Hydro-Light (88%), niacinamida (5%), biopolímeros vegetales tensores, Palmitoyl Tetrapéptido-7, ácido hialurónico de bajo peso molecular y pantenol. Redefine, reafirma y tensa la piel, potenciando la síntesis de colágeno para aportar firmeza, elasticidad e hidratación profunda en pieles maduras o con signos de flacidez. Aplicar 2-3 gotas mañana y/o noche en rostro, cuello y escote.'
+        ),
+        (
+          'age-element-firming-cream',
+          'age element® firming cream',
+          'CREMA',
+          8200,
+          'eur',
+          '/age_element_firming_cream.jpg',
+          10,
+          true,
+          E'Age Element® Firming cream (50 ml)\nCrema facial reafirmante indicada para el tratamiento de la flacidez en rostro, cuello y escote en todo tipo de pieles. Su fórmula con [meso]epigen system™, extracto de lupino, lipopéptido kyotorfina y péptidos tensores incrementa los niveles de colágeno y elastina, aportando tersura, elasticidad y ayudando a redefinir el óvalo facial. Aplicar mañana y noche sobre la piel limpia y seca.'
+        ),
+        (
+          'q12-exoretinal-skin-tone-plus',
+          'q12+ exoRetinal skin tone plus',
+          'CREMA',
+          12900,
+          'eur',
+          '/Naqua-Q12.jpg',
+          10,
+          true,
+          E'Q12+ ExoRetinal Skin Tone Plus (50 ml)\nEmulsión antiedad con acción despigmentante formulada con retinol y retinal, indicada para pieles con manchas, tono apagado o irregular, melasma o hiperpigmentación postinflamatoria. Ayuda a difuminar manchas, iluminar la piel, suavizar arrugas, reafirmar y prevenir los signos de la edad. Aplicar solo por la noche en rostro, cuello y escote de forma progresiva y usar protección solar durante el día.'
+        )
+    ) as t(slug, name, category, price_cents, currency, image_url, stock, active, description)
+  loop
+    update public.products
+    set
+      name = rec.name,
+      category = rec.category,
+      price_cents = rec.price_cents,
+      currency = rec.currency,
+      image_url = rec.image_url,
+      active = rec.active,
+      description = rec.description
+    where lower(trim(slug)) = rec.slug;
+
+    if not found then
+      insert into public.products (
+        slug,
+        name,
+        category,
+        price_cents,
+        currency,
+        image_url,
+        stock,
+        active,
+        description
+      ) values (
+        rec.slug,
+        rec.name,
+        rec.category,
+        rec.price_cents,
+        rec.currency,
+        rec.image_url,
+        rec.stock,
+        rec.active,
+        rec.description
+      );
+    end if;
+  end loop;
+end $$;
