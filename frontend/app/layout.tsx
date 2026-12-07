@@ -1,6 +1,5 @@
 import { Urbanist } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import Script from "next/script";
 import "./globals.css";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -8,6 +7,7 @@ import "swiper/css/scrollbar";
 import Navbar from "@/components/navbar";
 import Header from "@/components/header";
 import Footer from "@/components/Footer";
+import CookieConsent from "@/components/CookieConsent";
 import { CartProvider } from "@/lib/cart-context";
 import { AuthProvider } from "@/lib/auth-context";
 import type { Metadata } from "next";
@@ -34,28 +34,28 @@ export const metadata: Metadata = {
     default: "Essentia Lux - Medicina Estética en Santander | Tratamientos Faciales y Corporales",
     template: "%s | Essentia Lux"
   },
-  description: "Centro de medicina estética en Santander. Tratamientos faciales, corporales y capilares con tecnología avanzada. Rellenos, botox, mesoterapia, peeling y más. ¡Agenda tu cita!",
+  description: "Centro de medicina estética en Santander. Tratamientos faciales, corporales y capilares con tecnología médica avanzada. Armonización facial, neuromoduladores, mesoterapia, peeling y más. ¡Solicita tu valoración!",
   keywords: [
     "medicina estética Santander",
     "tratamientos faciales",
-    "botox Santander",
-    "rellenos faciales",
+    "neuromodulador Santander",
+    "armonización facial",
     "mesoterapia",
     "peeling químico",
     "rejuvenecimiento facial",
     "carboxiterapia",
     "hilos tensores",
     "tratamientos corporales",
-    "eliminación de grasa",
+    "remodelación corporal",
     "cavitación",
     "radiofrecuencia",
-    "crioterapia",
+    "criolipólisis",
     "mesoterapia capilar",
     "clínica estética Santander"
   ],
-  authors: [{ name: "Essentia Lux" }],
-  creator: "Essentia Lux",
-  publisher: "Essentia Lux",
+  authors: [{ name: "DIANA CATALINA TENJO MARROQUIN - Essentia Lux Aesthetic Medicine" }],
+  creator: "DIANA CATALINA TENJO MARROQUIN",
+  publisher: "DIANA CATALINA TENJO MARROQUIN",
   
   robots: {
     index: true,
@@ -138,13 +138,13 @@ export default function RootLayout({
         <meta name="color-scheme" content="light" />
         <meta name="theme-color" content="#DCAB71" />
         
-        <meta name="geo.region" content="ES-M" />
-        <meta name="geo.placename" content="Santander" />
-        <meta name="geo.position" content="40.4168;-3.7038" />
-        <meta name="ICBM" content="40.4168, -3.7038" />
+        <meta name="geo.region" content="ES-CB" />
+        <meta name="geo.placename" content="Santander, Cantabria" />
+        <meta name="geo.position" content="43.4623;-3.8099" />
+        <meta name="ICBM" content="43.4623, -3.8099" />
         
         <meta name="contact" content="info@essluxam.com" />
-        <meta name="author" content="Essentia Lux" />
+        <meta name="author" content="DIANA CATALINA TENJO MARROQUIN" />
         
         <meta name="google-site-verification" content="_CXIy8zuF_026lUoLOSQLHqeY6Lnfx29oUE5P8s4LZ8" />
         
@@ -155,7 +155,9 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "MedicalBusiness",
               "@id": "https://www.essluxam.com",
-              "name": "Essentia Lux",
+              "name": "Essentia Lux Aesthetic Medicine",
+              "legalName": "DIANA CATALINA TENJO MARROQUIN",
+              "taxID": "60405779M",
               "description": "Centro de medicina estética especializado en tratamientos faciales, corporales y capilares con tecnología avanzada.",
               "url": "https://www.essluxam.com",
               "telephone": "+34691589789",
@@ -164,16 +166,16 @@ export default function RootLayout({
               "logo": "https://www.essluxam.com/icono.png",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Centro Medico Lealtad. C. Lealtad, 12, Esc A 1º Izda, 39002 Santander, Cantabria, España",
+                "streetAddress": "Centro Médico Lealtad. C. Lealtad, 12, Esc A 1º Izda, 39002 Santander, Cantabria, España",
                 "addressLocality": "Santander",
                 "addressRegion": "Cantabria",
-                "postalCode": "39006",
+                "postalCode": "39002",
                 "addressCountry": "ES"
               },
               "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": "40.4168",
-                "longitude": "-3.7038"
+                "latitude": "43.4623",
+                "longitude": "-3.8099"
               },
               "openingHoursSpecification": [
                 {
@@ -184,20 +186,20 @@ export default function RootLayout({
                 }
               ],
               "sameAs": [
-                "https://www.instagram.com/essentia.lux",
-                "https://www.facebook.com/essentialux"
+                "https://www.instagram.com/essentialux_am",
+                "https://linkedin.com/in/dracatalinatenjo"
               ],
               "medicalSpecialty": "Aesthetic Medicine",
               "availableService": [
                 {
                   "@type": "MedicalProcedure",
                   "name": "Tratamientos Faciales",
-                  "description": "Rellenos, botox, mesoterapia, peeling químico"
+                  "description": "Armonización facial, neuromodulador, mesoterapia, peeling químico"
                 },
                 {
                   "@type": "MedicalProcedure",
                   "name": "Tratamientos Corporales",
-                  "description": "Cavitación, radiofrecuencia, crioterapia, mesoterapia lipolítica"
+                  "description": "Cavitación, radiofrecuencia, criolipólisis, mesoterapia corporal"
                 },
                 {
                   "@type": "MedicalProcedure",
@@ -222,24 +224,6 @@ export default function RootLayout({
           min-h-screen
         `}
       >
-        {/* Google Analytics */}
-        <Script
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-NQ2FFYDLSW"
-        />
-        <Script
-          id="google-analytics"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-NQ2FFYDLSW');
-            `,
-          }}
-        />
-
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -262,6 +246,7 @@ export default function RootLayout({
               <div className="w-full max-w-7xl mx-auto">{children}</div>
             </main>
             <Footer />
+            <CookieConsent />
           </CartProvider>
           </AuthProvider>
         </ThemeProvider>

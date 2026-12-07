@@ -298,7 +298,7 @@ export default function CampanaDiciembreGiftCards() {
               <span className="font-medium text-gray-700">
                 Centro Médico Lealtad (C. Lealtad, 12, Esc A 1º Izda, Santander)
               </span>
-              .
+              . Los procedimientos médico-estéticos quedan sujetos a indicación clínica tras valoración médica en consulta; se excluyen medicamentos de prescripción médica.
             </p>
           </footer>
         </div>

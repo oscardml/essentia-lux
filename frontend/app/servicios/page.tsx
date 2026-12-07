@@ -19,7 +19,7 @@ const servicios = [
   {
     file: "/Valoración diagnostica.jpg",
     title: "Valoración diagnóstica",
-    description: "Se realiza un análisis integral de la piel y las condiciones médicas, evaluamos las expectativas de los resultados y ofrecemos diferentes opciones de tratamiento.(Gratuito si se realiza algún procedimiento)",
+    description: "Se realiza un análisis integral de la piel y de los antecedentes médicos, valoramos tus expectativas de forma realista y planteamos las opciones terapéuticas más indicadas en cada caso.",
     price: ""
   },
   {
@@ -69,7 +69,7 @@ const servicios = [
   {
     file: "/Plasma rico en plaquetas facial y capilar.jpg",
     title: "Bioestimulación cutánea autóloga facial y capilar",
-    description: "Es un procedimiento seguro, natural y mínimamente invasivo, que aprovecha los propios recursos del cuerpo para rejuvenecer y revitalizar la piel y el cabello.",
+    description: "Procedimiento médico autólogo y mínimamente invasivo, indicado tras valoración previa, que emplea los propios factores biológicos del paciente para revitalizar la piel y el cabello.",
     price: ""
   },
   {
@@ -87,24 +87,24 @@ const servicios = [
   {
     file: "/Hilos tensores.jpg",
     title: "Hilos tensores",
-    description: "Procedimiento no quirúrgico que estimula la producción de colágeno y tensa la piel, logrando un efecto lifting natural, inmediato y progresivo.",
+    description: "Procedimiento médico no quirúrgico que estimula la síntesis de colágeno y favorece la firmeza cutánea de manera natural y progresiva según la respuesta individual.",
     price: ""
   },
   {
     file: "/Rejuvenecimiento tercio superior y escote con neuromodulador.jpg",
     title: "Rejuvenecimiento tercio superior y escote con neuromodulador",
-    description: "Relaja de forma precisa los músculos responsables de las líneas de expresión, logrando un rostro más fresco y natural. Resultados visibles en pocos días, previniendo la formación de arrugas permanentes.",
+    description: "Relaja de forma precisa los músculos responsables de las líneas de expresión para suavizar los rasgos con naturalidad. La indicación, pauta y evolución dependen de la valoración médica individual.",
     price: ""
   },
   {
     file: "/Infiltración de toxina botulínica para bruxismo.jpg",
-    title: "Infiltración de toxina botulínica para el tratamiento del bruxismo",
+    title: "Infiltración de neuromodulador para el tratamiento del bruxismo",
     description: "El neuromodulador se infiltra en los músculos maseteros para disminuir la tensión y el desgaste dental, aliviar el dolor y estilizar el tercio inferior del rostro.",
     price: ""
   },
   {
     file: "/Infiltración de toxina botulínica para hiperhidrosis.jpg",
-    title: "Infiltración de toxina botulínica para el tratamiento de la hiperhidrosis",
+    title: "Infiltración de neuromodulador para el tratamiento de la hiperhidrosis",
     description: "El neuromodulador se aplica en axilas, manos, pies u otras zonas con sudoración excesiva para bloquear de forma temporal la actividad de las glándulas sudoríparas, logrando una reducción significativa de la sudoración.",
     price: ""
   },
@@ -117,7 +117,7 @@ const servicios = [
   {
     file: "/Crioterapia.jpg",
     title: "Criolipólisis",
-    description: "Es un procedimiento seguro, no invasivo, que permite mejorar la silueta corporal, textura cutánea y firmeza sin cirugía.",
+    description: "Procedimiento médico no invasivo indicado, tras evaluación clínica, para tratar áreas corporales localizadas y mejorar la textura y firmeza cutánea sin cirugía.",
     price: ""
   },
   {
@@ -129,13 +129,13 @@ const servicios = [
   {
     file: "/Radiofrecuencia Corporal.jpg",
     title: "Radiofrecuencia Corporal",
-    description: "Es un procedimiento seguro, indoloro y no requiere tiempo de recuperación, ideal para modelar y rejuvenecer el cuerpo sin cirugía.",
+    description: "Técnica no invasiva habitualmente bien tolerada, sin cirugía ni baja médica prolongada, orientada a favorecer la firmeza tisular y el contorno corporal tras valoración previa.",
     price: ""
   },
   {
     file: "/Cavitación.jpg",
     title: "Cavitación",
-    description: "La cavitación es un tratamiento no invasivo que ayuda a eliminar la grasa localizada mediante ondas ultrasónicas. Estas ondas actúan sobre las células de grasa, facilitando que el cuerpo las elimine de forma natural. Es un procedimiento seguro, indoloro y sin cirugía, ideal para mejorar la silueta y el contorno corporal de manera rápida y eficaz.",
+    description: "La cavitación emplea ondas ultrasónicas de forma no invasiva sobre áreas de adiposidad localizada para favorecer su movilización fisiológica dentro de un plan corporal médico individualizado, sin cirugía.",
     price: ""
   },
   {

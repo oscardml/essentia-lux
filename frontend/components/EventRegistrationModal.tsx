@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import { EventItem } from "@/types/event";
 import { X, Calendar, MapPin, Instagram, Users, CheckCircle, Wine, Sparkles, Dumbbell, Award, ArrowRight } from "lucide-react";
@@ -22,6 +23,7 @@ export default function EventRegistrationModal({
   const [phone, setPhone] = useState("");
   const [instagramHandle, setInstagramHandle] = useState("");
   const [followsInstagram, setFollowsInstagram] = useState(false);
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -73,6 +75,10 @@ export default function EventRegistrationModal({
     }
     if (!followsInstagram) {
       setErrorMsg("Debes confirmar que sigues a @essentialux_am y @corpore10cantabria.");
+      return;
+    }
+    if (!acceptedPrivacy) {
+      setErrorMsg("Debes aceptar la Política de Privacidad para completar tu inscripción.");
       return;
     }
 
@@ -290,6 +296,33 @@ export default function EventRegistrationModal({
                         Confirmo que sigo a ambas cuentas en Instagram.
                       </span>
                     </label>
+                  </div>
+
+                  {/* Casilla RGPD desmarcada */}
+                  <div className="bg-gray-50 border border-gray-200/80 rounded-lg p-2 text-[10px] text-gray-600 space-y-1">
+                    <label className="flex items-start gap-1.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={acceptedPrivacy}
+                        onChange={(e) => setAcceptedPrivacy(e.target.checked)}
+                        className="mt-0.5 h-3 w-3 rounded border-gray-300 text-[#AF7E44] focus:ring-[#AF7E44]"
+                      />
+                      <span className="text-[10px] text-gray-700 leading-snug">
+                        He leído y acepto la{" "}
+                        <Link
+                          href="/politica-privacidad"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-[#AF7E44] underline"
+                        >
+                          Política de Privacidad
+                        </Link>
+                        .
+                      </span>
+                    </label>
+                    <p className="text-[9px] text-gray-500 leading-tight pl-4">
+                      Responsable: DIANA CATALINA TENJO MARROQUIN (NIF 60405779M). Finalidad: gestionar tu asistencia al evento. Derechos en info@essluxam.com.
+                    </p>
                   </div>
                 </div>
 
