@@ -30,12 +30,18 @@ alter table public.products alter column stock set not null;
 update public.products set currency = lower(currency) where currency <> lower(currency);
 alter table public.products alter column currency set default 'eur';
 
--- Lectura publica del catalogo (solo productos activos).
+-- Lectura publica del catalogo (solo productos activos, sin politicas duplicadas).
 alter table public.products enable row level security;
+drop policy if exists "Catálogo público para todos" on public.products;
 drop policy if exists "Products are publicly readable" on public.products;
 create policy "Products are publicly readable"
   on public.products for select
+  to anon, authenticated
   using (active = true);
+
+create index if not exists products_active_created_at_idx
+  on public.products (created_at desc)
+  where active = true;
 
 -- Normalizacion idempotente de slugs existentes con espacios, mayusculas o simbolos (p. ej. ®).
 update public.products
@@ -56,6 +62,7 @@ where trim(slug) = 'tricology-hair-loss-supplement'
 create or replace function public.sanitize_product_slug()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
   if new.slug is not null then
@@ -75,6 +82,8 @@ create trigger sanitize_product_slug_trigger
   before insert or update of slug on public.products
   for each row execute procedure public.sanitize_product_slug();
 
+revoke all on function public.sanitize_product_slug() from public, anon, authenticated;
+
 
 -- ------------------------------------------------------------
 -- 2. PROFILES  (perfil de usuario + ventaja de socio)
@@ -92,12 +101,19 @@ alter table public.profiles enable row level security;
 drop policy if exists "Users can view their own profile" on public.profiles;
 create policy "Users can view their own profile"
   on public.profiles for select
-  using (auth.uid() = id);
+  to authenticated
+  using ((select auth.uid()) = id);
 
 drop policy if exists "Users can update their own profile" on public.profiles;
 create policy "Users can update their own profile"
   on public.profiles for update
-  using (auth.uid() = id);
+  to authenticated
+  using ((select auth.uid()) = id)
+  with check ((select auth.uid()) = id);
+
+-- Desde cliente el usuario solo puede editar su nombre (nunca is_member ni member_discount_percent).
+revoke update on table public.profiles from anon, authenticated;
+grant update (full_name) on table public.profiles to authenticated;
 
 -- Crea automaticamente el perfil al registrarse un usuario nuevo.
 create or replace function public.handle_new_user()
@@ -117,6 +133,8 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
+
+revoke all on function public.handle_new_user() from public, anon, authenticated, service_role;
 
 
 -- ------------------------------------------------------------
@@ -154,22 +172,33 @@ create table if not exists public.order_items (
 alter table public.orders      enable row level security;
 alter table public.order_items enable row level security;
 
+create index if not exists orders_user_id_created_at_idx
+  on public.orders (user_id, created_at desc);
+
+create index if not exists order_items_order_id_idx
+  on public.order_items (order_id);
+
+create index if not exists order_items_product_id_idx
+  on public.order_items (product_id);
+
 -- Cada usuario solo ve sus propios pedidos. Las escrituras las hace
 -- el servidor con la service-role key (que ignora RLS), por eso aqui
 -- no hay politicas de insert/update a proposito.
 drop policy if exists "Users can view their own orders" on public.orders;
 create policy "Users can view their own orders"
   on public.orders for select
-  using (auth.uid() = user_id);
+  to authenticated
+  using ((select auth.uid()) = user_id);
 
 drop policy if exists "Users can view their own order items" on public.order_items;
 create policy "Users can view their own order items"
   on public.order_items for select
+  to authenticated
   using (
     exists (
       select 1 from public.orders
       where orders.id = order_items.order_id
-        and orders.user_id = auth.uid()
+        and orders.user_id = (select auth.uid())
     )
   );
 
@@ -202,6 +231,13 @@ as $$
   set stock = stock + p_quantity
   where id = p_product_id;
 $$;
+
+-- Estas funciones modifican stock con SECURITY DEFINER: solo puede ejecutarlas el backend (service_role).
+revoke all on function public.decrement_product_stock(uuid, int) from public, anon, authenticated;
+grant execute on function public.decrement_product_stock(uuid, int) to service_role;
+
+revoke all on function public.increment_product_stock(uuid, int) from public, anon, authenticated;
+grant execute on function public.increment_product_stock(uuid, int) to service_role;
 
 
 -- ------------------------------------------------------------
@@ -310,7 +346,12 @@ alter table public.event_registrations enable row level security;
 drop policy if exists "Events are publicly readable" on public.events;
 create policy "Events are publicly readable"
   on public.events for select
+  to anon, authenticated
   using (active = true);
+
+create index if not exists events_active_event_date_idx
+  on public.events (event_date asc)
+  where active = true;
 
 -- Las inscripciones NO son de lectura pública por privacidad y RGPD.
 -- Solo el servidor mediante service_role puede insertar o leer registros.
