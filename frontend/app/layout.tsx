@@ -34,11 +34,11 @@ export const metadata: Metadata = {
     default: "Essentia Lux - Medicina Estética en Santander | Tratamientos Faciales y Corporales",
     template: "%s | Essentia Lux"
   },
-  description: "Centro de medicina estética en Santander. Tratamientos faciales, corporales y capilares con tecnología médica avanzada. Armonización facial, neuromoduladores, mesoterapia, peeling y más. ¡Solicita tu valoración!",
+  description: "Centro de medicina estética en Santander. Tratamientos faciales, corporales y capilares con tecnología médica avanzada. Armonización facial, tratamiento de líneas de expresión con neuromodulador, mesoterapia, peeling y más. ¡Solicita tu valoración!",
   keywords: [
     "medicina estética Santander",
     "tratamientos faciales",
-    "neuromodulador Santander",
+    "tratamiento de líneas de expresión con neuromodulador",
     "armonización facial",
     "mesoterapia",
     "peeling químico",
@@ -194,7 +194,7 @@ export default function RootLayout({
                 {
                   "@type": "MedicalProcedure",
                   "name": "Tratamientos Faciales",
-                  "description": "Armonización facial, neuromodulador, mesoterapia, peeling químico"
+                  "description": "Armonización facial, tratamiento de líneas de expresión con neuromodulador, mesoterapia, peeling químico"
                 },
                 {
                   "@type": "MedicalProcedure",

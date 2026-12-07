@@ -50,7 +50,7 @@ function setAnalyticsDisabledFlag(disabled: boolean) {
 
 /**
  * Gestor de consentimiento de cookies conforme a la Guía AEPD (2024) y art. 22.2 LSSI-CE:
- * bloquea Google Analytics hasta aceptación explícita y ofrece "Rechazar" al mismo nivel que "Aceptar".
+ * bloquea Google Analytics hasta aceptación explícita y ofrece "Rechazar todas" al mismo nivel que "Aceptar todas".
  */
 export default function CookieConsent() {
   const [mounted, setMounted] = useState(false);
@@ -168,7 +168,7 @@ export default function CookieConsent() {
                 </p>
                 <p>
                   Utilizamos cookies técnicas necesarias para el funcionamiento de la web, tu sesión y tu carrito, y cookies analíticas propias o de terceros (<strong>Google Analytics</strong>) para medir la audiencia de forma estadística. Puedes{" "}
-                  <strong>aceptar</strong>, <strong>rechazar</strong> las no esenciales o{" "}
+                  <strong>aceptar todas</strong>, <strong>rechazar todas</strong> las no esenciales o{" "}
                   <strong>configurar</strong> tus preferencias en cualquier momento desde el pie de página. Más información en la{" "}
                   <Link
                     href="/politica-cookies"
@@ -191,16 +191,16 @@ export default function CookieConsent() {
                 <button
                   type="button"
                   onClick={() => persistChoice(true)}
-                  className="px-4 py-2.5 rounded-xl bg-[#6A806C] hover:bg-[#5a6f5c] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer text-center min-w-[120px]"
+                  className="px-4 py-2.5 rounded-xl border border-transparent bg-[#6A806C] hover:bg-[#5a6f5c] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer text-center min-w-[132px]"
                 >
                   Aceptar todas
                 </button>
                 <button
                   type="button"
                   onClick={() => persistChoice(false)}
-                  className="px-4 py-2.5 rounded-xl bg-[#374151] hover:bg-[#1F2937] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer text-center min-w-[120px]"
+                  className="px-4 py-2.5 rounded-xl border border-transparent bg-[#6A806C] hover:bg-[#5a6f5c] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer text-center min-w-[132px]"
                 >
-                  Rechazar
+                  Rechazar todas
                 </button>
                 <button
                   type="button"
@@ -208,9 +208,9 @@ export default function CookieConsent() {
                     setAnalyticsDraft(savedConsent?.analytics ?? false);
                     setConfigOpen(true);
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#C59D5F]/60 bg-[#FAF6EF] hover:bg-white text-gray-800 font-semibold text-xs sm:text-sm transition-colors cursor-pointer min-w-[120px]"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-transparent bg-[#AF7E44] hover:bg-[#996c38] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer min-w-[132px]"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#AF7E44]" aria-hidden="true" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-white" aria-hidden="true" />
                   <span>Configurar</span>
                 </button>
               </div>
@@ -298,9 +298,9 @@ export default function CookieConsent() {
                 <button
                   type="button"
                   onClick={() => persistChoice(false)}
-                  className="px-3.5 py-2.5 rounded-xl bg-[#374151] hover:bg-[#1F2937] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+                  className="px-3.5 py-2.5 rounded-xl bg-[#6A806C] hover:bg-[#5a6f5c] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
                 >
-                  Rechazar
+                  Rechazar todas
                 </button>
                 <button
                   type="button"

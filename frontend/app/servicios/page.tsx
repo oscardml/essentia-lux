@@ -33,7 +33,7 @@ const servicios = [
   {
     file: "/Peeling químico facial.PNG",
     title: "Peeling químico personalizado",
-    description: "El tratamiento se adapta a las características de tu piel y la zona a tratar (cara, cuello, escote y manos), utilizando los mejores productos del mercado, seleccionados especialmente. Este proceso estimula la regeneración celular y activa la producción natural de colágeno, mejorando las manchas y las líneas de expresión",
+    description: "El tratamiento se adapta a las características de tu piel y la zona a tratar (cara, cuello, escote y manos), utilizando formulaciones dermocosméticas de grado médico seleccionadas de forma personalizada. Este proceso estimula la regeneración celular y activa la producción natural de colágeno, mejorando las manchas y las líneas de expresión",
     price: ""
   },
   {
@@ -45,7 +45,7 @@ const servicios = [
   {
     file: "/Mesoterapia capilar.png",
     title: "Mesoterapia capilar",
-    description: "Su objetivo principal es nutrir y revitalizar los folículos pilosos, mejorar la microcirculación sanguínea local, estimular el crecimiento del cabello y reducir su caída.",
+    description: "Su objetivo principal es nutrir y revitalizar los folículos pilosos, mejorar la microcirculación sanguínea local y favorecer la densidad del cabello, según evolución y respuesta clínica individual.",
     price: ""
   },
   {
@@ -63,7 +63,7 @@ const servicios = [
   {
     file: "/Carboxiterapia corporal.jpg",
     title: "Carboxiterapia corporal",
-    description: "Este procedimiento mejora la microcirculación sanguínea, estimula la oxigenación de los tejidos y favorece la eliminación de la grasa localizada. Además, contribuye a reducir la celulitis, mejorar la flacidez y la textura de la piel, logrando una silueta más firme y uniforme sin necesidad de cirugía.",
+    description: "Este procedimiento mejora la microcirculación sanguínea, estimula la oxigenación de los tejidos y favorece el metabolismo de la grasa localizada como apoyo médico no quirúrgico para mejorar el aspecto de la celulitis, la flacidez y la textura de la piel.",
     price: ""
   },
   {
@@ -81,7 +81,7 @@ const servicios = [
   {
     file: "/Rellenos dérmicos.jpg",
     title: "Armonización facial",
-    description: "Tratamiento con ácido hialurónico, que ayuda a restaurar el volumen facial, suavizar arrugas y mejorar el contorno, logrando un rejuvenecimiento natural y duradero.",
+    description: "Tratamiento con ácido hialurónico orientado a restaurar el volumen facial, suavizar arrugas y armonizar el contorno con un enfoque natural adaptado a cada paciente.",
     price: ""
   },
   {
@@ -92,26 +92,26 @@ const servicios = [
   },
   {
     file: "/Rejuvenecimiento tercio superior y escote con neuromodulador.jpg",
-    title: "Rejuvenecimiento tercio superior y escote con neuromodulador",
+    title: "Tratamiento de líneas de expresión en tercio superior y escote con neuromodulador",
     description: "Relaja de forma precisa los músculos responsables de las líneas de expresión para suavizar los rasgos con naturalidad. La indicación, pauta y evolución dependen de la valoración médica individual.",
     price: ""
   },
   {
-    file: "/Infiltración de toxina botulínica para bruxismo.jpg",
-    title: "Infiltración de neuromodulador para el tratamiento del bruxismo",
-    description: "El neuromodulador se infiltra en los músculos maseteros para disminuir la tensión y el desgaste dental, aliviar el dolor y estilizar el tercio inferior del rostro.",
+    file: "/tratamiento-bruxismo.jpg",
+    title: "Abordaje médico del bruxismo",
+    description: "Procedimiento médico individualizado sobre la musculatura maseterina tras valoración clínica previa, orientado a disminuir la sobrecarga mandibular y el desgaste dental según respuesta individual.",
     price: ""
   },
   {
-    file: "/Infiltración de toxina botulínica para hiperhidrosis.jpg",
-    title: "Infiltración de neuromodulador para el tratamiento de la hiperhidrosis",
-    description: "El neuromodulador se aplica en axilas, manos, pies u otras zonas con sudoración excesiva para bloquear de forma temporal la actividad de las glándulas sudoríparas, logrando una reducción significativa de la sudoración.",
+    file: "/tratamiento-hiperhidrosis.jpg",
+    title: "Abordaje médico de la hiperhidrosis",
+    description: "Procedimiento médico personalizado en axilas, manos o pies tras diagnóstico clínico en consulta, orientado a controlar la sudoración excesiva según valoración e indicación médica.",
     price: ""
   },
   {
     file: "/Rinomodelación.png",
     title: "Rinomodelación con ácido hialurónico",
-    description: "Este tratamiento se utiliza para armonizar el perfil nasal, disimular irregularidades, levantar ligeramente la punta o suavizar el dorso, logrando un aspecto más equilibrado y natural del rostro.",
+    description: "Este tratamiento se utiliza para armonizar el perfil nasal, disimular irregularidades, levantar ligeramente la punta o suavizar el dorso buscando un resultado equilibrado y natural tras valoración médica individual.",
     price: ""
   },
   {
@@ -141,7 +141,7 @@ const servicios = [
   {
     file: "/Lipoláser.jpg",
     title: "Lipoláser",
-    description: "El LipoLaser es un tratamiento no invasivo que ayuda a eliminar la grasa localizada y remodelar la silueta corporal.",
+    description: "Técnica médica no invasiva orientada a favorecer la remodelación corporal y el tratamiento de áreas localizadas tras evaluación clínica individualizada.",
     price: ""
   },
 ];

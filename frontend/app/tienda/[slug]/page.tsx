@@ -146,6 +146,17 @@ export default async function ProductoPage({
                 </a>
               </div>
             )}
+
+            <p className="text-xs text-gray-500 mt-4 leading-relaxed">
+              Compra sujeta a nuestras{" "}
+              <Link
+                href="/condiciones-venta"
+                className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
+              >
+                Condiciones Generales de Contratación
+              </Link>{" "}
+              (garantía legal de 3 años y desistimiento de 14 días naturales, con excepciones por higiene en productos precintados).
+            </p>
           </div>
         </div>
       </div>

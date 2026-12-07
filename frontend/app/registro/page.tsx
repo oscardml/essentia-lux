@@ -155,7 +155,7 @@ export default function RegistroPage() {
               </span>
             </label>
             <p className="text-[11px] text-gray-500 leading-relaxed pl-6">
-              Responsable: DIANA CATALINA TENJO MARROQUIN (NIF 60405779M). Finalidad: gestionar tu cuenta de usuario y pedidos. Derechos en info@essluxam.com.
+              Responsable: Diana Catalina Tenjo Marroquín (NIF 60405779M). Finalidad: gestión de tu solicitud y registro de usuario. Legitimación: consentimiento. Derechos: acceso, rectificación, supresión y demás derechos en la Política de Privacidad.
             </p>
           </div>
 

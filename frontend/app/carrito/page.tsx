@@ -54,7 +54,7 @@ export default function CarritoPage() {
 
     if (!acceptedTerms) {
       setError(
-        "Debes leer y aceptar las Condiciones de Venta (incluido el derecho de desistimiento) y la Política de Privacidad antes de continuar."
+        "Debes leer y aceptar las Condiciones Generales de Contratación y la Política de Privacidad antes de continuar."
       );
       return;
     }
@@ -241,7 +241,7 @@ export default function CarritoPage() {
           </p>
         </div>
 
-        {/* Aceptación expresa de Condiciones de Venta y primera capa RGPD */}
+        {/* Aceptación expresa de Condiciones Generales de Contratación y primera capa RGPD */}
         <div className="rounded-xl border border-[#C59D5F]/30 bg-[#FAF6EF]/70 p-3.5 space-y-2">
           <label
             htmlFor="acepta-condiciones-venta"
@@ -265,9 +265,9 @@ export default function CarritoPage() {
                 rel="noopener noreferrer"
                 className="font-semibold text-primary underline underline-offset-2"
               >
-                Condiciones Generales de Venta
+                Condiciones Generales de Contratación
               </Link>{" "}
-              (incluyendo el derecho de desistimiento de 14 días naturales y sus excepciones por higiene) y la{" "}
+              (incluyendo plazos de entrega, gastos de envío, garantía legal de 3 años y derecho de desistimiento de 14 días naturales con sus excepciones por higiene) y la{" "}
               <Link
                 href="/politica-privacidad"
                 target="_blank"
@@ -280,7 +280,7 @@ export default function CarritoPage() {
             </span>
           </label>
           <p className="text-[11px] text-gray-500 leading-relaxed pl-6">
-            Responsable: DIANA CATALINA TENJO MARROQUIN (NIF 60405779M). Finalidad: gestionar tu pedido y entrega. Derechos en info@essluxam.com.
+            Responsable: DIANA CATALINA TENJO MARROQUIN (NIF 60405779M). Finalidad: gestionar tu pedido y entrega. Legitimación: ejecución del contrato y cumplimiento legal. Derechos: acceso, rectificación, supresión y demás derechos en la Política de Privacidad (info@essluxam.com).
           </p>
         </div>
 
@@ -295,7 +295,7 @@ export default function CarritoPage() {
             ? "Redirigiendo al pago..."
             : loaded && !user
             ? "Inicia sesión para pagar"
-            : "Confirmar pedido con obligación de pago"}
+            : "Pedido con obligación de pago"}
         </button>
 
         {loaded && !user && (
