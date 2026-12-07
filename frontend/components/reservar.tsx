@@ -43,7 +43,7 @@ export default function Reservar() {
                   <span className="font-semibold text-blue-800">Horario de atención</span>
                 </div>
                 <p className="text-sm text-gray-700 mb-1">
-                  Lunes a Viernes de <span className="font-bold text-blue-700">10:00 a 19:00</span>
+                  Lunes a Viernes de <span className="font-bold text-blue-700">10:00 a 19:30</span>
                 </p>
                 <p className="text-xs text-red-600 font-medium flex items-center gap-1">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">

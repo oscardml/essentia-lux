@@ -1,4 +1,6 @@
-import { CodeSquare, HomeIcon, Star, ShoppingBag } from "lucide-react";
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { CodeSquare, HomeIcon, ShoppingBag } from "lucide-react";
 import { FaWhatsapp, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { STORE_ENABLED, DOCTORALIA_REVIEWS_URL } from "@/config/features";
 
@@ -17,12 +19,6 @@ export const itemsNavbar = [
     title: "SERVICIOS",
     icon: <CodeSquare size={35} color="#4A4A4A" strokeWidth={1} />,
     link: "/servicios",
-  },
-  {
-    id: 4,
-    title: "RESEÑAS",
-    icon: <Star size={35} color="#4A4A4A" strokeWidth={1} />,
-    link: DOCTORALIA_REVIEWS_URL,
   },
   // "Reservar Cita" ya no vive en el menú: se llega a ella desde el botón
   // "Reservar Cita" de cada servicio, que es donde el usuario decide de verdad.
@@ -96,7 +92,15 @@ export const promociones: Promocion[] = [
 
 
 
-export const socialNetworks = [
+export interface SocialNetworkItem {
+  id: number;
+  name: string;
+  logo: ReactNode;
+  src: string;
+  isImageBadge?: boolean;
+}
+
+export const socialNetworks: SocialNetworkItem[] = [
   {
     id: 1,
     name: "WhatsApp",
@@ -114,6 +118,21 @@ export const socialNetworks = [
     name: "LinkedIn",
     logo: <FaLinkedin size={36} />,
     src: "https://linkedin.com/in/dracatalinatenjo",
+  },
+  {
+    id: 4,
+    name: "Opiniones en Doctoralia",
+    isImageBadge: true,
+    logo: (
+      <Image
+        src="/doctoralia-logo.png"
+        alt="Opiniones en Doctoralia"
+        width={617}
+        height={324}
+        className="h-full w-auto object-contain scale-[1.45]"
+      />
+    ),
+    src: DOCTORALIA_REVIEWS_URL,
   },
 ];
 
@@ -136,8 +155,8 @@ export const introductionData = {
   equipoNombre: "Dra. Diana Catalina Tenjo Marroquín",
   equipoDetalles: `Licenciada en Medicina y Cirugía, con homologación oficial para ejercer la profesión médica en España de fecha 02/09/2020, y Máster en Medicina Estética por la UCAM Universidad Católica San Antonio de Murcia.
 
-  Colegiada n.º 390860228 en el Colegio Oficial de Médicos de Cantabria. Desarrolla su actividad clínica en Centro Médico Lealtad (Registro Sanitario 06/2025/04211) aplicando medicina estética y regenerativa basada en la valoración médica individualizada, la ética profesional y el rigor anatómico.`,
-  equipoRegistroSanitario: "06/2025/04211 · Centro Médico Lealtad (Cantabria)",
+  Colegiada n.º 390860228 en el Colegio Oficial de Médicos de Cantabria. Desarrolla su actividad clínica en Centro Médico Lealtad (Registro Sanitario 06/2025/04211, autorizado por la Consejería de Salud del Gobierno de Cantabria) aplicando medicina estética y regenerativa basada en la valoración médica individualizada, el cumplimiento del Código de Deontología Médica y el rigor anatómico.`,
+  equipoRegistroSanitario: "06/2025/04211 · Centro Médico Lealtad (Consejería de Salud de Cantabria)",
   equipoColegio: "Colegio Oficial de Médicos de Cantabria · N.º 390860228",
   equipoUcamUrl: "https://www.ucam.edu/",
   horariosTitulo: "🕒 Horarios de apertura",
@@ -176,7 +195,7 @@ export const avisoLegal = `
         
         <p><strong>🏥 Titular:</strong> DIANA CATALINA TENJO MARROQUIN (nombre comercial: Essentia Lux Aesthetic Medicine)</p>
         <p><strong>🪪 NIF:</strong> 60405779M</p>
-        <p><strong>🩺 Registro Sanitario:</strong> 06/2025/04211 — Centro Médico Lealtad (Registro de Centros, Servicios y Establecimientos Sanitarios de la Consejería de Salud del Gobierno de Cantabria)</p>
+        <p><strong>🩺 Registro Sanitario:</strong> 06/2025/04211 — Centro Médico Lealtad (Registro de Centros, Servicios y Establecimientos Sanitarios autorizado por la Consejería de Salud del Gobierno de Cantabria)</p>
         <p><strong>⚕️ Colegio Profesional y N.º de Colegiada:</strong> Colegio Oficial de Médicos de Cantabria · N.º de colegiada: 390860228</p>
         <p><strong>🎓 Titulación académica oficial:</strong> Licenciada en Medicina y Cirugía (homologación oficial para ejercer la profesión médica en España de fecha 02/09/2020). Máster en Medicina Estética por la <a href="https://www.ucam.edu/" target="_blank" rel="noopener noreferrer" class="website-link">UCAM Universidad Católica San Antonio de Murcia</a>.</p>
         <p><strong>📜 Normas profesionales aplicables:</strong> Código de Deontología Médica de la Organización Médica Colegial (OMC), Ley 44/2003 (LOPS), Real Decreto 1907/1996, Real Decreto Legislativo 1/2015 y Decreto 4/2020 de Cantabria sobre publicidad sanitaria.</p>
@@ -257,7 +276,7 @@ export const avisoLegal = `
         <span class="section-text">Cookies</span>
       </h2>
       <div class="section-content">
-        <p>El sitio puede utilizar cookies propias y/o de terceros con fines técnicos, de personalización, analítica o publicitarios. La información detallada sobre tipos de cookies y su gestión está disponible en la Política de Cookies.</p>
+        <p>El sitio utiliza cookies técnicas necesarias y, únicamente tras el consentimiento expreso del usuario, cookies analíticas. La información detallada sobre tipos de cookies y su gestión está disponible en la Política de Cookies.</p>
       </div>
     </section>
 
@@ -292,7 +311,7 @@ export const avisoLegal = `
       <div class="section-content">
         <div class="medical-notice">
           <span class="info-icon">⚕️</span>
-          <p>Todos los procedimientos médico-estéticos requieren indicación y valoración clínica individualizada por médico habilitado en el centro autorizado (Registro Sanitario 06/2025/04211), conforme al Real Decreto 1907/1996, el Real Decreto Legislativo 1/2015 y el Decreto 4/2020 de Cantabria. Esta web no publicita medicamentos sujetos a prescripción médica ni garantiza resultados uniformes, ya que la respuesta terapéutica varía según cada paciente.</p>
+          <p>Todos los procedimientos médico-estéticos requieren indicación y valoración clínica individualizada por médico habilitado en el centro autorizado (Registro Sanitario 06/2025/04211), conforme al Código de Deontología Médica, Real Decreto 1907/1996, el Real Decreto Legislativo 1/2015 y el Decreto 4/2020 de Cantabria. Esta web no publicita medicamentos sujetos a prescripción médica ni garantiza resultados uniformes, ya que la respuesta terapéutica varía según cada paciente.</p>
         </div>
       </div>
     </section>
@@ -1093,15 +1112,15 @@ export const politicaCookies = `
             <div class="option-item">
               <div class="option-icon">🚫</div>
               <div class="option-content">
-                <h4>Rechazar no esenciales</h4>
-                <p>Mantiene bloqueadas las cookies analíticas (Google Analytics) al mismo nivel de accesibilidad que la aceptación. Seguir navegando no implica consentimiento.</p>
+                <h4>Rechazar todas</h4>
+                <p>Mantiene bloqueadas las cookies analíticas (Google Analytics) al mismo nivel visual que la aceptación. Seguir navegando no implica consentimiento.</p>
               </div>
             </div>
             <div class="option-item">
               <div class="option-icon">⚙️</div>
               <div class="option-content">
                 <h4>Configurar preferencias y revocar</h4>
-                <p>Puedes activar o desactivar categorías de forma granular en cualquier momento desde el enlace permanente <strong>«Configurar cookies»</strong> disponible en el pie de página.</p>
+                <p>Puedes activar o desactivar categorías de forma granular en cualquier momento desde el enlace permanente <strong>«Configurar cookies»</strong> disponible en el pie de página (preferencia conservada durante un máximo de 24 meses).</p>
               </div>
             </div>
           </div>
@@ -1485,7 +1504,7 @@ export const politicaCookies = `
 export const condicionesVenta = `
 <div class="legal-document">
   <div class="document-header">
-    <h1 class="document-title">🛍️ Condiciones Generales de Venta</h1>
+    <h1 class="document-title">🛍️ Condiciones Generales de Contratación</h1>
     <div class="last-updated">
       <span class="update-badge">Última actualización: 07/12/2026</span>
     </div>
@@ -1527,8 +1546,8 @@ export const condicionesVenta = `
       <div class="section-content">
         <p>El contrato se formaliza en castellano siguiendo estos pasos técnicos:</p>
         <p>1. Selección de los productos y unidades deseadas en <strong>/tienda</strong> y revisión en <strong>/carrito</strong> (donde podrás modificar cantidades o introducir un código de descuento válido antes de pagar).</p>
-        <p>2. Identificación mediante tu cuenta de usuario en la web y aceptación expresa de estas Condiciones de Venta y de la Política de Privacidad.</p>
-        <p>3. Confirmación mediante el botón con obligación de pago y tramitación segura a través de la pasarela <strong>Stripe</strong>, donde indicarás la dirección de entrega y los datos de pago.</p>
+        <p>2. Identificación mediante tu cuenta de usuario en la web y aceptación expresa de estas Condiciones Generales de Contratación y de la Política de Privacidad.</p>
+        <p>3. Confirmación mediante el botón <strong>«Pedido con obligación de pago»</strong> y tramitación segura a través de la pasarela <strong>Stripe</strong>, donde indicarás la dirección de entrega y los datos de pago.</p>
         <p>Una vez completado el pago, visualizarás la confirmación inmediata en pantalla y podrás consultar tu historial y detalle de pedido en el apartado <strong>Mi cuenta</strong>, recibiendo confirmación electrónica del pedido dentro del plazo máximo legal de 24 horas.</p>
       </div>
     </section>
@@ -1536,10 +1555,11 @@ export const condicionesVenta = `
     <section class="legal-section">
       <h2 class="section-title">
         <span class="section-number">4.</span>
-        <span class="section-text">Precios, impuestos y medios de pago</span>
+        <span class="section-text">Precios, impuestos, gastos de envío y medios de pago</span>
       </h2>
       <div class="section-content">
-        <p>Todos los precios se expresan en <strong>euros (€)</strong> e incluyen los impuestos legalmente aplicables según la ficha de cada producto. Los posibles gastos de envío o descuentos aplicables se detallan antes de confirmar la operación en el resumen del carrito y pasarela Stripe.</p>
+        <p>Todos los precios se expresan en <strong>euros (€)</strong> e incluyen los impuestos legalmente aplicables según la ficha de cada producto.</p>
+        <p><strong>Gastos de envío:</strong> [COMPLETAR: indicar importe de gastos de envío o umbral de envío gratuito]. Cualquier coste adicional aplicable se desglosa expresamente antes de confirmar la operación en la pasarela Stripe.</p>
         <p>El pago se efectúa mediante tarjeta de crédito o débito a través de la plataforma segura <strong>Stripe</strong>, sin que Essentia Lux almacene los datos completos de tu tarjeta.</p>
       </div>
     </section>
@@ -1550,7 +1570,7 @@ export const condicionesVenta = `
         <span class="section-text">Envíos y plazos de entrega</span>
       </h2>
       <div class="section-content">
-        <p>Se realizan envíos dentro del territorio español habilitado en la pasarela de compra (con cobertura habitual en Cantabria y resto de España peninsular). Salvo indicación expresa distinta, el plazo máximo legal de entrega será de <strong>30 días naturales</strong> desde la confirmación del pedido.</p>
+        <p>Se realizan envíos dentro del territorio español habilitado en la pasarela de compra (con cobertura habitual en Cantabria y resto de España peninsular). El plazo estimado de entrega es de <strong>[COMPLETAR: ej. 24-72 horas laborables]</strong> y, en todo caso, no superará el plazo máximo legal de <strong>30 días naturales</strong> desde la confirmación del pedido.</p>
       </div>
     </section>
 

@@ -27,7 +27,7 @@ const fadeIn = (position: "right" | "bottom") => {
   };
 };
 
-// Los enlaces externos del menú (como Doctoralia) deben abrirse en nueva pestaña sin pasar por el router de Next.
+// Los enlaces externos del menú deben abrirse en nueva pestaña sin pasar por el router de Next.
 const NavItemLink = ({
   href,
   children,
